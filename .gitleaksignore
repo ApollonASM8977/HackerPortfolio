@@ -1,0 +1,4 @@
+# False positives proven on 2026-12-01 (shared security scan). A real secret is revoked, never listed here.
+# MD5 hashes of well-known weak passwords: the content of the hash-cracking challenge (HashChallenge.tsx), public by nature.
+e10406bd090c1bd54ee5e744bf2c0065d17a1526:src/components/challenges/HashChallenge.tsx:generic-api-key:41
+e10406bd090c1bd54ee5e744bf2c0065d17a1526:src/components/challenges/HashChallenge.tsx:generic-api-key:42
