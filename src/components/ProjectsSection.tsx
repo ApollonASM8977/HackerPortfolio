@@ -107,13 +107,24 @@ function TiltCard({ p, i }: { p: typeof PROJECTS[0]; i: number }) {
 /* ── GitHub live stats ───────────────────────────────── */
 import { useEffect, useState } from 'react';
 
+type GhStats = { repos: number; followers: number; stars: number };
+
+/** Stats kept for this browser session, or null when absent or unreadable. */
+function readCachedStats(): GhStats | null {
+  try {
+    const cached = sessionStorage.getItem('gh_stats');
+    return cached ? JSON.parse(cached) : null;
+  } catch {
+    return null;
+  }
+}
+
 function GitHubStats() {
-  const [stats, setStats] = useState<{ repos: number; followers: number; stars: number } | null>(null);
+  const [stats, setStats] = useState<GhStats | null>(readCachedStats);
   const [err, setErr]     = useState(false);
 
   useEffect(() => {
-    const cached = sessionStorage.getItem('gh_stats');
-    if (cached) { try { setStats(JSON.parse(cached)); return; } catch { /**/ } }
+    if (readCachedStats()) return;
 
     Promise.all([
       fetch('https://api.github.com/users/ApollonASM8977'),

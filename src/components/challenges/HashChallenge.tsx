@@ -130,7 +130,7 @@ export function HashChallenge({ onSolve }: { onSolve: () => void }) {
       <div>
         <div className="text-[#666] text-xs mb-2">DICTIONARY ATTACK — wordlist ({current.wordlist.length} entries):</div>
         <div className="flex flex-wrap gap-1 mb-3">
-          {current.wordlist.map((w, _idx) => (
+          {current.wordlist.map((w) => (
             <span key={w} className="text-xs px-2 py-0.5 bg-[#0a0a0a] border border-[#1a2332] text-[#aaa] rounded">{w}</span>
           ))}
         </div>

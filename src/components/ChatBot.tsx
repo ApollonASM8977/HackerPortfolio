@@ -15,6 +15,20 @@ function getGreeting() {
   return "Good evening! The best hacks happen at night 🌙";
 }
 
+/** First message of the chat, built once when the component mounts. */
+function greetingMessage(): Msg {
+  return {
+    role: 'bot',
+    text: `${getGreeting()}\n\nI'm ApolloBot 👾 — Aboubacar's portfolio assistant. Ask me anything or say "help".\n\n💡 Je parle aussi français !`,
+    time: new Date(),
+  };
+}
+
+/** "Typing…" pause before a reply: 550 to 900 ms. Called from the send handler, never during render. */
+function replyDelay() {
+  return 550 + Math.random() * 350;
+}
+
 /* ── Knowledge base (EN + FR) ────────────────────────── */
 function getBotResponse(
   input: string,
@@ -156,7 +170,7 @@ const QUICK_REPLIES_FR = ['Qui es-tu ?', 'Tes compétences ?', 'Projets', 'Stats
 
 export function ChatBot({ navigate }: { navigate: (p: Page) => void }) {
   const [open, setOpen]       = useState(false);
-  const [messages, setMessages] = useState<Msg[]>([]);
+  const [messages, setMessages] = useState<Msg[]>(() => [greetingMessage()]);
   const [input, setInput]     = useState('');
   const [typing, setTyping]   = useState(false);
   const [userName, setUserName] = useState<string | null>(null);
@@ -164,15 +178,6 @@ export function ChatBot({ navigate }: { navigate: (p: Page) => void }) {
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef  = useRef<HTMLInputElement>(null);
-
-  // Build greeting on mount
-  useEffect(() => {
-    setMessages([{
-      role: 'bot',
-      text: `${getGreeting()}\n\nI'm ApolloBot 👾 — Aboubacar's portfolio assistant. Ask me anything or say "help".\n\n💡 Je parle aussi français !`,
-      time: new Date(),
-    }]);
-  }, []);
 
   useEffect(() => {
     if (scrollRef.current)
@@ -200,7 +205,7 @@ export function ChatBot({ navigate }: { navigate: (p: Page) => void }) {
       if (result.newName) setUserName(result.newName);
       setTyping(false);
       setMessages(prev => [...prev, { role: 'bot', text: result.text, time: new Date() }]);
-    }, 550 + Math.random() * 350);
+    }, replyDelay());
   }
 
   function formatTime(d: Date) {

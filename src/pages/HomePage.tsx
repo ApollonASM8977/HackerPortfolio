@@ -49,7 +49,7 @@ export function HomePage({ navigate }: { navigate: (p: Page) => void }) {
       t = setTimeout(() => setDeleting(true), 2200);
     else if (deleting && displayed.length > 0)
       t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 20);
-    else { setDeleting(false); setRoleIdx(i => (i + 1) % ROLES.length); }
+    else t = setTimeout(() => { setDeleting(false); setRoleIdx(i => (i + 1) % ROLES.length); }, 0);
     return () => clearTimeout(t);
   }, [displayed, deleting, roleIdx]);
 

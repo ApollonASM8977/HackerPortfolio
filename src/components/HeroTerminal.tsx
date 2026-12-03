@@ -44,8 +44,11 @@ export function HeroTerminal() {
     } else if (deleting && displayed.length > 0) {
       timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 22);
     } else if (deleting && displayed.length === 0) {
-      setDeleting(false);
-      setRoleIdx(i => (i + 1) % ROLES.length);
+      // next role on the next tick, like the other steps (no setState in the effect body)
+      timeout = setTimeout(() => {
+        setDeleting(false);
+        setRoleIdx(i => (i + 1) % ROLES.length);
+      }, 0);
     }
     return () => clearTimeout(timeout);
   }, [displayed, deleting, roleIdx]);
