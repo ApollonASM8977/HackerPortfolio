@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#00ff41" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>404 — Not found | Aboubacar Sidick Meite</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+        padding: 24px; background: #070b10; color: #c9d1d9;
+        font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .panel {
+        width: 100%; max-width: 560px; padding: 28px 24px;
+        background: rgba(13,17,23,0.85); border: 1px solid #1a2332; border-radius: 10px;
+        animation: rise 0.45s ease-out both;
+      }
+      .bar { display: flex; gap: 6px; margin-bottom: 20px; }
+      .bar span { width: 10px; height: 10px; border-radius: 50%; }
+      .prompt { color: #00ff41; }
+      .err { color: #ff6b6b; margin: 6px 0 22px; }
+      h1 {
+        margin: 0 0 8px; font-size: clamp(2.2rem, 9vw, 3.4rem); color: #00ff41;
+        text-shadow: 0 0 12px #00ff4199; letter-spacing: 0.04em;
+      }
+      p { margin: 0 0 24px; color: #9aa4b2; line-height: 1.6; }
+      a.home {
+        display: inline-block; padding: 12px 18px; min-height: 44px; border: 1px solid #00ff4166; border-radius: 8px;
+        color: #00ff41; text-decoration: none; transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+      }
+      a.home:hover, a.home:focus-visible { background: #00ff4114; box-shadow: 0 0 16px #00ff4155; transform: translateY(-1px); }
+      a.home:focus-visible { outline: 2px solid #00d4ff; outline-offset: 3px; }
+      .cursor { display: inline-block; width: 0.6em; background: #00ff41; animation: blink 1s step-end infinite; }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+      @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .panel, .cursor { animation: none; }
+        a.home { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="panel">
+      <div class="bar" aria-hidden="true">
+        <span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span>
+      </div>
+      <div><span class="prompt">guest@apollon:~$</span> cd /this-page</div>
+      <div class="err">bash: cd: /this-page: No such file or directory</div>
+      <h1>404</h1>
+      <p>This address does not exist on this site. The portfolio, the challenges and the contact form are all on the home page.</p>
+      <a class="home" href="/">cd ~ &nbsp;← back to the home page</a>
+      <span class="cursor" aria-hidden="true">&nbsp;</span>
+    </main>
+  </body>
+</html>
