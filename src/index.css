@@ -1,7 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+/* Fonts are served by the site itself (public/fonts, SIL Open Font License): no request to a third party. */
+@import "./fonts.css";
 @import "tailwindcss";
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* The margin, padding and box-sizing reset comes from Tailwind's preflight, inside its base layer.
+   A reset written here, outside any layer, would override every spacing utility (p-*, m-*, space-*). */
 html { scroll-behavior: smooth; }
 
 body {
