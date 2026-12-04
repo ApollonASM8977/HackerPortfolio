@@ -46,14 +46,18 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
         apollon@portfolio:~$
       </div>
 
-      {/* Boot lines */}
+      {/* Boot lines: every line is laid out from the start and shown in turn, so the panel never grows
+          (on a phone the lines wrap, and a growing panel moved the whole centred screen: layout shift). */}
       <div className="w-full max-w-lg hacker-panel px-6 py-5 mono text-xs leading-7 mb-6 min-h-[220px]">
-        {lines.map((l, i) => (
-          <div key={i} style={{ color: l.color || '#00ff41' }}>{l.text || '\u00A0'}</div>
-        ))}
-        {lines.length > 0 && !done && (
-          <span className="blink text-[#00ff41]">█</span>
-        )}
+        {LINES.map((l, i) => {
+          const shown = i < lines.length;
+          return (
+            <div key={i} className={shown ? undefined : 'invisible'} style={{ color: l.color || '#00ff41' }}>
+              {l.text || '\u00A0'}
+              {shown && i === lines.length - 1 && !done && <span className="blink text-[#00ff41]"> █</span>}
+            </div>
+          );
+        })}
       </div>
 
       {/* Progress bar */}

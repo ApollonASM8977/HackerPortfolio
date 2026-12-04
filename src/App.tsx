@@ -155,13 +155,13 @@ export default function App() {
 
         {pagePending && <PageLoading />}
         <Suspense fallback={<PageLoading />}>
-          <div className={animClass} key={page}>
+          <main className={animClass} key={page}>
             {page === 'home'       && <HomePage       {...pageProps} />}
             {page === 'about'      && <AboutPage      {...pageProps} />}
             {page === 'challenges' && <ChallengesPage {...pageProps} />}
             {page === 'projects'   && <ProjectsPage   {...pageProps} />}
             {page === 'contact'    && <ContactPage    {...pageProps} />}
-          </div>
+          </main>
         </Suspense>
       </div>
     </>

@@ -269,7 +269,8 @@ export function LiveTerminal() {
       </div>
 
       {/* body */}
-      <div ref={bodyRef} className="overflow-y-auto max-h-52 px-4 py-3 mono text-xs leading-[1.65] select-text">
+      {/* Fixed height: a body that grew with each typed line moved the whole centred home page (layout shift). */}
+      <div ref={bodyRef} className="overflow-y-auto h-52 px-4 py-3 mono text-xs leading-[1.65] select-text">
         {lines.map((l, i) => (
           <div key={i} style={{ color: l.color || '#00ff41' }}>{l.text || '\u00A0'}</div>
         ))}
@@ -282,6 +283,7 @@ export function LiveTerminal() {
               value={inputVal}
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKey}
+              aria-label="Terminal command (type help)"
               className="bg-transparent outline-none text-[#00ff41] flex-1 caret-transparent min-w-0"
               autoComplete="off"
               spellCheck={false}
