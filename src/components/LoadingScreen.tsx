@@ -1,6 +1,7 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useT } from '../i18n/lang';
 
 const LINES = [
   { text: 'BIOS v2.6 — POST check .......................... [OK]', color: '#808080',    ms: 0   },
@@ -14,6 +15,7 @@ const LINES = [
 ];
 
 export function LoadingScreen({ onDone }: { onDone: () => void }) {
+  const t = useT();
   const [lines, setLines]       = useState<typeof LINES>([]);
   const [progress, setProgress] = useState(0);
   const [done, setDone]         = useState(false);
@@ -63,7 +65,7 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
       {/* Progress bar */}
       <div className="w-full max-w-lg">
         <div className="flex justify-between mono text-xs text-[#808080] mb-1">
-          <span>Loading portfolio</span>
+          <span>{t('Loading portfolio', 'Chargement du portfolio')}</span>
           <span className="text-[#00ff41]">{BAR}%</span>
         </div>
         <div className="h-2 bg-[#0d1117] rounded border border-[#1a2332] overflow-hidden">
@@ -84,7 +86,7 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
         onClick={onDone}
         className="mt-6 mono text-[#808080] text-xs hover:text-[#00ff41] transition-colors"
       >
-        press any key to skip
+        {t('press any key to skip', 'appuie sur une touche pour passer')}
       </button>
     </motion.div>
   );

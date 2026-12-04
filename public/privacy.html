@@ -14,7 +14,7 @@
     <main>
       <p class="prompt">guest@apollon:~$ <span>cat privacy.txt</span></p>
       <h1>Privacy policy</h1>
-      <p class="updated">Last updated: December 4, 2026</p>
+      <p class="updated">Last updated: December 4, 2026 · <a href="#fr" lang="fr">Version française ↓</a></p>
 
       <p>This is my personal portfolio. I wrote this page to tell you plainly what happens to your data when you visit it.
         In short: <strong>no cookies, no analytics, no advertising, no tracking</strong>.</p>
@@ -37,6 +37,8 @@
           to GitHub.</li>
         <li><strong>Fonts.</strong> The fonts are served by this site itself: no request goes to Google or another
           font service.</li>
+        <li><strong>Audit &amp; Security page.</strong> It reads this site's own headers from your browser: the request
+          stays on this site, nothing is sent elsewhere.</li>
       </ul>
 
       <h2>What stays in your browser</h2>
@@ -48,6 +50,8 @@
           page. Erased when you close the tab.</li>
         <li><code>apollon_solved_challenges</code> (local storage): the challenges you solved, so you keep your
           progress. It stays until you clear your browser data for this site.</li>
+        <li><code>lang</code> (local storage): the language you chose (FR or EN). It stays until you clear your browser
+          data for this site.</li>
       </ul>
 
       <h2>How long</h2>
@@ -66,7 +70,60 @@
       <p>If this page changes, the date at the top changes with it.</p>
 
       <a class="back" href="/">cd ~ &nbsp;← back to the portfolio</a>
+
+      <section lang="fr" id="fr">
+        <p class="prompt">guest@apollon:~$ <span>cat confidentialite.txt</span></p>
+        <h1>Politique de confidentialité</h1>
+        <p class="updated">Mise à jour : 4 décembre 2026</p>
+        <p>Ce site est mon portfolio personnel. J'ai écrit cette page pour te dire simplement ce que deviennent tes données
+          quand tu le visites. En bref : <strong>aucun cookie, aucune mesure d'audience, aucune publicité, aucun pistage</strong>.</p>
+        <h2>Qui est responsable</h2>
+        <p>Aboubacar Sidick Meite, Abidjan, Côte d'Ivoire. Tu peux me joindre sur
+          <a href="https://linkedin.com/in/aboubacar-sidick-meite-b5b309276" rel="noopener noreferrer">LinkedIn</a>
+          ou par le formulaire de contact du site quand il est ouvert.</p>
+        <h2>Ce qui est collecté, et pourquoi</h2>
+        <ul>
+          <li><strong>Hébergement.</strong> Le site est hébergé par Vercel Inc. (États-Unis). Comme tout serveur web, Vercel
+            reçoit ton adresse IP, ton type de navigateur et la page demandée, pour livrer la page et protéger le service
+            (son firewall peut bloquer une requête suspecte). Je n'utilise pas ces journaux pour t'identifier ou te suivre.</li>
+          <li><strong>Formulaire de contact.</strong> Si tu m'écris, ton nom, ton adresse e-mail et ton message passent par
+            Formspree Inc. (États-Unis), qui me les transmet par e-mail. Je m'en sers seulement pour te répondre, et je les
+            supprime sur demande.</li>
+          <li><strong>Page des projets.</strong> Pour afficher en direct les chiffres de mes dépôts GitHub, ton navigateur les
+            demande directement à GitHub (<code>api.github.com</code>). GitHub voit alors ton adresse IP, comme pour toute
+            visite sur GitHub.</li>
+          <li><strong>Polices.</strong> Les polices sont servies par le site lui-même : aucune requête ne part vers Google ou
+            un autre service de polices.</li>
+          <li><strong>Page Audit &amp; Sécurité.</strong> Elle relit les en-têtes de ce site depuis ton navigateur : la
+            requête reste sur ce site, rien n'est envoyé ailleurs.</li>
+        </ul>
+        <h2>Ce qui reste dans ton navigateur</h2>
+        <p>Le site garde quelques valeurs dans ton propre navigateur. Elles ne quittent jamais ton appareil et ce ne sont pas
+          des cookies :</p>
+        <ul>
+          <li><code>booted</code> (stockage de session) : l'animation de démarrage n'est montrée qu'une fois par visite.
+            Effacé à la fermeture de l'onglet.</li>
+          <li><code>gh_stats</code> (stockage de session) : les chiffres GitHub, pour ne pas les redemander à chaque page.
+            Effacé à la fermeture de l'onglet.</li>
+          <li><code>apollon_solved_challenges</code> (stockage local) : les défis que tu as résolus, pour garder ta
+            progression. Gardé jusqu'à ce que tu effaces les données de ce site.</li>
+          <li><code>lang</code> (stockage local) : la langue que tu as choisie (FR ou EN). Gardé jusqu'à ce que tu effaces
+            les données de ce site.</li>
+        </ul>
+        <h2>Combien de temps</h2>
+        <p>Tes messages : le temps de notre échange, puis supprimés, ou plus tôt si tu le demandes. Journaux d'hébergement :
+          selon la politique de Vercel. Valeurs du navigateur : comme décrit ci-dessus.</p>
+        <h2>Tes droits</h2>
+        <p>Tu peux me demander ce que je détiens sur toi, le faire corriger ou supprimer, et t'opposer à son utilisation.
+          Écris-moi sur LinkedIn ou par le formulaire ; je réponds sous 30 jours. En Côte d'Ivoire, tu peux aussi saisir
+          l'ARTCI ; dans l'Union européenne ou au Royaume-Uni, ton autorité de protection des données.</p>
+        <h2>Liens vers d'autres sites</h2>
+        <p>Les liens vers LinkedIn, GitHub ou TryHackMe ouvrent leurs propres sites, avec leurs propres politiques.</p>
+        <h2>Modifications</h2>
+        <p>Si cette page change, la date en haut change avec elle.</p>
+        <a class="back" href="/">cd ~ &nbsp;← retour au portfolio</a>
+      </section>
     </main>
-    <footer>© 2026 Aboubacar Sidick Meite · <a href="/terms.html">Terms of use</a></footer>
+    <footer>© 2026 Aboubacar Sidick Meite · <a href="/terms.html">Terms of use · Conditions d'utilisation</a></footer>
   </body>
 </html>

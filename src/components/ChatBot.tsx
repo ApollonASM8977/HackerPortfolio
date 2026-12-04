@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MessageSquare, X, Send, Bot } from 'lucide-react';
 import type { Page } from '../App';
+import { useLang } from '../i18n/lang';
 import { RESUME_URL } from '../site';
 
 type Msg = { role: 'user' | 'bot'; text: string; time: Date };
@@ -17,10 +18,14 @@ function getGreeting() {
 }
 
 /** First message of the chat, built once when the component mounts. */
-function greetingMessage(): Msg {
+function greetingMessage(lang: 'en' | 'fr'): Msg {
+  const h = new Date().getHours();
+  const hello = h < 6 ? 'Encore debout ? Il est tard 🦉' : h < 12 ? 'Bonjour, hacker ! ☀️' : h < 18 ? 'Bon après-midi ! Prêt à hacker ? 💻' : 'Bonsoir ! Les meilleurs hacks se font la nuit 🌙';
   return {
     role: 'bot',
-    text: `${getGreeting()}\n\nI'm ApolloBot 👾 — Aboubacar's portfolio assistant. Ask me anything or say "help".\n\n💡 Je parle aussi français !`,
+    text: lang === 'fr'
+      ? `${hello}\n\nJe suis ApolloBot 👾, l'assistant du portfolio d'Aboubacar. Pose-moi une question ou tape « aide ».\n\n💡 I speak English too!`
+      : `${getGreeting()}\n\nI'm ApolloBot 👾 — Aboubacar's portfolio assistant. Ask me anything or say "help".\n\n💡 Je parle aussi français !`,
     time: new Date(),
   };
 }
@@ -35,10 +40,13 @@ function getBotResponse(
   input: string,
   userName: string | null,
   navigate?: (p: Page) => void,
+  chatLang: 'en' | 'fr' = 'en',
 ): { text: string; newName?: string; navTo?: Page } {
 
   const i = input.toLowerCase().trim();
-  const isFR = /[àéèêëîïôùûü]|bonjour|salut|merci|oui|non|comment|qui|quoi|quel|projet|compéten|certif|contact|parle|disponib|où\b|tu\b/.test(i);
+  // French when the message looks French, or when the chat is in French and the message does not look English.
+  const isFR = /[àéèêëîïôùûü]|bonjour|salut|merci|oui|non|comment|qui|quoi|quel|projet|compéten|certif|contact|parle|disponib|où\b|tu\b/.test(i)
+    || (chatLang === 'fr' && !/\b(what|who|how|where|your|you|the|hello|hi|hey|are|is|does|can)\b/.test(i));
 
   // ── Greetings
   if (/^(hello|hi\b|hey|yo\b|salut|bonjour|bonsoir|cc\b)/.test(i)) {
@@ -104,6 +112,12 @@ function getBotResponse(
     return isFR
       ? { text: 'Projets clés :\n🛡️ security-kit — scan des secrets, des dépendances et du code de tous mes dépôts (gitleaks, OSV, Semgrep)\n🔐 CipherLab — toolkit crypto complet (React + FastAPI)\n🔢 CryptoMath — RSA, DH from scratch en Python\n🔒 SecureShare — partage de fichiers E2E AES-256 + RSA\n🚕 CommuTaxi — app Flutter avec Firebase\n💰 Atlas Money — app mobile money sécurisée PHP\n\nTout sur : github.com/ApollonASM8977', navTo: 'projects' }
       : { text: 'Key projects:\n🛡️ security-kit — secret, dependency and code scanning for all my repositories (gitleaks, OSV, Semgrep)\n🔐 CipherLab — full crypto toolkit (React + FastAPI)\n🔢 CryptoMath — RSA, DH from scratch in Python\n🔒 SecureShare — AES-256 + RSA-2048 E2E file sharing\n🚕 CommuTaxi — Flutter ride app with Firebase\n💰 Atlas Money — secure PHP mobile money app\n\nAll at: github.com/ApollonASM8977', navTo: 'projects' };
+
+  // ── Audit & security page
+  if (/audit|grc|firewall|s[ée]curit[ée] du site|site security|headers|en-t[êe]tes|m[ée]thode/.test(i))
+    return isFR
+      ? { text: "🛡️ Je t'ouvre la page Audit & Sécurité : le firewall du site en direct, les scans datés et la méthode d'audit en 8 phases (OWASP WSTG, regard GRC).", navTo: 'security' }
+      : { text: "🛡️ Opening the Audit & Security page: the site's live firewall, dated scans and the 8-phase audit method (OWASP WSTG, GRC lens).", navTo: 'security' };
 
   // ── Experience
   if (/exp[ée]rience|parcours|career|carri[èe]re|sunu|sanlam|zephyr|job|emploi|worked/.test(i))
@@ -181,11 +195,12 @@ const QUICK_REPLIES_FR = ['Qui es-tu ?', 'Tes compétences ?', 'Projets', 'Stats
 
 export function ChatBot({ navigate }: { navigate: (p: Page) => void }) {
   const [open, setOpen]       = useState(false);
-  const [messages, setMessages] = useState<Msg[]>(() => [greetingMessage()]);
+  const { lang: siteLang } = useLang();
+  const [messages, setMessages] = useState<Msg[]>(() => [greetingMessage(siteLang)]);
   const [input, setInput]     = useState('');
   const [typing, setTyping]   = useState(false);
   const [userName, setUserName] = useState<string | null>(null);
-  const [lang, setLang]       = useState<'en' | 'fr'>('en');
+  const [lang, setLang]       = useState<'en' | 'fr'>(siteLang);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef  = useRef<HTMLInputElement>(null);
@@ -212,7 +227,7 @@ export function ChatBot({ navigate }: { navigate: (p: Page) => void }) {
     setTyping(true);
 
     setTimeout(() => {
-      const result = getBotResponse(trimmed, userName, navigate);
+      const result = getBotResponse(trimmed, userName, navigate, isFR ? 'fr' : lang);
       if (result.newName) setUserName(result.newName);
       setTyping(false);
       setMessages(prev => [...prev, { role: 'bot', text: result.text, time: new Date() }]);

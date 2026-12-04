@@ -1,35 +1,44 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
-import { useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, GitFork, Shield, ShieldCheck, Key, Terminal, Smartphone, Globe, Lock } from 'lucide-react';
 import { GlitchText } from './GlitchText';
+import { useLang, useT } from '../i18n/lang';
 
 const PROJECTS = [
   { icon: <ShieldCheck className="w-5 h-5" />, name: 'security-kit', color: '#00ff41',
     desc: 'The security checks behind all my repositories: one reusable GitHub workflow (gitleaks on the whole history, OSV-Scanner for dependencies, Semgrep for code) and a local scanner for projects, live websites and mobile apps, with plain-language reports.',
+    descFr: 'Les contrôles de sécurité de tous mes dépôts : un workflow GitHub réutilisable (gitleaks sur tout l\'historique, OSV-Scanner pour les dépendances, Semgrep pour le code) et un scanner local pour les projets, les sites en ligne et les applis mobiles, avec des rapports en langage clair.', cat: 'security',
     tags: ['Python','GitHub Actions','gitleaks','Semgrep','OSV'], github: 'https://github.com/ApollonASM8977/security-kit' },
   { icon: <Lock className="w-5 h-5" />,       name: 'SecureShare', color: '#ff0040',
     desc: 'E2E encrypted file sharing over LAN. AES-256-CBC + RSA-2048 key exchange. PyQt6 GUI with bcrypt auth.',
+    descFr: 'Partage de fichiers chiffré de bout en bout sur réseau local. AES-256-CBC et échange de clés RSA-2048. Interface PyQt6 avec authentification bcrypt.', cat: 'security',
     tags: ['Python','PyQt6','AES-256','RSA-2048'], github: 'https://github.com/ApollonASM8977/secure-file-sharing' },
   { icon: <Key className="w-5 h-5" />,        name: 'CipherLab',   color: '#a855f7',
     desc: 'Complete cryptography toolkit — AES, RSA, DES, Caesar, Vigenère, Base64. React + FastAPI with step-by-step encryption demos.',
+    descFr: 'Boîte à outils cryptographique complète — AES, RSA, DES, César, Vigenère, Base64. React + FastAPI, avec des démonstrations de chiffrement pas à pas.', cat: 'crypto',
     tags: ['Python','React','FastAPI','Cryptography'], github: 'https://github.com/ApollonASM8977/CipherLab' },
   { icon: <Globe className="w-5 h-5" />,      name: 'Atlas Money',  color: '#60a5fa',
     desc: 'Mobile money web app — transfers, withdrawals, admin panel. Secured with prepared statements, bcrypt & CSRF.',
+    descFr: 'Application web de mobile money — transferts, retraits, panneau d\'administration. Sécurisée par requêtes préparées, bcrypt et protection CSRF.', cat: 'security',
     tags: ['PHP','MySQL','Security','Web'], github: 'https://github.com/ApollonASM8977/bank.atlas.bk' },
   { icon: <Shield className="w-5 h-5" />,     name: 'CryptoMath',  color: '#00d4ff',
     desc: 'RSA, Diffie-Hellman, Miller-Rabin primality, Baby-step Giant-step discrete log — from scratch in pure Python.',
+    descFr: 'RSA, Diffie-Hellman, test de primalité de Miller-Rabin, logarithme discret baby-step giant-step — codés de zéro en Python pur.', cat: 'crypto',
     tags: ['Pure Python','Number Theory','RSA','Math'], github: 'https://github.com/ApollonASM8977/CryptoMath' },
   { icon: <Smartphone className="w-5 h-5" />, name: 'CommuTaxi',   color: '#ffcc00',
     desc: 'Flutter ride-booking app — Firebase Auth, Google Maps, real-time tracking, fare estimation, trip history.',
+    descFr: 'Application Flutter de réservation de taxi — Firebase Auth, Google Maps, suivi en temps réel, estimation du prix, historique des trajets.', cat: 'dev',
     tags: ['Flutter','Firebase','Google Maps','Dart'], github: 'https://github.com/ApollonASM8977/TaxiApp-Users' },
   { icon: <Terminal className="w-5 h-5" />,   name: 'AlgoToolkit', color: '#00ff41',
     desc: '8 sorting + 6 searching + 6 data structures + 5 graph algorithms. Each returns complexity analysis and benchmarks.',
+    descFr: '8 tris, 6 recherches, 6 structures de données et 5 algorithmes de graphes. Chacun renvoie son analyse de complexité et ses mesures.', cat: 'dev',
     tags: ['Python','Java','Algorithms','CLI'], github: 'https://github.com/ApollonASM8977/AlgoToolkit' },
 ];
 
 /* ── 3-D tilt card ───────────────────────────────────── */
 function TiltCard({ p, i }: { p: typeof PROJECTS[0]; i: number }) {
+  const { lang } = useLang();
   const cardRef = useRef<HTMLDivElement>(null);
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -86,7 +95,7 @@ function TiltCard({ p, i }: { p: typeof PROJECTS[0]; i: number }) {
 
         <div className="flex-1">
           <h3 className="text-white font-semibold mb-2">{p.name}</h3>
-          <p className="text-[#8f8f8f] text-xs leading-6">{p.desc}</p>
+          <p className="text-[#8f8f8f] text-xs leading-6">{lang === 'fr' ? p.descFr : p.desc}</p>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -108,7 +117,6 @@ function TiltCard({ p, i }: { p: typeof PROJECTS[0]; i: number }) {
 }
 
 /* ── GitHub live stats ───────────────────────────────── */
-import { useEffect, useState } from 'react';
 
 type GhStats = { repos: number; followers: number; stars: number };
 
@@ -123,6 +131,7 @@ function readCachedStats(): GhStats | null {
 }
 
 function GitHubStats() {
+  const t = useT();
   const [stats, setStats] = useState<GhStats | null>(readCachedStats);
   const [err, setErr]     = useState(false);
 
@@ -151,9 +160,9 @@ function GitHubStats() {
     <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.5 }}
       className="flex items-center justify-center gap-6 hacker-panel px-8 py-4">
       {[
-        { label: 'Public Repos', value: stats.repos,     color: '#00ff41' },
-        { label: 'Followers',    value: stats.followers, color: '#00d4ff' },
-        { label: 'Total Stars',  value: stats.stars,     color: '#ffcc00' },
+        { label: t('Public Repos', 'Dépôts publics'), value: stats.repos,     color: '#00ff41' },
+        { label: t('Followers', 'Abonnés'),           value: stats.followers, color: '#00d4ff' },
+        { label: t('Total Stars', 'Étoiles'),         value: stats.stars,     color: '#ffcc00' },
       ].map(s => (
         <div key={s.label} className="text-center">
           <div className="mono font-bold text-lg" style={{ color: s.color }}>{s.value}</div>
@@ -165,33 +174,64 @@ function GitHubStats() {
   );
 }
 
+const FILTERS = [
+  { id: 'all',      en: 'All',               fr: 'Tout' },
+  { id: 'security', en: 'Security & audit',  fr: 'Sécurité & audit' },
+  { id: 'crypto',   en: 'Cryptography',      fr: 'Cryptographie' },
+  { id: 'dev',      en: 'Dev & apps',        fr: 'Dev & applis' },
+] as const;
+
 export function ProjectsSection() {
+  const t = useT();
+  const [filter, setFilter] = useState<typeof FILTERS[number]['id']>('all');
+  const shown = PROJECTS.filter(p => filter === 'all' || p.cat === filter);
   return (
     <div className="flex flex-col items-center w-full px-6 pt-16 pb-32 gap-12">
       <motion.div initial={{ opacity:0, y:24 }} animate={{ opacity:1, y:0 }}
         transition={{ duration:0.5 }} className="text-center">
         <h2 className="text-4xl font-bold text-white mb-4">
-          Featured <GlitchText color="#a855f7">Projects</GlitchText>
+          {t('Featured ', 'Projets ')}<GlitchText color="#a855f7">{t('Projects', 'phares')}</GlitchText>
         </h2>
         <p className="text-[#8f8f8f] text-sm leading-7">
-          Real projects — built, secured, and pushed to GitHub.
+          {t('Real projects — built, secured, and pushed to GitHub.', 'De vrais projets — construits, sécurisés et publiés sur GitHub.')}
         </p>
       </motion.div>
 
       {/* GitHub live stats */}
       <GitHubStats />
 
-      {/* 3D tilt grid */}
-      <div className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {PROJECTS.map((p, i) => <TiltCard key={i} p={p} i={i} />)}
+      {/* Filters: grep the projects by field */}
+      <div role="group" aria-label={t('Filter projects', 'Filtrer les projets')} className="flex flex-wrap justify-center gap-2">
+        <span className="mono text-[#808080] text-xs self-center mr-1" aria-hidden="true">$ grep --type</span>
+        {FILTERS.map(fl => (
+          <button key={fl.id} type="button" onClick={() => setFilter(fl.id)} aria-pressed={filter === fl.id}
+            className={`mono text-xs px-3 py-1.5 rounded-full border transition-all focus-visible:outline-2 focus-visible:outline-[#00d4ff] ${
+              filter === fl.id ? 'border-[#a855f7] text-[#070b10] bg-[#a855f7] font-bold shadow-[0_0_14px_#a855f766]'
+                               : 'border-[#1a2332] text-[#8f8f8f] hover:text-[#a855f7] hover:border-[#a855f755]'}`}>
+            {t(fl.en, fl.fr)}
+          </button>
+        ))}
+        <span className="mono text-[#808080] text-xs self-center ml-1" aria-live="polite">{shown.length} {t('match', 'résultat')}{shown.length > 1 ? (t('es', 's')) : ''}</span>
       </div>
+
+      {/* 3D tilt grid */}
+      <motion.div layout className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <AnimatePresence mode="popLayout">
+          {shown.map((p, i) => (
+            <motion.div key={p.name} layout initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.92 }} transition={{ duration: 0.25 }}>
+              <TiltCard p={p} i={i} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
 
       <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.7 }}>
         <a href="https://github.com/ApollonASM8977" target="_blank" rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-8 py-3 border border-[#a855f755]
                      text-[#a855f7] rounded-lg mono text-sm hover:bg-[#a855f711] transition-all">
           <GitFork className="w-4 h-4" />
-          View all on GitHub
+          {t('View all on GitHub', 'Tout voir sur GitHub')}
         </a>
       </motion.div>
     </div>

@@ -233,3 +233,56 @@ body {
   transition: all 0.2s;
 }
 .chip:hover { border-color: #00ff4144; color: #00d4ff; }
+
+/* ── Firewall animation (Audit & Security page): requests meet the wall, allowed ones cross, blocked ones bounce ── */
+.fw-wall {
+  background: linear-gradient(#00ff41, #00d4ff);
+  box-shadow: 0 0 12px #00ff41aa, 0 0 24px #00ff4155;
+  animation: fw-glow 2.4s ease-in-out infinite;
+}
+@keyframes fw-glow { 50% { box-shadow: 0 0 18px #00ff41, 0 0 36px #00ff4177; } }
+.fw-packet { left: 0; transform: translateX(-100%); }
+.fw-pass {
+  color: #00ff41; border: 1px solid #00ff4166; background: #00ff4114;
+  animation: fw-pass 2.6s linear forwards;
+}
+.fw-block {
+  color: #ffcc00; border: 1px solid #ffcc0066; background: #ffcc0014;
+  animation: fw-block 2.6s ease-in forwards;
+}
+@keyframes fw-pass {
+  from { left: 0; transform: translateX(-100%); }
+  to   { left: 100%; transform: translateX(0); }
+}
+@keyframes fw-block {
+  0%   { left: 0;   transform: translateX(-100%); }
+  45%  { left: 50%; transform: translateX(calc(-100% - 4px)); color: #ffcc00; border-color: #ffcc0066; background: #ffcc0014; }
+  52%  { left: 50%; transform: translateX(calc(-100% - 14px)); color: #ff6b6b; border-color: #ff0040; background: #ff004022; box-shadow: 0 0 14px #ff0040; }
+  60%  { left: 50%; transform: translateX(calc(-100% - 6px)); }
+  100% { left: 50%; transform: translateX(calc(-100% - 30px)); opacity: 0; color: #ff6b6b; border-color: #ff004066; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-wall, .fw-pass, .fw-block { animation: none; }
+}
+
+/* ── Cyber page loader: a scanning bar, a spinner and a hex counter, CSS only ── */
+.cyber-loadbar {
+  background: linear-gradient(90deg, transparent, #00ff41, #00d4ff, transparent);
+  background-size: 40% 100%; background-repeat: no-repeat;
+  animation: cyber-scan 0.9s linear infinite;
+  box-shadow: 0 0 10px #00ff41;
+}
+@keyframes cyber-scan { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+.cyber-spinner {
+  width: 10px; height: 10px; border: 2px solid #00ff4133; border-top-color: #00ff41; border-radius: 50%;
+  animation: cyber-spin 0.6s linear infinite;
+}
+@keyframes cyber-spin { to { transform: rotate(360deg); } }
+.cyber-hex::after { content: ' 0x00'; color: #00d4ff; animation: cyber-hex 1.2s steps(1) infinite; }
+@keyframes cyber-hex {
+  0% { content: ' 0x1F'; } 16% { content: ' 0x3A'; } 33% { content: ' 0x7E'; }
+  50% { content: ' 0xA4'; } 66% { content: ' 0xC9'; } 83% { content: ' 0xFF'; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cyber-loadbar, .cyber-spinner, .cyber-hex::after { animation: none; }
+}

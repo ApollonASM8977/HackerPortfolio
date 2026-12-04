@@ -8,6 +8,8 @@ import { CursorGlow }          from './components/CursorGlow';
 import { LoadingScreen }       from './components/LoadingScreen';
 import { KeyboardShortcuts }   from './components/KeyboardShortcuts';
 import { HomePage }            from './pages/HomePage';
+import { LangToggle }          from './components/LangToggle';
+import { useT }                from './i18n/lang';
 
 /* The home page ships in the first file; the other pages load on their own, then are fetched in the
    background once the home page is shown, so changing page stays instant. */
@@ -15,25 +17,32 @@ const loadAbout      = () => import('./pages/AboutPage');
 const loadChallenges = () => import('./pages/ChallengesPage');
 const loadProjects   = () => import('./pages/ProjectsPage');
 const loadContact    = () => import('./pages/ContactPage');
+const loadSecurity   = () => import('./pages/SecurityPage');
 const AboutPage      = lazy(() => loadAbout().then(m => ({ default: m.AboutPage })));
 const ChallengesPage = lazy(() => loadChallenges().then(m => ({ default: m.ChallengesPage })));
 const ProjectsPage   = lazy(() => loadProjects().then(m => ({ default: m.ProjectsPage })));
 const ContactPage    = lazy(() => loadContact().then(m => ({ default: m.ContactPage })));
+const SecurityPage   = lazy(() => loadSecurity().then(m => ({ default: m.SecurityPage })));
 
 /* Shown only on a slow network, while a page is still downloading */
 function PageLoading() {
+  const t = useT();
   return (
-    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[9998] px-3 py-1.5 rounded-full border border-[#00ff4133]
-                    bg-[#0d1117] mono text-[#00ff41] text-xs" role="status" aria-live="polite">
-      loading<span className="blink">█</span>
-    </div>
+    <>
+      <div className="cyber-loadbar fixed top-0 left-0 right-0 h-0.5 z-[9999]" aria-hidden="true" />
+      <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[9998] px-3 py-1.5 rounded-full border border-[#00ff4133]
+                      bg-[#0d1117] mono text-[#00ff41] text-xs flex items-center gap-2 shadow-[0_0_16px_#00ff4133]" role="status" aria-live="polite">
+        <span className="cyber-spinner" aria-hidden="true" />
+        {t('decrypting', 'déchiffrement')}<span className="cyber-hex" aria-hidden="true" /><span className="blink">█</span>
+      </div>
+    </>
   );
 }
 
-export type Page = 'home' | 'about' | 'challenges' | 'projects' | 'contact';
+export type Page = 'home' | 'about' | 'challenges' | 'projects' | 'contact' | 'security';
 
 const PAGE_ORDER: Record<Page, number> = {
-  home: 0, about: 1, challenges: 2, projects: 3, contact: 4,
+  home: 0, about: 1, challenges: 2, projects: 3, contact: 4, security: 5,
 };
 
 function getTransitionClasses(from: Page, to: Page) {
@@ -99,7 +108,7 @@ export default function App() {
   /* Fetch the other pages in the background once the first screen is done */
   useEffect(() => {
     if (loading) return;
-    const t = setTimeout(() => { loadAbout(); loadChallenges(); loadProjects(); loadContact(); }, 1500);
+    const t = setTimeout(() => { loadAbout(); loadChallenges(); loadProjects(); loadContact(); loadSecurity(); }, 1500);
     return () => clearTimeout(t);
   }, [loading]);
 
@@ -152,6 +161,7 @@ export default function App() {
             title="Keyboard shortcuts (?)"
           >?</button>
         )}
+        {!loading && <LangToggle />}
 
         {pagePending && <PageLoading />}
         <Suspense fallback={<PageLoading />}>
@@ -161,6 +171,7 @@ export default function App() {
             {page === 'challenges' && <ChallengesPage {...pageProps} />}
             {page === 'projects'   && <ProjectsPage   {...pageProps} />}
             {page === 'contact'    && <ContactPage    {...pageProps} />}
+            {page === 'security'   && <SecurityPage   {...pageProps} />}
           </main>
         </Suspense>
       </div>

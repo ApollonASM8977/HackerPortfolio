@@ -3,19 +3,21 @@ import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import type { Page } from '../App';
+import { useLang } from '../i18n/lang';
 
 const SHORTCUTS = [
-  { keys: ['G', 'H'], desc: 'Go to Home',       page: 'home'       as Page },
-  { keys: ['G', 'A'], desc: 'Go to About',       page: 'about'      as Page },
-  { keys: ['G', 'C'], desc: 'Go to Challenges',  page: 'challenges' as Page },
-  { keys: ['G', 'P'], desc: 'Go to Projects',    page: 'projects'   as Page },
-  { keys: ['G', 'K'], desc: 'Go to Contact',     page: 'contact'    as Page },
+  { keys: ['G', 'H'], desc: 'Go to Home', descFr: 'Aller à l\'accueil',       page: 'home'       as Page },
+  { keys: ['G', 'A'], desc: 'Go to About', descFr: 'Aller à À propos',       page: 'about'      as Page },
+  { keys: ['G', 'C'], desc: 'Go to Challenges', descFr: 'Aller aux défis',  page: 'challenges' as Page },
+  { keys: ['G', 'P'], desc: 'Go to Projects', descFr: 'Aller aux projets',    page: 'projects'   as Page },
+  { keys: ['G', 'S'], desc: 'Go to Audit & Security', descFr: 'Aller à Audit & Sécurité', page: 'security' as Page },
+  { keys: ['G', 'K'], desc: 'Go to Contact', descFr: 'Aller au contact',     page: 'contact'    as Page },
 ];
 
 const MISC = [
-  { keys: ['?'],                      desc: 'Show this help' },
-  { keys: ['→→↑↑←↑←↑', 'B', 'A'],   desc: 'Konami code — ROOT ACCESS' },
-  { keys: ['ESC'],                    desc: 'Close overlay / modal' },
+  { keys: ['?'],                      desc: 'Show this help', descFr: 'Afficher cette aide' },
+  { keys: ['→→↑↑←↑←↑', 'B', 'A'],   desc: 'Konami code — ROOT ACCESS', descFr: 'Code Konami — ROOT ACCESS' },
+  { keys: ['ESC'],                    desc: 'Close overlay / modal', descFr: 'Fermer la fenêtre' },
 ];
 
 interface Props {
@@ -25,6 +27,7 @@ interface Props {
 }
 
 export function KeyboardShortcuts({ open, onClose, navigate }: Props) {
+  const { lang } = useLang();
   // global key listener — G+letter combos
   useEffect(() => {
     let gPressed = false;
@@ -45,7 +48,7 @@ export function KeyboardShortcuts({ open, onClose, navigate }: Props) {
         return;
       }
       if (gPressed) {
-        const map: Record<string, Page> = { h:'home', a:'about', c:'challenges', p:'projects', k:'contact' };
+        const map: Record<string, Page> = { h:'home', a:'about', c:'challenges', p:'projects', s:'security', k:'contact' };
         const dest = map[e.key.toLowerCase()];
         if (dest) { navigate(dest); gPressed = false; onClose(); }
       }
@@ -78,7 +81,7 @@ export function KeyboardShortcuts({ open, onClose, navigate }: Props) {
             {/* header */}
             <div className="flex items-center justify-between mb-5">
               <div>
-                <div className="mono text-[#00ff41] font-bold text-sm">Keyboard Shortcuts</div>
+                <div className="mono text-[#00ff41] font-bold text-sm">{lang === 'fr' ? 'Raccourcis clavier' : 'Keyboard Shortcuts'}</div>
                 <div className="mono text-[#808080] text-xs mt-0.5">$ man keyboard</div>
               </div>
               <button onClick={onClose}
@@ -97,12 +100,12 @@ export function KeyboardShortcuts({ open, onClose, navigate }: Props) {
                     onClick={() => { navigate(s.page); onClose(); }}
                     className="flex items-center justify-between group hover:bg-[#0d1117] rounded px-2 py-1.5 transition-colors"
                   >
-                    <span className="text-[#8f8f8f] text-xs group-hover:text-[#aaa] transition-colors">{s.desc}</span>
+                    <span className="text-[#8f8f8f] text-xs group-hover:text-[#aaa] transition-colors">{lang === 'fr' ? s.descFr : s.desc}</span>
                     <div className="flex items-center gap-1">
                       {s.keys.map((k, j) => (
                         <span key={j}>
                           <kbd className="px-2 py-0.5 rounded border border-[#1a2332] mono text-[10px] text-[#00ff41] bg-[#070b10]">{k}</kbd>
-                          {j < s.keys.length - 1 && <span className="text-[#808080] text-[10px] mx-0.5">then</span>}
+                          {j < s.keys.length - 1 && <span className="text-[#808080] text-[10px] mx-0.5">{lang === 'fr' ? 'puis' : 'then'}</span>}
                         </span>
                       ))}
                     </div>
@@ -113,11 +116,11 @@ export function KeyboardShortcuts({ open, onClose, navigate }: Props) {
 
             {/* misc */}
             <div>
-              <div className="mono text-[#808080] text-[10px] mb-2 tracking-widest uppercase">Other</div>
+              <div className="mono text-[#808080] text-[10px] mb-2 tracking-widest uppercase">{lang === 'fr' ? 'Autres' : 'Other'}</div>
               <div className="flex flex-col gap-2">
                 {MISC.map((s, i) => (
                   <div key={i} className="flex items-center justify-between px-2 py-1.5">
-                    <span className="text-[#8f8f8f] text-xs">{s.desc}</span>
+                    <span className="text-[#8f8f8f] text-xs">{lang === 'fr' ? s.descFr : s.desc}</span>
                     <div className="flex items-center gap-1">
                       {s.keys.map((k, j) => (
                         <kbd key={j} className="px-2 py-0.5 rounded border border-[#1a2332] mono text-[10px] text-[#ffcc00] bg-[#070b10]">{k}</kbd>

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { GlitchText } from './GlitchText';
 import { RESUME_URL } from '../site';
+import { useLang, useT } from '../i18n/lang';
 
 /* ── Animated counter hook ───────────────────────────── */
 function useAnimatedCounter(target: number, duration = 1400) {
@@ -69,12 +70,13 @@ function identifyHash(h: string): { type: string; bits: number | null; color: st
 }
 
 function HashIdentifier() {
+  const t = useT();
   const [input, setInput] = useState('');
   const result = identifyHash(input);
 
   return (
     <div className="hacker-panel p-5 w-full flex flex-col gap-3">
-      <div className="mono text-[#808080] text-xs">$ hash-identifier — paste any hash</div>
+      <div className="mono text-[#808080] text-xs">$ hash-identifier — {t('paste any hash', 'colle un hash')}</div>
       <input
         value={input}
         onChange={e => setInput(e.target.value)}
@@ -108,33 +110,33 @@ function HashIdentifier() {
 
 /* ───────────────────── DATA ────────────────────────── */
 const QUOTES = [
-  { text: 'The quieter you become, the more you are able to hear.', author: 'Kali Linux' },
-  { text: 'Security is not a product, but a process.', author: 'Bruce Schneier' },
-  { text: 'The only truly secure system is one that is powered off.', author: 'Gene Spafford' },
-  { text: 'To catch a hacker, you must think like a hacker.', author: 'Unknown' },
-  { text: 'Given enough eyeballs, all bugs are shallow.', author: "Linus's Law" },
-  { text: 'There are only two types of companies: those that have been hacked, and those that will be.', author: 'Robert Mueller' },
-  { text: 'Privacy is not for the paranoid — it is for the prepared.', author: 'Unknown' },
-  { text: 'In cybersecurity, offense informs defense.', author: 'Unknown' },
-  { text: 'Hackers are the immune system of the information age.', author: 'Ralph Nader' },
-  { text: 'The art of war is to subdue the enemy without fighting.', author: 'Sun Tzu' },
+  { text: 'The quieter you become, the more you are able to hear.', fr: 'Plus tu te fais discret, plus tu entends.', author: 'Kali Linux' },
+  { text: 'Security is not a product, but a process.', fr: 'La sécurité n\'est pas un produit, c\'est un processus.', author: 'Bruce Schneier' },
+  { text: 'The only truly secure system is one that is powered off.', fr: 'Le seul système vraiment sûr est un système éteint.', author: 'Gene Spafford' },
+  { text: 'To catch a hacker, you must think like a hacker.', fr: 'Pour attraper un hacker, il faut penser comme un hacker.', author: 'Unknown', authorFr: 'Anonyme' },
+  { text: 'Given enough eyeballs, all bugs are shallow.', fr: 'Avec assez de regards, tous les bugs sont visibles.', author: "Linus's Law" },
+  { text: 'There are only two types of companies: those that have been hacked, and those that will be.', fr: 'Il n\'y a que deux types d\'entreprises : celles qui ont été piratées, et celles qui le seront.', author: 'Robert Mueller' },
+  { text: 'Privacy is not for the paranoid — it is for the prepared.', fr: 'La vie privée n\'est pas pour les paranoïaques, mais pour ceux qui se préparent.', author: 'Unknown', authorFr: 'Anonyme' },
+  { text: 'In cybersecurity, offense informs defense.', fr: 'En cybersécurité, l\'attaque nourrit la défense.', author: 'Unknown', authorFr: 'Anonyme' },
+  { text: 'Hackers are the immune system of the information age.', fr: 'Les hackers sont le système immunitaire de l\'ère de l\'information.', author: 'Ralph Nader' },
+  { text: 'The art of war is to subdue the enemy without fighting.', fr: 'L\'art de la guerre, c\'est de soumettre l\'ennemi sans combattre.', author: 'Sun Tzu' },
 ];
 
 const STATS = [
-  { label: 'TryHackMe Rank',  value: '[0xA] WIZARD', color: '#00d4ff' },
-  { label: 'Global Position', value: 'Top 4%',        color: '#ffcc00' },
-  { label: 'Badges Earned',   value: '21',            color: '#00ff41' },
-  { label: 'Rooms Completed', value: '98',            color: '#ff6b6b' },
+  { label: 'TryHackMe Rank',  fr: 'Rang TryHackMe',    value: '[0xA] WIZARD', color: '#00d4ff' },
+  { label: 'Global Position', fr: 'Position mondiale', value: 'Top 4%',        color: '#ffcc00' },
+  { label: 'Badges Earned',   fr: 'Badges gagnés',     value: '21',            color: '#00ff41' },
+  { label: 'Rooms Completed', fr: 'Salles terminées',  value: '98',            color: '#ff6b6b' },
 ];
 
 const SKILLS = [
   { name: 'Linux / Bash',        pct: 90, color: '#00ff41' },
   { name: 'Python',              pct: 85, color: '#4B8BBE' },
-  { name: 'Cryptography',        pct: 82, color: '#ffcc00' },
+  { name: 'Cryptography', fr: 'Cryptographie', pct: 82, color: '#ffcc00' },
   { name: 'React / TypeScript',  pct: 75, color: '#61DAFB' },
-  { name: 'Network Security',    pct: 75, color: '#00d4ff' },
+  { name: 'Network Security', fr: 'Sécurité réseau', pct: 75, color: '#00d4ff' },
   { name: 'PHP / MySQL',         pct: 70, color: '#777BB4' },
-  { name: 'Penetration Testing', pct: 70, color: '#ff0040' },
+  { name: 'Penetration Testing', fr: 'Tests d\'intrusion', pct: 70, color: '#ff0040' },
   { name: 'Flutter / Dart',      pct: 65, color: '#54C5F8' },
 ];
 
@@ -143,7 +145,7 @@ const RADAR_SKILLS = [
   { label: 'Python', value: 85 },
   { label: 'Crypto', value: 82 },
   { label: 'React/TS', value: 75 },
-  { label: 'Network', value: 75 },
+  { label: 'Network', fr: 'Réseau', value: 75 },
   { label: 'Pentest', value: 70 },
 ];
 
@@ -154,36 +156,49 @@ const TOOLS = [
 ];
 
 const CERTS = [
-  { name: 'Fortinet Certified Associate (FCA) — Cybersecurity', icon: '🛡️', status: 'Valid to 2028', color: '#00ff41' },
-  { name: 'EC-Council — CSCU',                       icon: '🔐', status: 'Obtained',          color: '#00ff41' },
-  { name: 'Fortinet — NSE 2 Network Security',       icon: '🔒', status: 'Obtained',          color: '#00ff41' },
-  { name: 'IBM SkillsBuild — Cybersecurity',         icon: '🧩', status: '2026',              color: '#00d4ff' },
-  { name: 'Cisco — Introduction to Cybersecurity',   icon: '🌐', status: '2026',              color: '#00d4ff' },
-  { name: 'TryHackMe — Intro to Cybersecurity Path', icon: '🧠', status: 'Aug 24 2024',       color: '#00d4ff' },
-  { name: 'TryHackMe — Pre Security Path',           icon: '🔑', status: 'Sep 8 2024',        color: '#00d4ff' },
-  { name: 'ISC2 Certified in Cybersecurity (CC)',    icon: '📘', status: 'Candidate',         color: '#ffcc00' },
-  { name: 'CompTIA Security+',                       icon: '📡', status: 'Preparing',         color: '#ffcc00' },
+  { name: 'ISC2 Certified in Cybersecurity (CC)',    icon: '🛡️', status: ['Obtained', 'Obtenue'],                       color: '#00ff41' },
+  { name: 'Fortinet Certified Associate (FCA) — Cybersecurity', icon: '🔒', status: ['Valid to 2028', "Valide jusqu'en 2028"], color: '#00ff41' },
+  { name: 'EC-Council — CSCU',                       icon: '🔐', status: ['Obtained', 'Obtenue'],                       color: '#00ff41' },
+  { name: 'Fortinet — NSE 2 Network Security',       icon: '🌐', status: ['Obtained', 'Obtenue'],                       color: '#00ff41' },
+  { name: 'IBM SkillsBuild — Cybersecurity',         icon: '🧩', status: ['Obtained 2026', 'Obtenue 2026'],             color: '#00ff41' },
+  { name: 'Cisco — Introduction to Cybersecurity',   icon: '📶', status: ['Obtained 2026', 'Obtenue 2026'],             color: '#00ff41' },
+  { name: 'TryHackMe — Intro to Cybersecurity Path', icon: '🧠', status: ['Aug 24 2024', '24 août 2024'],               color: '#00d4ff' },
+  { name: 'TryHackMe — Pre Security Path',           icon: '🔑', status: ['Sep 8 2024', '8 sept. 2024'],                color: '#00d4ff' },
+  { name: 'CompTIA Security+',                       icon: '📡', status: ['Preparing', 'En préparation'],               color: '#ffcc00' },
+  { name: 'ISO/IEC 27001 Foundation',                icon: '📋', status: ['Planned', 'Prévue'],                         color: '#ffcc00' },
 ];
 
 /* Work experience: facts from the owner's own profile kit (2026-12-01). Nothing confidential about an employer:
    no figures, no subsidiary names, no screenshots. */
 const EXPERIENCE = [
-  { role: 'Data Engineering Intern', org: 'SUNU Re (SUNU Réassurance)', place: 'Abidjan', dates: 'Jun 2026 – present', color: '#00d4ff',
+  { role: 'Data Engineering Intern', roleFr: 'Stagiaire data engineer', org: 'SUNU Re (SUNU Réassurance)', place: 'Abidjan', dates: 'Jun 2026 – present', datesFr: 'juin 2026 – aujourd\'hui', color: '#00d4ff',
+    pointsFr: ['Automatisation d\'un pipeline de données comptables multi-pays pour plusieurs filiales : collecte, nettoyage, rapprochement, restitution dans Power BI.',
+               'Python et SQL sur PostgreSQL, orchestration avec Mage AI, modélisation avec Power Query.',
+               'Contrôles de cohérence entre les données sources et les tableaux de bord avant chaque rapport.'],
     points: ['Automated a multi-country accounting data pipeline for several subsidiaries: ingestion, cleaning, reconciliation, Power BI reporting.',
              'Python and SQL on PostgreSQL, orchestration with Mage AI, modelling with Power Query.',
              'Consistency checks between source data and dashboards before every report.'],
     tags: ['Python', 'PostgreSQL', 'SQL', 'Mage AI', 'Power BI', 'ETL'] },
-  { role: 'IT Support & Network Security Intern', org: 'Sanlam Alliance', place: 'Abidjan', dates: 'Jul 2023 – Mar 2024 · 9 months', color: '#00ff41',
+  { role: 'IT Support & Network Security Intern', roleFr: 'Stagiaire support IT et sécurité réseau', org: 'Sanlam Alliance', place: 'Abidjan', dates: 'Jul 2023 – Mar 2024 · 9 months', datesFr: 'juil. 2023 – mars 2024 · 9 mois', color: '#00ff41',
+    pointsFr: ['Support niveau 1 et 2 pour plus de 50 utilisateurs, tickets suivis dans GLPI.',
+               'Supervision du réseau et détection d\'incidents avec Centreon.',
+               'Configuration d\'équipements Fortinet FortiGate et Cisco ; comptes utilisateurs et contrôle d\'accès.',
+               'Procédures informatiques et documentation technique.'],
     points: ['Level 1 and 2 helpdesk for 50+ users, tickets tracked in GLPI.',
              'Network monitoring and incident detection with Centreon.',
              'Configuration of Fortinet FortiGate and Cisco equipment; user accounts and access control.',
              'IT procedures and technical documentation.'],
     tags: ['Fortinet FortiGate', 'Cisco', 'Centreon', 'GLPI', 'Access control'] },
-  { role: 'Co-founder', org: 'Zephyr Pulse', place: '', dates: '', color: '#a855f7',
+  { role: 'Co-founder', roleFr: 'Co-fondateur', org: 'Zephyr Pulse', place: '', dates: '', datesFr: '', color: '#a855f7',
+    pointsFr: ['Mise en place de l\'architecture des comptes et du déploiement (GitHub, Cloudflare, Supabase, Firebase, Vercel, Stripe) et de Google Workspace.',
+               'Rédaction de guides d\'exploitation structurés pour l\'équipe.'],
     points: ['Set up the accounts and deployment architecture (GitHub, Cloudflare, Supabase, Firebase, Vercel, Stripe) and Google Workspace.',
              'Wrote structured operations guides for the team.'],
     tags: ['GitHub', 'Cloudflare', 'Supabase', 'Vercel'] },
-  { role: 'Security tooling & labs', org: 'Independent', place: '', dates: 'ongoing', color: '#ffcc00',
+  { role: 'Security tooling & labs', roleFr: 'Outils de sécurité et labos', org: 'Independent', place: '', dates: 'ongoing', datesFr: 'en continu', color: '#ffcc00',
+    pointsFr: ['security-kit : un workflow réutilisable (gitleaks, OSV-Scanner, Semgrep) qui scanne chacun de mes dépôts, et un scanner local pour les projets, les sites en ligne et les applis mobiles.',
+               'Labo de tests d\'intrusion isolé : découverte, scan, analyse et rapport, jamais sur de vraies cibles.',
+               'TryHackMe [0xA] WIZARD : top 4 % mondial, 98 salles.'],
     points: ['security-kit: one reusable workflow (gitleaks, OSV-Scanner, Semgrep) that scans every one of my repositories, plus a local scanner for projects, live sites and mobile apps.',
              'Isolated penetration testing lab: discovery, scanning, analysis and reporting, never against real targets.',
              'TryHackMe [0xA] WIZARD: top 4% worldwide, 98 rooms.'],
@@ -191,22 +206,24 @@ const EXPERIENCE = [
 ];
 
 const INTERESTS = [
-  '🔐 Cryptography & Information Security',
-  '🧠 Ethical Hacking & CTF Challenges',
-  '📡 Network Security & Vulnerability Assessment',
-  '⚙️  Algorithms & Data Structures',
-  '💻 Full-Stack Web Development',
+  ['📋 GRC, IT audit & compliance (ISO/IEC 27001)', '📋 GRC, audit SI et conformité (ISO/IEC 27001)'],
+  ['🔐 Cryptography & Information Security', "🔐 Cryptographie et sécurité de l'information"],
+  ['🧠 Ethical Hacking & CTF Challenges', '🧠 Hacking éthique et défis CTF'],
+  ['📡 Network Security & Vulnerability Assessment', '📡 Sécurité réseau et analyse de vulnérabilités'],
+  ['⚙️  Security automation (Python, SQL)', '⚙️  Automatisation de la sécurité (Python, SQL)'],
+  ['💻 Full-Stack Web Development', '💻 Développement web full-stack'],
 ];
 
 const TIMELINE = [
-  { year: '2019', title: 'B.S. Computer Science — Started', place: 'International University of Grand-Bassam (IUGB) 🇨🇮', color: '#00ff41' },
-  { year: '2023', title: 'TryHackMe — First room', place: 'Started ethical hacking journey · 589 events Y1', color: '#00d4ff' },
-  { year: '2023', title: 'TryHackMe WIZARD rank [0xA]', place: 'Top 4% worldwide — 21 badges earned', color: '#ffcc00' },
-  { year: '2023', title: 'IT Support & Network Security Intern', place: 'Sanlam Alliance, Abidjan · Jul 2023 – Mar 2024', color: '#00ff41' },
-  { year: '2024', title: 'M.S. Cybersecurity — Started', place: 'Montclair State University, NJ 🇺🇸', color: '#a855f7' },
-  { year: '2025', title: '98+ Rooms · 13 CTF challenges built', place: 'TryHackMe | Portfolio launch', color: '#ff6b6b' },
-  { year: '2026', title: 'M.S. Cybersecurity — Graduated 🎓', place: 'Montclair State University · May 12, 2026', color: '#00d4ff' },
-  { year: '2026', title: 'Data Engineering Intern', place: 'SUNU Re, Abidjan · Jun 2026 – present', color: '#a855f7' },
+  { year: '2019', title: ['B.S. Computer Science — Started', 'Licence en informatique — début'], place: ['International University of Grand-Bassam (IUGB) 🇨🇮', 'International University of Grand-Bassam (IUGB) 🇨🇮'], color: '#00ff41' },
+  { year: '2023', title: ['TryHackMe — First room', 'TryHackMe — première salle'], place: ['Started ethical hacking journey · 589 events Y1', 'Début du hacking éthique · 589 activités la 1re année'], color: '#00d4ff' },
+  { year: '2023', title: ['TryHackMe WIZARD rank [0xA]', 'Rang TryHackMe WIZARD [0xA]'], place: ['Top 4% worldwide — 21 badges earned', 'Top 4 % mondial — 21 badges gagnés'], color: '#ffcc00' },
+  { year: '2023', title: ['IT Support & Network Security Intern', 'Stagiaire support IT et sécurité réseau'], place: ['Sanlam Alliance, Abidjan · Jul 2023 – Mar 2024', 'Sanlam Alliance, Abidjan · juil. 2023 – mars 2024'], color: '#00ff41' },
+  { year: '2024', title: ['M.S. Cybersecurity — Started', 'Master en cybersécurité — début'], place: ['Montclair State University, NJ 🇺🇸', 'Montclair State University, New Jersey 🇺🇸'], color: '#a855f7' },
+  { year: '2024', title: ['ISC2 Certified in Cybersecurity (CC)', 'ISC2 Certified in Cybersecurity (CC)'], place: ['Security principles, access control, network security, operations, continuity', 'Principes de sécurité, contrôle d\'accès, sécurité réseau, opérations, continuité'], color: '#00ff41' },
+  { year: '2025', title: ['98+ Rooms · 13 CTF challenges built', '98+ salles · 13 défis CTF créés'], place: ['TryHackMe | Portfolio launch', 'TryHackMe | lancement du portfolio'], color: '#ff6b6b' },
+  { year: '2026', title: ['M.S. Cybersecurity — Graduated 🎓', 'Master en cybersécurité — diplômé 🎓'], place: ['Montclair State University · May 12, 2026', 'Montclair State University · 12 mai 2026'], color: '#00d4ff' },
+  { year: '2026', title: ['Data Engineering Intern', 'Stagiaire data engineer'], place: ['SUNU Re, Abidjan · Jun 2026 – present', 'SUNU Re, Abidjan · juin 2026 – aujourd\'hui'], color: '#a855f7' },
 ];
 
 const BADGES: { name: string; rarity: 'Legendary' | 'Epic' | 'Rare' | 'Uncommon' | 'Common' | 'Seasonal'; color: string; icon: string }[] = [
@@ -242,6 +259,7 @@ const f = (d = 0) => ({
 
 /* ───────────────────── SUB-COMPONENTS ──────────────── */
 function QuoteRotator() {
+  const { lang } = useLang();
   const [idx, setIdx] = useState(0);
   const [visible, setVisible] = useState(true);
   useEffect(() => {
@@ -260,8 +278,8 @@ function QuoteRotator() {
           <motion.div key={idx} initial={{ opacity:0, y:8 }} animate={{ opacity:1, y:0 }}
             exit={{ opacity:0, y:-8 }} transition={{ duration:0.4 }}
             className="flex flex-col items-center gap-1">
-            <p className="text-[#aaa] text-sm italic leading-6 max-w-lg">"{q.text}"</p>
-            <span className="text-[#00ff41] text-xs mono">— {q.author}</span>
+            <p className="text-[#aaa] text-sm italic leading-6 max-w-lg">« {lang === 'fr' ? q.fr : q.text} »</p>
+            <span className="text-[#00ff41] text-xs mono">— {lang === 'fr' && 'authorFr' in q ? q.authorFr : q.author}</span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -270,6 +288,7 @@ function QuoteRotator() {
 }
 
 function RadarChart() {
+  const { lang } = useLang();
   const cx = 130, cy = 130, r = 95;
   const n = RADAR_SKILLS.length;
   const angle = (i: number) => (i * (2 * Math.PI / n)) - Math.PI / 2;
@@ -310,7 +329,7 @@ function RadarChart() {
           return (
             <text key={i} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="middle"
               fill="#aaa" fontSize="9.5" fontFamily="Fira Code, monospace">
-              {s.label}
+              {lang === 'fr' && 'fr' in s ? s.fr : s.label}
             </text>
           );
         })}
@@ -330,11 +349,12 @@ function RadarChart() {
 const RARITY_ORDER: Record<string, number> = { Legendary: 0, Epic: 1, Rare: 2, Uncommon: 3, Common: 4, Seasonal: 5 };
 
 function BadgesShowcase() {
+  const t = useT();
   const sorted = [...BADGES].sort((a, b) => RARITY_ORDER[a.rarity] - RARITY_ORDER[b.rarity]);
   return (
     <div className="hacker-panel p-6 w-full flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <div className="mono text-[#808080] text-xs">$ ls ~/.thm/badges/ &nbsp;·&nbsp; {BADGES.length} earned</div>
+        <div className="mono text-[#808080] text-xs">$ ls ~/.thm/badges/ &nbsp;·&nbsp; {BADGES.length} {t('earned', 'gagnés')}</div>
         <a href="https://tryhackme.com/p/exterminator" target="_blank" rel="noopener noreferrer"
           className="mono text-[10px] text-[#00d4ff] hover:underline">tryhackme.com/p/exterminator ↗</a>
       </div>
@@ -368,6 +388,7 @@ function BadgesShowcase() {
 }
 
 function Timeline() {
+  const { lang } = useLang();
   return (
     <div className="flex flex-col gap-0 w-full max-w-lg relative">
       <p className="mono text-[#808080] text-xs mb-6 text-center">$ git log --oneline career</p>
@@ -391,8 +412,8 @@ function Timeline() {
           </div>
           {/* Content */}
           <div className="flex-1 hacker-panel px-4 py-2.5">
-            <div className="text-white text-xs font-semibold">{item.title}</div>
-            <div className="text-[#8f8f8f] text-xs mt-0.5">{item.place}</div>
+            <div className="text-white text-xs font-semibold">{item.title[lang === 'fr' ? 1 : 0]}</div>
+            <div className="text-[#8f8f8f] text-xs mt-0.5">{item.place[lang === 'fr' ? 1 : 0]}</div>
           </div>
         </motion.div>
       ))}
@@ -402,6 +423,7 @@ function Timeline() {
 
 /* ── Animated stat card ──────────────────────────────── */
 function AnimatedStatCard({ stat, delay }: { stat: typeof STATS[0]; delay: number }) {
+  const { lang } = useLang();
   // Parse numeric value (e.g. "98", "21", "Top 4%")
   const numeric = parseInt(stat.value.replace(/\D/g, ''));
   const isNumeric = !isNaN(numeric) && String(numeric).length > 0 && /^\d/.test(stat.value.replace(/\D/, ''));
@@ -415,55 +437,76 @@ function AnimatedStatCard({ stat, delay }: { stat: typeof STATS[0]; delay: numbe
         style={{ color: stat.color, textShadow:`0 0 10px ${stat.color}88` }}>
         {display}
       </div>
-      <div className="text-[#808080] text-xs text-center">{stat.label}</div>
+      <div className="text-[#808080] text-xs text-center">{lang === 'fr' ? stat.fr : stat.label}</div>
     </motion.div>
   );
 }
 
 /* ───────────────────── MAIN ────────────────────────── */
 export function AboutSection() {
+  const { lang } = useLang();
+  const t = useT();
   return (
     <div className="flex flex-col items-center w-full px-6 pt-16 pb-32 gap-20">
 
       {/* Title + CV */}
       <motion.div {...f(0)} className="text-center flex flex-col items-center gap-4">
         <h2 className="text-4xl font-bold text-white mb-1">
-          About <GlitchText color="#00ff41">Me</GlitchText>
+          {t('About ', 'À ')}<GlitchText color="#00ff41">{t('Me', 'propos')}</GlitchText>
         </h2>
         <p className="text-[#8f8f8f] text-sm leading-7">
-          Junior cybersecurity analyst · security, data &amp; automation — Abidjan, open to remote
+          {t('Junior cybersecurity & GRC analyst · IT audit, security testing & automation — Abidjan, open to remote',
+             'Analyste cybersécurité & GRC junior · audit SI, tests de sécurité et automatisation — Abidjan, ouvert au télétravail')}
         </p>
         {RESUME_URL && (
           <a href={RESUME_URL} download
             className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#00ff4155]
                        rounded-lg mono text-xs text-[#00ff41] hover:bg-[#00ff4111] transition-all">
-            ↑ Download Resume (PDF)
+            ↑ {t('Download Resume (PDF)', 'Télécharger mon CV (PDF)')}
           </a>
         )}
       </motion.div>
 
       {/* Bio */}
       <motion.div {...f(0.1)} className="flex flex-col items-center gap-5 w-full max-w-2xl text-center">
+        {lang === 'fr' ? (<>
+        <p className="text-[#aaa] leading-8 text-sm">
+          Je suis{' '}
+          <span className="text-[#00ff41]">analyste cybersécurité junior</span>, titulaire d'un master en cybersécurité de
+          Montclair State University (mai 2026), avec{' '}
+          <span className="text-[#00d4ff]">15 mois de stages</span> en assurance et réassurance à Abidjan.
+          Je me dirige vers la <span className="text-[#ffcc00]">GRC et l'audit des systèmes d'information</span> : analyser les
+          risques, tester les contrôles, documenter des preuves qu'un auditeur peut suivre. Mes tests de sécurité en labo et
+          mes propres outils me donnent le regard technique derrière chaque contrôle.
+        </p>
+        <p className="text-[#aaa] leading-8 text-sm">
+          Sur TryHackMe, j'ai le rang{' '}
+          <span className="text-[#00d4ff] font-bold">[0xA] WIZARD</span>, dans le{' '}
+          <span className="text-[#ffcc00]">top 4 %</span> mondial, avec 21 badges et 98 salles.
+        </p>
+        </>) : (<>
         <p className="text-[#aaa] leading-8 text-sm">
           I'm a{' '}
           <span className="text-[#00ff41]">junior cybersecurity analyst</span>{' '}
           with an M.S. in Cybersecurity from Montclair State University (May 2026) and{' '}
           <span className="text-[#00d4ff]">15 months of internships</span> in insurance and reinsurance in Abidjan.
-          I secure networks, test systems in isolated labs, build my own security tooling, and automate
-          the repetitive parts with Python and SQL.
+          I'm heading toward <span className="text-[#ffcc00]">GRC and IT audit</span>: assessing risk, testing controls and
+          documenting evidence an auditor can follow. My lab security testing and my own tooling give me the technical
+          view behind every control.
         </p>
         <p className="text-[#aaa] leading-8 text-sm">
           On TryHackMe I hold the rank{' '}
           <span className="text-[#00d4ff] font-bold">[0xA] WIZARD</span>, placing me in the{' '}
           <span className="text-[#ffcc00]">top 4%</span> worldwide with 21 badges and 98 rooms.
         </p>
+        </>)}
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           <div className="hacker-panel px-5 py-3 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#00ff41] animate-pulse" />
-            <span className="mono text-[#00ff41] text-xs">Open to opportunities</span>
+            <span className="mono text-[#00ff41] text-xs">{t('Open to opportunities', 'Ouvert aux opportunités')}</span>
           </div>
           <div className="hacker-panel px-5 py-3 mono text-[#aaa] text-xs">
-            🇨🇮 Abidjan &nbsp;·&nbsp; open to West Africa &amp; remote
+            🇨🇮 Abidjan &nbsp;·&nbsp; {t('open to West Africa & remote', "ouvert à l'Afrique de l'Ouest et au télétravail")}
           </div>
         </div>
       </motion.div>
@@ -480,13 +523,13 @@ export function AboutSection() {
           {EXPERIENCE.map(e => (
             <article key={e.org + e.role} className="hacker-panel p-5 text-left" style={{ borderLeft: `3px solid ${e.color}` }}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="text-white text-sm font-bold">{e.role} <span style={{ color: e.color }}>@ {e.org}</span></h3>
+                <h3 className="text-white text-sm font-bold">{lang === 'fr' ? e.roleFr : e.role} <span style={{ color: e.color }}>@ {e.org === 'Independent' && lang === 'fr' ? 'Indépendant' : e.org}</span></h3>
                 {(e.dates || e.place) && (
-                  <span className="mono text-[#8f8f8f] text-[11px]">{[e.dates, e.place].filter(Boolean).join(' · ')}</span>
+                  <span className="mono text-[#8f8f8f] text-[11px]">{[lang === 'fr' ? e.datesFr : e.dates, e.place].filter(Boolean).join(' · ')}</span>
                 )}
               </div>
               <ul className="mt-3 flex flex-col gap-1.5">
-                {e.points.map(p => (
+                {(lang === 'fr' ? e.pointsFr : e.points).map(p => (
                   <li key={p} className="text-[#aaa] text-xs leading-6 flex gap-2">
                     <span aria-hidden="true" style={{ color: e.color }}>▸</span><span>{p}</span>
                   </li>
@@ -530,7 +573,7 @@ export function AboutSection() {
             {SKILLS.map((skill, i) => (
               <div key={i}>
                 <div className="flex justify-between mono text-xs mb-2">
-                  <span className="text-[#bbb]">{skill.name}</span>
+                  <span className="text-[#bbb]">{lang === 'fr' && 'fr' in skill ? skill.fr : skill.name}</span>
                   <span style={{ color: skill.color }}>{skill.pct}%</span>
                 </div>
                 <div className="skill-bar">
@@ -554,9 +597,9 @@ export function AboutSection() {
           <div className="mono text-xs text-[#808080] mb-4 text-center">$ cat interests.txt</div>
           <ul className="flex flex-col gap-3">
             {INTERESTS.map(item => (
-              <li key={item} className="flex items-center justify-center gap-3 text-[#aaa] text-xs">
+              <li key={item[0]} className="flex items-center justify-center gap-3 text-[#aaa] text-xs">
                 <span className="text-[#00ff41]">›</span>
-                {item}
+                {item[lang === 'fr' ? 1 : 0]}
               </li>
             ))}
           </ul>
@@ -595,7 +638,7 @@ export function AboutSection() {
               <span className="flex-1 text-[#bbb] text-xs">{c.name}</span>
               <span className="text-xs px-2 py-0.5 rounded mono shrink-0"
                 style={{ color:c.color, background:c.color+'18', border:`1px solid ${c.color}44` }}>
-                {c.status}
+                {lang === 'fr' ? c.status[1] : c.status[0]}
               </span>
             </div>
           ))}

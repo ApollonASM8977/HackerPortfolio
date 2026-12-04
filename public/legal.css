@@ -38,3 +38,6 @@ footer a { color: #8f8f8f; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { main { animation: none; } a.back { transition: none; } }
 @media (max-width: 480px) { main { padding: 24px 18px; } body { padding-top: 24px; } }
+
+/* French version, under the English one */
+section#fr { margin-top: 3rem; padding-top: 2rem; border-top: 1px dashed #1a2332; }
