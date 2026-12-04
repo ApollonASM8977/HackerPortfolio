@@ -156,7 +156,6 @@ const TOOLS = [
 ];
 
 const CERTS = [
-  { name: 'ISC2 Certified in Cybersecurity (CC)',    icon: '🛡️', status: ['Obtained', 'Obtenue'],                       color: '#00ff41' },
   { name: 'Fortinet Certified Associate (FCA) — Cybersecurity', icon: '🔒', status: ['Valid to 2028', "Valide jusqu'en 2028"], color: '#00ff41' },
   { name: 'EC-Council — CSCU',                       icon: '🔐', status: ['Obtained', 'Obtenue'],                       color: '#00ff41' },
   { name: 'Fortinet — NSE 2 Network Security',       icon: '🌐', status: ['Obtained', 'Obtenue'],                       color: '#00ff41' },
@@ -164,6 +163,7 @@ const CERTS = [
   { name: 'Cisco — Introduction to Cybersecurity',   icon: '📶', status: ['Obtained 2026', 'Obtenue 2026'],             color: '#00ff41' },
   { name: 'TryHackMe — Intro to Cybersecurity Path', icon: '🧠', status: ['Aug 24 2024', '24 août 2024'],               color: '#00d4ff' },
   { name: 'TryHackMe — Pre Security Path',           icon: '🔑', status: ['Sep 8 2024', '8 sept. 2024'],                color: '#00d4ff' },
+  { name: 'ISC2 Certified in Cybersecurity (CC)',    icon: '🛡️', status: ['Candidate', 'Candidat'],                     color: '#ffcc00' },
   { name: 'CompTIA Security+',                       icon: '📡', status: ['Preparing', 'En préparation'],               color: '#ffcc00' },
   { name: 'ISO/IEC 27001 Foundation',                icon: '📋', status: ['Planned', 'Prévue'],                         color: '#ffcc00' },
 ];
@@ -220,7 +220,6 @@ const TIMELINE = [
   { year: '2023', title: ['TryHackMe WIZARD rank [0xA]', 'Rang TryHackMe WIZARD [0xA]'], place: ['Top 4% worldwide — 21 badges earned', 'Top 4 % mondial — 21 badges gagnés'], color: '#ffcc00' },
   { year: '2023', title: ['IT Support & Network Security Intern', 'Stagiaire support IT et sécurité réseau'], place: ['Sanlam Alliance, Abidjan · Jul 2023 – Mar 2024', 'Sanlam Alliance, Abidjan · juil. 2023 – mars 2024'], color: '#00ff41' },
   { year: '2024', title: ['M.S. Cybersecurity — Started', 'Master en cybersécurité — début'], place: ['Montclair State University, NJ 🇺🇸', 'Montclair State University, New Jersey 🇺🇸'], color: '#a855f7' },
-  { year: '2024', title: ['ISC2 Certified in Cybersecurity (CC)', 'ISC2 Certified in Cybersecurity (CC)'], place: ['Security principles, access control, network security, operations, continuity', 'Principes de sécurité, contrôle d\'accès, sécurité réseau, opérations, continuité'], color: '#00ff41' },
   { year: '2025', title: ['98+ Rooms · 13 CTF challenges built', '98+ salles · 13 défis CTF créés'], place: ['TryHackMe | Portfolio launch', 'TryHackMe | lancement du portfolio'], color: '#ff6b6b' },
   { year: '2026', title: ['M.S. Cybersecurity — Graduated 🎓', 'Master en cybersécurité — diplômé 🎓'], place: ['Montclair State University · May 12, 2026', 'Montclair State University · 12 mai 2026'], color: '#00d4ff' },
   { year: '2026', title: ['Data Engineering Intern', 'Stagiaire data engineer'], place: ['SUNU Re, Abidjan · Jun 2026 – present', 'SUNU Re, Abidjan · juin 2026 – aujourd\'hui'], color: '#a855f7' },

@@ -140,8 +140,8 @@ function getBotResponse(
   // ── Certifications
   if (/cert|certif/.test(i))
     return isFR
-      ? { text: 'Certifications :\n✅ Fortinet FCA Cybersecurity\n✅ EC-Council CSCU\n✅ Fortinet NSE 2 Network Security\n✅ IBM SkillsBuild et Cisco — cybersécurité (2026)\n🔄 ISC2 Certified in Cybersecurity — candidat\n🔄 CompTIA Security+ — en préparation' }
-      : { text: 'Certifications:\n✅ Fortinet FCA Cybersecurity\n✅ EC-Council CSCU\n✅ Fortinet NSE 2 Network Security\n✅ IBM SkillsBuild & Cisco — Cybersecurity (2026)\n🔄 ISC2 Certified in Cybersecurity — candidate\n🔄 CompTIA Security+ — preparing' };
+      ? { text: 'Certifications :\n✅ Fortinet FCA Cybersecurity\n✅ IBM SkillsBuild — cybersécurité (2026)\n✅ Cisco — Introduction to Cybersecurity (2026)\n✅ EC-Council CSCU\n✅ Fortinet NSE 2 Network Security\n🔄 ISC2 Certified in Cybersecurity — candidat\n🔄 CompTIA Security+ — en préparation' }
+      : { text: 'Certifications:\n✅ Fortinet FCA Cybersecurity\n✅ IBM SkillsBuild — Cybersecurity (2026)\n✅ Cisco — Introduction to Cybersecurity (2026)\n✅ EC-Council CSCU\n✅ Fortinet NSE 2 Network Security\n🔄 ISC2 Certified in Cybersecurity — candidate\n🔄 CompTIA Security+ — preparing' };
 
   // ── Education
   if (/school|university|education|degree|study|étude|université|diplôme|master/.test(i))

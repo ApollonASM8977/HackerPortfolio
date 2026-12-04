@@ -71,7 +71,7 @@ export function HomePage({ navigate }: { navigate: (p: Page) => void }) {
           </span>
         </div>
         <div className="flex flex-wrap justify-center gap-2 mb-3">
-          {[[t('🎓 M.S. Cybersecurity', '🎓 Master Cybersécurité'),'#00ff41'],['🛡️ ISC2 CC','#a855f7'],['🔒 Fortinet FCA','#00d4ff'],[t('🏆 THM Top 4%', '🏆 THM Top 4 %'),'#ffcc00']].map(([l,c]) => (
+          {[[t('🎓 M.S. Cybersecurity', '🎓 Master Cybersécurité'),'#00ff41'],[t('🧩 IBM Cybersecurity', '🧩 IBM Cybersécurité'),'#a855f7'],['🔒 Fortinet FCA','#00d4ff'],[t('🏆 THM Top 4%', '🏆 THM Top 4 %'),'#ffcc00']].map(([l,c]) => (
             <span key={l} className="px-3 py-1 text-xs rounded-full mono"
               style={{ color: c, border:`1px solid ${c}44`, background:`${c}11` }}>{l}</span>
           ))}
