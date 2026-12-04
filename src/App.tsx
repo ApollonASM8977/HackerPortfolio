@@ -1,6 +1,6 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
 import './index.css';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useTransition, lazy, Suspense } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MatrixRain }          from './components/MatrixRain';
 import { ChatBot }             from './components/ChatBot';
@@ -8,10 +8,27 @@ import { CursorGlow }          from './components/CursorGlow';
 import { LoadingScreen }       from './components/LoadingScreen';
 import { KeyboardShortcuts }   from './components/KeyboardShortcuts';
 import { HomePage }            from './pages/HomePage';
-import { AboutPage }           from './pages/AboutPage';
-import { ChallengesPage }      from './pages/ChallengesPage';
-import { ProjectsPage }        from './pages/ProjectsPage';
-import { ContactPage }         from './pages/ContactPage';
+
+/* The home page ships in the first file; the other pages load on their own, then are fetched in the
+   background once the home page is shown, so changing page stays instant. */
+const loadAbout      = () => import('./pages/AboutPage');
+const loadChallenges = () => import('./pages/ChallengesPage');
+const loadProjects   = () => import('./pages/ProjectsPage');
+const loadContact    = () => import('./pages/ContactPage');
+const AboutPage      = lazy(() => loadAbout().then(m => ({ default: m.AboutPage })));
+const ChallengesPage = lazy(() => loadChallenges().then(m => ({ default: m.ChallengesPage })));
+const ProjectsPage   = lazy(() => loadProjects().then(m => ({ default: m.ProjectsPage })));
+const ContactPage    = lazy(() => loadContact().then(m => ({ default: m.ContactPage })));
+
+/* Shown only on a slow network, while a page is still downloading */
+function PageLoading() {
+  return (
+    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[9998] px-3 py-1.5 rounded-full border border-[#00ff4133]
+                    bg-[#0d1117] mono text-[#00ff41] text-xs" role="status" aria-live="polite">
+      loading<span className="blink">█</span>
+    </div>
+  );
+}
 
 export type Page = 'home' | 'about' | 'challenges' | 'projects' | 'contact';
 
@@ -49,7 +66,7 @@ function KonamiOverlay({ onDone }: { onDone: () => void }) {
 [+] uid=0(root) gid=0(root)
 [!] FLAG{k0n4m1_m4st3r_h4ck3r}`}
         </pre>
-        <div className="mt-6 mono text-[#444] text-xs">→→↑↑←↑←↑BA — classic 🎮</div>
+        <div className="mt-6 mono text-[#808080] text-xs">→→↑↑←↑←↑BA — classic 🎮</div>
       </motion.div>
     </motion.div>
   );
@@ -63,11 +80,13 @@ export default function App() {
   const [animClass, setAnim]      = useState('page-enter');
   const [konamiOn, setKonamiOn]   = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [pagePending, startPageTransition] = useTransition();
 
   const navigate = (to: Page) => {
     const { exit, enter } = getTransitionClasses(page, to);
     setAnim(exit);
-    setTimeout(() => { setPage(to); setAnim(enter); }, 220);
+    // A transition keeps the current screen until the next page's code is ready: no blank flash
+    setTimeout(() => startPageTransition(() => { setPage(to); setAnim(enter); }), 220);
   };
 
   const handleBootDone = () => {
@@ -76,6 +95,13 @@ export default function App() {
   };
 
   useEffect(() => { window.scrollTo(0, 0); }, [page]);
+
+  /* Fetch the other pages in the background once the first screen is done */
+  useEffect(() => {
+    if (loading) return;
+    const t = setTimeout(() => { loadAbout(); loadChallenges(); loadProjects(); loadContact(); }, 1500);
+    return () => clearTimeout(t);
+  }, [loading]);
 
   /* Konami code */
   useEffect(() => {
@@ -121,19 +147,22 @@ export default function App() {
           <button
             onClick={() => setShortcutsOpen(s => !s)}
             className="fixed bottom-6 left-6 z-[9997] w-8 h-8 rounded-full border border-[#1a2332]
-                       mono text-[#333] text-sm flex items-center justify-center
+                       mono text-[#808080] text-sm flex items-center justify-center
                        hover:border-[#00ff4166] hover:text-[#00ff41] transition-all"
             title="Keyboard shortcuts (?)"
           >?</button>
         )}
 
-        <div className={animClass} key={page}>
-          {page === 'home'       && <HomePage       {...pageProps} />}
-          {page === 'about'      && <AboutPage      {...pageProps} />}
-          {page === 'challenges' && <ChallengesPage {...pageProps} />}
-          {page === 'projects'   && <ProjectsPage   {...pageProps} />}
-          {page === 'contact'    && <ContactPage    {...pageProps} />}
-        </div>
+        {pagePending && <PageLoading />}
+        <Suspense fallback={<PageLoading />}>
+          <div className={animClass} key={page}>
+            {page === 'home'       && <HomePage       {...pageProps} />}
+            {page === 'about'      && <AboutPage      {...pageProps} />}
+            {page === 'challenges' && <ChallengesPage {...pageProps} />}
+            {page === 'projects'   && <ProjectsPage   {...pageProps} />}
+            {page === 'contact'    && <ContactPage    {...pageProps} />}
+          </div>
+        </Suspense>
       </div>
     </>
   );
