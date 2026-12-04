@@ -118,33 +118,33 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
                 ? 'border-[#00d4ff] text-[#00d4ff]'
                 : levelSolved[i]
                 ? 'border-[#00ff4133] text-[#00ff4166]'
-                : 'border-[#1a2332] text-[#555]'
+                : 'border-[#1a2332] text-[#8f8f8f]'
             }`}
           >
             {levelSolved[i] ? '✓ ' : ''}Level {i + 1}
           </button>
         ))}
-        <span className="ml-auto text-xs text-[#555]">{solvedCount}/2 solved</span>
+        <span className="ml-auto text-xs text-[#8f8f8f]">{solvedCount}/2 solved</span>
       </div>
 
       {/* Label + description */}
       <div>
         <div className="text-[#00d4ff] text-xs uppercase tracking-widest mb-1">{current.label}</div>
-        <div className="text-[#555] text-xs">{current.description}</div>
+        <div className="text-[#8f8f8f] text-xs">{current.description}</div>
       </div>
 
       {/* Cipher info panel */}
       <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-3 space-y-2">
         <div className="flex gap-6 flex-wrap">
           <div>
-            <div className="text-[#555] text-xs mb-1">CIPHERTEXT</div>
+            <div className="text-[#8f8f8f] text-xs mb-1">CIPHERTEXT</div>
             <div className="text-[#ff6b6b] font-bold tracking-[0.3em] text-sm">
               {current.ciphertext}
             </div>
           </div>
           {current.key && (
             <div>
-              <div className="text-[#555] text-xs mb-1">KEY</div>
+              <div className="text-[#8f8f8f] text-xs mb-1">KEY</div>
               <div className="text-[#ffcc00] font-bold tracking-[0.3em] text-sm">
                 {current.key}
               </div>
@@ -155,11 +155,11 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
         {/* Level 1 live shift display */}
         {current.key && liveDecrypt && (
           <div className="mt-2 pt-2 border-t border-[#1a2332]">
-            <div className="text-[#555] text-xs mb-1">DECRYPTED PREVIEW</div>
+            <div className="text-[#8f8f8f] text-xs mb-1">DECRYPTED PREVIEW</div>
             <div className="text-[#00ff41] font-bold tracking-[0.3em] text-sm">
               {liveDecrypt}
             </div>
-            <div className="text-[#555] text-xs mt-1">
+            <div className="text-[#8f8f8f] text-xs mt-1">
               Shift map:{' '}
               {current.ciphertext.split('').map((ch, i) => {
                 const k = current.key![i % current.key!.length];
@@ -177,7 +177,7 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
         {/* Level 2 hint */}
         {!current.key && (
           <div className="text-xs text-[#ffcc00] pt-2 border-t border-[#1a2332]">
-            <span className="text-[#555]">HINT: </span>{current.keyHint}
+            <span className="text-[#8f8f8f]">HINT: </span>{current.keyHint}
           </div>
         )}
       </div>
@@ -185,7 +185,7 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
       {/* Vigenère alphabet table toggle */}
       <button
         onClick={() => setShowTable(t => !t)}
-        className="text-xs text-[#555] hover:text-[#00d4ff] border border-[#1a2332] px-3 py-1 rounded transition-colors"
+        className="text-xs text-[#8f8f8f] hover:text-[#00d4ff] border border-[#1a2332] px-3 py-1 rounded transition-colors"
       >
         {showTable ? 'Hide' : 'Show'} Alphabet Reference
       </button>
@@ -199,20 +199,20 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
             className="overflow-hidden"
           >
             <div className="bg-[#020408] border border-[#1a2332] rounded p-2">
-              <div className="text-[#555] text-xs mb-1">
+              <div className="text-[#8f8f8f] text-xs mb-1">
                 Formula: plaintext = (cipherchar − keychar + 26) mod 26
               </div>
               <div className="flex flex-wrap gap-x-1 gap-y-0.5">
                 {ALPHABET.map((ch, i) => (
                   <span key={ch} className="text-xs">
                     <span className="text-[#00d4ff]">{ch}</span>
-                    <span className="text-[#333]">=</span>
+                    <span className="text-[#808080]">=</span>
                     <span className="text-[#ffcc00]">{String(i).padStart(2, '0')}</span>
-                    <span className="text-[#222]"> </span>
+                    <span className="text-[#808080]"> </span>
                   </span>
                 ))}
               </div>
-              <div className="text-[#555] text-xs mt-2">
+              <div className="text-[#8f8f8f] text-xs mt-2">
                 Example (Level 1): J(9) − C(2) = 7 ↑ H &nbsp;|&nbsp; Y(24) − Y(24) = 0 ↑ A
               </div>
             </div>

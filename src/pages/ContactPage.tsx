@@ -12,7 +12,7 @@ export function ContactPage({ navigate }: { navigate: (p: Page) => void }) {
           <ChevronLeft className="w-4 h-4" />home
         </button>
         <span className="text-[#1e2d42] text-xs">·</span>
-        <span className="mono text-[#333] text-xs">contact.sh</span>
+        <span className="mono text-[#808080] text-xs">contact.sh</span>
         <div className="ml-auto">
           <span className="mono text-[#ffcc00] text-xs">Available</span>
         </div>

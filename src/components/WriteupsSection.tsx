@@ -284,18 +284,18 @@ export function WriteupsSection() {
         <h2 className="text-2xl font-bold text-white mb-2">
           CTF <span className="text-[#00d4ff]">Writeups</span>
         </h2>
-        <p className="text-[#444] text-xs mono mb-5">
+        <p className="text-[#808080] text-xs mono mb-5">
           $ ls ~/writeups/ &nbsp;·&nbsp; {WRITEUPS.length} rooms documented
         </p>
 
         {/* Category filter */}
         <div className="flex flex-wrap justify-center gap-2">
-          <Filter className="w-3.5 h-3.5 text-[#333] mt-0.5" />
+          <Filter className="w-3.5 h-3.5 text-[#808080] mt-0.5" />
           {CATEGORIES.map(cat => (
             <button key={cat} onClick={() => setFilter(cat)}
               className="mono text-xs px-3 py-1 rounded-full transition-all"
               style={{
-                color:      filter === cat ? '#070b10'  : '#444',
+                color:      filter === cat ? '#070b10'  : '#808080',
                 background: filter === cat ? '#00d4ff'  : 'transparent',
                 border:     `1px solid ${filter === cat ? '#00d4ff' : '#1a2332'}`,
               }}>
@@ -328,18 +328,18 @@ export function WriteupsSection() {
                         style={{ color:w.diffColor, borderColor:`${w.diffColor}44` }}>
                         {w.difficulty}
                       </span>
-                      <span className="mono text-[10px] px-2 py-0.5 rounded border border-[#1a2332] text-[#444]">
+                      <span className="mono text-[10px] px-2 py-0.5 rounded border border-[#1a2332] text-[#808080]">
                         {w.category}
                       </span>
                     </div>
                     <div className="text-white text-sm font-semibold">{w.room}</div>
-                    <div className="mono text-[#333] text-[10px]">{w.date}</div>
+                    <div className="mono text-[#808080] text-[10px]">{w.date}</div>
                   </div>
-                  <span className="text-[#333] mt-1 shrink-0">
+                  <span className="text-[#808080] mt-1 shrink-0">
                     {expanded === w.room ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                   </span>
                 </div>
-                <p className="text-[#555] text-xs leading-5">{w.summary}</p>
+                <p className="text-[#8f8f8f] text-xs leading-5">{w.summary}</p>
               </div>
 
               {/* Expanded content */}
@@ -354,14 +354,14 @@ export function WriteupsSection() {
 
                       {/* Steps */}
                       <div>
-                        <div className="mono text-[#333] text-[10px] mb-2 uppercase tracking-widest">Methodology</div>
+                        <div className="mono text-[#808080] text-[10px] mb-2 uppercase tracking-widest">Methodology</div>
                         <ol className="flex flex-col gap-1.5">
                           {w.steps.map((s, si) => (
                             <li key={si} className="flex items-start gap-2">
                               <span className="mono text-[#00ff41] text-[10px] mt-0.5 shrink-0 w-5">
                                 {String(si+1).padStart(2,'0')}.
                               </span>
-                              <span className="text-[#666] text-xs leading-5">{s}</span>
+                              <span className="text-[#8f8f8f] text-xs leading-5">{s}</span>
                             </li>
                           ))}
                         </ol>
@@ -369,7 +369,7 @@ export function WriteupsSection() {
 
                       {/* Tools */}
                       <div>
-                        <div className="mono text-[#333] text-[10px] mb-2 uppercase tracking-widest">Tools</div>
+                        <div className="mono text-[#808080] text-[10px] mb-2 uppercase tracking-widest">Tools</div>
                         <div className="flex flex-wrap gap-1.5">
                           {w.tools.map(t => (
                             <span key={t} className="mono text-[10px] px-2 py-0.5 rounded border border-[#1a2332] text-[#00d4ff]">{t}</span>
@@ -381,7 +381,7 @@ export function WriteupsSection() {
                       <div className="flex items-center justify-between pt-1">
                         <div className="mono text-[#ff0040] text-xs tracking-wide">{w.flag}</div>
                         <a href={w.link} target="_blank" rel="noopener noreferrer"
-                          className="flex items-center gap-1 mono text-[10px] text-[#444] hover:text-[#00d4ff] transition-colors">
+                          className="flex items-center gap-1 mono text-[10px] text-[#808080] hover:text-[#00d4ff] transition-colors">
                           <ExternalLink className="w-3 h-3" /> View room
                         </a>
                       </div>
@@ -396,7 +396,7 @@ export function WriteupsSection() {
 
       {/* Note */}
       <motion.p initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.5 }}
-        className="mono text-[#252525] text-xs text-center">
+        className="mono text-[#808080] text-xs text-center">
         * flags are illustrative — real room flags change per instance
       </motion.p>
     </section>

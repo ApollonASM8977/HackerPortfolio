@@ -112,7 +112,7 @@ export function HashChallenge({ onSolve }: { onSolve: () => void }) {
             className={`px-3 py-1 text-xs rounded border transition-all ${
               level === i ? 'border-[#ffcc00] text-[#ffcc00]' :
               solved[i]  ? 'border-[#00ff4133] text-[#00ff4166]' :
-                           'border-[#1a2332] text-[#666]'
+                           'border-[#1a2332] text-[#8f8f8f]'
             }`}
           >
             {solved[i] ? '✓ ' : ''}Hash {i + 1}
@@ -122,13 +122,13 @@ export function HashChallenge({ onSolve }: { onSolve: () => void }) {
 
       {/* Hash display */}
       <div className="bg-black rounded p-3 border border-[#1a2332]">
-        <div className="text-[#666] text-xs mb-1">TARGET HASH ({current.type}):</div>
+        <div className="text-[#8f8f8f] text-xs mb-1">TARGET HASH ({current.type}):</div>
         <div className="text-[#ff6b6b] font-bold text-xs break-all tracking-wider">{current.hash}</div>
       </div>
 
       {/* Wordlist attack */}
       <div>
-        <div className="text-[#666] text-xs mb-2">DICTIONARY ATTACK — wordlist ({current.wordlist.length} entries):</div>
+        <div className="text-[#8f8f8f] text-xs mb-2">DICTIONARY ATTACK — wordlist ({current.wordlist.length} entries):</div>
         <div className="flex flex-wrap gap-1 mb-3">
           {current.wordlist.map((w) => (
             <span key={w} className="text-xs px-2 py-0.5 bg-[#0a0a0a] border border-[#1a2332] text-[#aaa] rounded">{w}</span>
@@ -165,7 +165,7 @@ export function HashChallenge({ onSolve }: { onSolve: () => void }) {
 
       {/* Manual brute force */}
       <div className="border-t border-[#1a2332] pt-3">
-        <div className="text-[#666] text-xs mb-2">MANUAL INPUT (hint: {current.hint}):</div>
+        <div className="text-[#8f8f8f] text-xs mb-2">MANUAL INPUT (hint: {current.hint}):</div>
         <div className="flex gap-2">
           <input
             value={manualInput}

@@ -65,7 +65,7 @@ export function CaesarChallenge({ onSolve }: { onSolve: () => void }) {
                 ? 'border-[#00ff41] text-[#00ff41]'
                 : solved[i]
                 ? 'border-[#00ff4133] text-[#00ff4166]'
-                : 'border-[#1a2332] text-[#666]'
+                : 'border-[#1a2332] text-[#8f8f8f]'
             }`}
           >
             {solved[i] ? '✓ ' : ''}Level {i + 1}
@@ -75,17 +75,17 @@ export function CaesarChallenge({ onSolve }: { onSolve: () => void }) {
 
       {/* Ciphertext */}
       <div className="bg-black rounded p-3 border border-[#1a2332]">
-        <div className="text-[#666] text-xs mb-1">CIPHERTEXT:</div>
+        <div className="text-[#8f8f8f] text-xs mb-1">CIPHERTEXT:</div>
         <div className="text-[#ff6b6b] font-bold tracking-wider break-all">{current.ciphertext}</div>
       </div>
 
       {/* Shift slider */}
       <div>
-        <div className="flex justify-between text-xs text-[#666] mb-1">
+        <div className="flex justify-between text-xs text-[#8f8f8f] mb-1">
           <span>Shift: <span className="text-[#ffcc00]">{shift}</span></span>
           <button
             onClick={() => { setShift(0); }}
-            className="text-[#666] hover:text-white flex items-center gap-1"
+            className="text-[#8f8f8f] hover:text-white flex items-center gap-1"
           >
             <RotateCcw className="w-3 h-3" /> Reset
           </button>
@@ -95,14 +95,14 @@ export function CaesarChallenge({ onSolve }: { onSolve: () => void }) {
           onChange={e => handleShiftChange(Number(e.target.value))}
           className="w-full accent-green-400"
         />
-        <div className="flex justify-between text-xs text-[#333] mt-0.5">
+        <div className="flex justify-between text-xs text-[#808080] mt-0.5">
           <span>0</span><span>25</span>
         </div>
       </div>
 
       {/* Decoded */}
       <div className={`bg-black rounded p-3 border transition-all ${isCorrect ? 'border-[#00ff41] shadow-sm shadow-green-500/20' : 'border-[#1a2332]'}`}>
-        <div className="text-[#666] text-xs mb-1">DECODED:</div>
+        <div className="text-[#8f8f8f] text-xs mb-1">DECODED:</div>
         <div className={`font-bold tracking-wider break-all ${isCorrect ? 'text-[#00ff41] glow-green' : 'text-[#aaa]'}`}>
           {decoded}
         </div>
@@ -112,7 +112,7 @@ export function CaesarChallenge({ onSolve }: { onSolve: () => void }) {
       <div className="flex items-center gap-3">
         <button
           onClick={() => setShowHint(!showHint)}
-          className="text-xs text-[#666] hover:text-[#ffcc00] border border-[#1a2332] px-3 py-1 rounded transition-all"
+          className="text-xs text-[#8f8f8f] hover:text-[#ffcc00] border border-[#1a2332] px-3 py-1 rounded transition-all"
         >
           {showHint ? 'Hide hint' : '💡 Show hint'}
         </button>

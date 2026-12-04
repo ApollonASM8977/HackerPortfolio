@@ -79,17 +79,17 @@ export function KeyboardShortcuts({ open, onClose, navigate }: Props) {
             <div className="flex items-center justify-between mb-5">
               <div>
                 <div className="mono text-[#00ff41] font-bold text-sm">Keyboard Shortcuts</div>
-                <div className="mono text-[#333] text-xs mt-0.5">$ man keyboard</div>
+                <div className="mono text-[#808080] text-xs mt-0.5">$ man keyboard</div>
               </div>
               <button onClick={onClose}
-                className="text-[#444] hover:text-[#00ff41] transition-colors p-1">
+                className="text-[#808080] hover:text-[#00ff41] transition-colors p-1">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* navigation shortcuts */}
             <div className="mb-4">
-              <div className="mono text-[#333] text-[10px] mb-2 tracking-widest uppercase">Navigation</div>
+              <div className="mono text-[#808080] text-[10px] mb-2 tracking-widest uppercase">Navigation</div>
               <div className="flex flex-col gap-2">
                 {SHORTCUTS.map((s, i) => (
                   <button
@@ -97,12 +97,12 @@ export function KeyboardShortcuts({ open, onClose, navigate }: Props) {
                     onClick={() => { navigate(s.page); onClose(); }}
                     className="flex items-center justify-between group hover:bg-[#0d1117] rounded px-2 py-1.5 transition-colors"
                   >
-                    <span className="text-[#666] text-xs group-hover:text-[#aaa] transition-colors">{s.desc}</span>
+                    <span className="text-[#8f8f8f] text-xs group-hover:text-[#aaa] transition-colors">{s.desc}</span>
                     <div className="flex items-center gap-1">
                       {s.keys.map((k, j) => (
                         <span key={j}>
                           <kbd className="px-2 py-0.5 rounded border border-[#1a2332] mono text-[10px] text-[#00ff41] bg-[#070b10]">{k}</kbd>
-                          {j < s.keys.length - 1 && <span className="text-[#333] text-[10px] mx-0.5">then</span>}
+                          {j < s.keys.length - 1 && <span className="text-[#808080] text-[10px] mx-0.5">then</span>}
                         </span>
                       ))}
                     </div>
@@ -113,11 +113,11 @@ export function KeyboardShortcuts({ open, onClose, navigate }: Props) {
 
             {/* misc */}
             <div>
-              <div className="mono text-[#333] text-[10px] mb-2 tracking-widest uppercase">Other</div>
+              <div className="mono text-[#808080] text-[10px] mb-2 tracking-widest uppercase">Other</div>
               <div className="flex flex-col gap-2">
                 {MISC.map((s, i) => (
                   <div key={i} className="flex items-center justify-between px-2 py-1.5">
-                    <span className="text-[#666] text-xs">{s.desc}</span>
+                    <span className="text-[#8f8f8f] text-xs">{s.desc}</span>
                     <div className="flex items-center gap-1">
                       {s.keys.map((k, j) => (
                         <kbd key={j} className="px-2 py-0.5 rounded border border-[#1a2332] mono text-[10px] text-[#ffcc00] bg-[#070b10]">{k}</kbd>
@@ -128,7 +128,7 @@ export function KeyboardShortcuts({ open, onClose, navigate }: Props) {
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#0f1923] mono text-[#252525] text-[10px] text-center">
+            <div className="mt-4 pt-3 border-t border-[#0f1923] mono text-[#808080] text-[10px] text-center">
               press ESC or click outside to close
             </div>
           </motion.div>

@@ -68,7 +68,7 @@ export function Navbar() {
           {LINKS.map(l => (
             <a key={l.href} href={l.href}
                onClick={() => setOpen(false)}
-               className="block text-[#666] hover:text-[#00ff41] text-sm transition-colors">
+               className="block text-[#8f8f8f] hover:text-[#00ff41] text-sm transition-colors">
               {l.label}
             </a>
           ))}

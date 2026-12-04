@@ -79,7 +79,7 @@ export function SQLChallenge({ onSolve }: { onSolve: () => void }) {
   return (
     <div className="space-y-4 font-mono text-sm">
       {/* Explanation */}
-      <div className="text-xs text-[#666] border border-[#1a2332] rounded p-3">
+      <div className="text-xs text-[#8f8f8f] border border-[#1a2332] rounded p-3">
         <span className="text-[#ff0040]">⚠ VULNERABLE LOGIN FORM</span> — The query is:{' '}
         <span className="text-[#ffcc00]">SELECT * FROM users WHERE username='{`{input}`}' AND password='{`{input}`}'</span>
         <br />Goal: bypass authentication using SQL injection, then dump the database.
@@ -89,7 +89,7 @@ export function SQLChallenge({ onSolve }: { onSolve: () => void }) {
       <div className="bg-black rounded border border-[#1a2332] p-4 space-y-3">
         <div className="text-[#00d4ff] text-xs font-bold">🔐 VULNERABLE LOGIN PANEL</div>
         <div>
-          <label className="text-[#666] text-xs block mb-1">Username:</label>
+          <label className="text-[#8f8f8f] text-xs block mb-1">Username:</label>
           <input
             value={username}
             onChange={e => setUsername(e.target.value)}
@@ -98,7 +98,7 @@ export function SQLChallenge({ onSolve }: { onSolve: () => void }) {
           />
         </div>
         <div>
-          <label className="text-[#666] text-xs block mb-1">Password:</label>
+          <label className="text-[#8f8f8f] text-xs block mb-1">Password:</label>
           <input
             value={password}
             onChange={e => setPassword(e.target.value)}
@@ -119,7 +119,7 @@ export function SQLChallenge({ onSolve }: { onSolve: () => void }) {
       {/* Query preview */}
       {(username || password) && (
         <div className="bg-black rounded p-2 border border-[#1a2332]">
-          <div className="text-[#666] text-xs mb-1">Generated SQL query:</div>
+          <div className="text-[#8f8f8f] text-xs mb-1">Generated SQL query:</div>
           <div className="text-xs text-[#ffcc00] break-all">
             SELECT * FROM users WHERE username='<span className="text-[#ff6b6b]">{username}</span>' AND password='<span className="text-[#ff6b6b]">{password}</span>'
           </div>
@@ -140,7 +140,7 @@ export function SQLChallenge({ onSolve }: { onSolve: () => void }) {
       {step === 'dumping' && (
         <div className="border-t border-[#1a2332] pt-4 space-y-3">
           <div className="text-[#00d4ff] text-xs font-bold">Step 2 — Dump the database using UNION injection:</div>
-          <div className="text-[#666] text-xs">Try: <span className="text-[#ffcc00]">{"' UNION SELECT table_name FROM information_schema.tables --"}</span></div>
+          <div className="text-[#8f8f8f] text-xs">Try: <span className="text-[#ffcc00]">{"' UNION SELECT table_name FROM information_schema.tables --"}</span></div>
           <div className="flex gap-2">
             <input
               value={dumpInput}
@@ -166,7 +166,7 @@ export function SQLChallenge({ onSolve }: { onSolve: () => void }) {
       {/* Hint */}
       <button
         onClick={() => setShowHint(!showHint)}
-        className="text-xs text-[#666] hover:text-[#ffcc00] border border-[#1a2332] px-3 py-1 rounded transition-all"
+        className="text-xs text-[#8f8f8f] hover:text-[#ffcc00] border border-[#1a2332] px-3 py-1 rounded transition-all"
       >
         {showHint ? 'Hide hint' : '💡 Hint'}
       </button>

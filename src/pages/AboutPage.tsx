@@ -12,7 +12,7 @@ export function AboutPage({ navigate }: { navigate: (p: Page) => void }) {
           <ChevronLeft className="w-4 h-4" />home
         </button>
         <span className="text-[#1e2d42] text-xs">·</span>
-        <span className="mono text-[#333] text-xs">about_me.sh</span>
+        <span className="mono text-[#808080] text-xs">about_me.sh</span>
         <div className="ml-auto flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[#00ff41] animate-pulse" />
           <span className="mono text-[#00ff41] text-xs">Open to opportunities</span>

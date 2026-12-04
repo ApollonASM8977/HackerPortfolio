@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
 const LINES = [
-  { text: 'BIOS v2.6 — POST check .......................... [OK]', color: '#444',    ms: 0   },
+  { text: 'BIOS v2.6 — POST check .......................... [OK]', color: '#808080',    ms: 0   },
   { text: '▸ apollon@kali kernel 6.5.0 loading ..............', color: '#00ff41', ms: 180  },
   { text: '▸ Cryptography engine ............................ [OK]', color: '#00ff41', ms: 340  },
   { text: '▸ Network interface eth0 ......................... [OK]', color: '#00ff41', ms: 490  },
@@ -58,7 +58,7 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
 
       {/* Progress bar */}
       <div className="w-full max-w-lg">
-        <div className="flex justify-between mono text-xs text-[#444] mb-1">
+        <div className="flex justify-between mono text-xs text-[#808080] mb-1">
           <span>Loading portfolio</span>
           <span className="text-[#00ff41]">{BAR}%</span>
         </div>
@@ -70,7 +70,7 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
             transition={{ duration: 0.3 }}
           />
         </div>
-        <div className="mono text-[#222] text-[10px] mt-2 text-center tracking-widest">
+        <div className="mono text-[#808080] text-[10px] mt-2 text-center tracking-widest">
           {'[' + '█'.repeat(filled) + '░'.repeat(20 - filled) + ']'}
         </div>
       </div>
@@ -78,7 +78,7 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
       {/* Skip hint */}
       <button
         onClick={onDone}
-        className="mt-6 mono text-[#252525] text-xs hover:text-[#444] transition-colors"
+        className="mt-6 mono text-[#808080] text-xs hover:text-[#00ff41] transition-colors"
       >
         press any key to skip
       </button>

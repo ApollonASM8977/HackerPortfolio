@@ -12,7 +12,7 @@ export function ProjectsPage({ navigate }: { navigate: (p: Page) => void }) {
           <ChevronLeft className="w-4 h-4" />home
         </button>
         <span className="text-[#1e2d42] text-xs">·</span>
-        <span className="mono text-[#333] text-xs">projects.sh</span>
+        <span className="mono text-[#808080] text-xs">projects.sh</span>
         <div className="ml-auto">
           <span className="mono text-[#a855f7] text-xs">6 projects</span>
         </div>

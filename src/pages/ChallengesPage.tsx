@@ -13,7 +13,7 @@ export function ChallengesPage({ navigate }: { navigate: (p: Page) => void }) {
           <ChevronLeft className="w-4 h-4" />home
         </button>
         <span className="text-[#1e2d42] text-xs">·</span>
-        <span className="mono text-[#333] text-xs">ctf_challenges.sh</span>
+        <span className="mono text-[#808080] text-xs">ctf_challenges.sh</span>
         <div className="ml-auto flex items-center gap-3">
           <span className="mono text-[#00d4ff] text-xs">13 challenges</span>
           <span className="text-[#1e2d42] text-xs">·</span>

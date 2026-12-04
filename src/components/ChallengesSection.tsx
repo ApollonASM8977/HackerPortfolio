@@ -194,7 +194,7 @@ export function ChallengesSection() {
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
           Hacking <span className="text-[#00ff41]">Challenges</span>
         </h2>
-        <p className="text-[#555] text-sm max-w-xl mx-auto mb-5">
+        <p className="text-[#8f8f8f] text-sm max-w-xl mx-auto mb-5">
           13 interactive challenges across Linux, crypto, encoding, stego, reversing and web exploitation.
         </p>
 
@@ -202,7 +202,7 @@ export function ChallengesSection() {
         <div className="flex items-center justify-center gap-3">
           <Trophy className="w-4 h-4 text-[#ffcc00]" />
           <span className="text-[#ffcc00] font-mono text-sm font-bold">{solved.size} / {CHALLENGES.length}</span>
-          <span className="text-[#444] text-sm">solved</span>
+          <span className="text-[#808080] text-sm">solved</span>
         </div>
       </motion.div>
 
@@ -213,7 +213,7 @@ export function ChallengesSection() {
         transition={{ delay: 0.2 }}
         className="mb-8 hacker-panel px-4 py-3 flex items-center gap-4 w-full max-w-2xl"
       >
-        <Lock className="w-4 h-4 text-[#666] shrink-0" />
+        <Lock className="w-4 h-4 text-[#8f8f8f] shrink-0" />
         <div className="flex-1 skill-bar">
           <motion.div
             className="skill-bar-fill"
@@ -236,7 +236,7 @@ export function ChallengesSection() {
           >
             <div className="text-3xl mb-2">🏆</div>
             <div className="text-[#00ff41] text-xl font-bold glow-green">ALL CHALLENGES SOLVED!</div>
-            <div className="text-[#666] text-sm mt-1">You've proven your skills. Welcome to the team.</div>
+            <div className="text-[#8f8f8f] text-sm mt-1">You've proven your skills. Welcome to the team.</div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -258,22 +258,30 @@ export function ChallengesSection() {
             >
               {/* Clickable header only */}
               <div
-                className="p-4 cursor-pointer select-none"
+                className="p-4 cursor-pointer select-none rounded-[10px] focus-visible:outline-2 focus-visible:outline-[#00d4ff]"
+                role="button"
+                tabIndex={0}
+                aria-expanded={active === c.id}
                 onClick={() => setActive(active === c.id ? null : c.id)}
+                onKeyDown={e => {
+                  if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return;
+                  e.preventDefault();
+                  setActive(active === c.id ? null : c.id);
+                }}
               >
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-3">
                     <div className={`p-2 rounded border ${
                       solved.has(c.id)
                         ? 'border-[#00ff4133] text-[#00ff41]'
-                        : 'border-[#1a2332] text-[#555]'
+                        : 'border-[#1a2332] text-[#8f8f8f]'
                     }`}>
                       {c.icon}
                     </div>
                     <div>
                       <div className="text-white font-semibold text-sm">{c.title}</div>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-[#444] text-xs mono">{c.category}</span>
+                        <span className="text-[#808080] text-xs mono">{c.category}</span>
                         <span
                           className="text-xs px-2 py-0.5 rounded mono"
                           style={{ color: c.diffColor, border: `1px solid ${c.diffColor}44` }}
@@ -286,11 +294,11 @@ export function ChallengesSection() {
                       </div>
                     </div>
                   </div>
-                  <span className="text-[#333] text-sm">
+                  <span className="text-[#808080] text-sm">
                     {active === c.id ? '▲' : '▼'}
                   </span>
                 </div>
-                <p className="text-[#4a5568] text-xs leading-5">{c.description}</p>
+                <p className="text-[#7d8590] text-xs leading-5">{c.description}</p>
               </div>{/* end clickable header */}
 
               {/* Expanded — clicks inside do NOT bubble to the toggle */}

@@ -83,29 +83,29 @@ export function SteganographyChallenge({ onSolve }: { onSolve: () => void }) {
 
           {level === 0 && (
             <div className="flex flex-col gap-3">
-              <p className="text-[#555] text-xs">Read the first letter of each line to find the hidden word.</p>
+              <p className="text-[#8f8f8f] text-xs">Read the first letter of each line to find the hidden word.</p>
               <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-4 mono text-xs">
                 {POEM_LINES.map((line, i) => (
                   <div key={i} className="leading-7">
                     <span className="text-[#00ff41] font-bold">{line[0]}</span>
-                    <span className="text-[#555]">{line.slice(1)}</span>
+                    <span className="text-[#8f8f8f]">{line.slice(1)}</span>
                   </div>
                 ))}
               </div>
-              <p className="text-[#444] text-xs">Enter the 4-letter hidden word, then the full flag: <span className="text-[#666]">FLAG{'{'}&hellip;{'}'}</span></p>
+              <p className="text-[#808080] text-xs">Enter the 4-letter hidden word, then the full flag: <span className="text-[#8f8f8f]">FLAG{'{'}&hellip;{'}'}</span></p>
             </div>
           )}
 
           {level === 1 && (
             <div className="flex flex-col gap-3">
-              <p className="text-[#555] text-xs">A flag is hidden in this 9×9 grid. Find the pattern.</p>
+              <p className="text-[#8f8f8f] text-xs">A flag is hidden in this 9×9 grid. Find the pattern.</p>
               <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-4 mono text-xs overflow-x-auto">
                 {GRID.map((row, ri) => (
                   <div key={ri} className="flex gap-2 leading-7">
                     {row.map((cell, ci) => (
                       <span
                         key={ci}
-                        className={`w-4 text-center ${ri === ci ? 'text-[#00ff41] font-bold' : 'text-[#333]'}`}
+                        className={`w-4 text-center ${ri === ci ? 'text-[#00ff41] font-bold' : 'text-[#808080]'}`}
                       >
                         {ri === ci ? `[${cell}]` : cell}
                       </span>
@@ -113,26 +113,26 @@ export function SteganographyChallenge({ onSolve }: { onSolve: () => void }) {
                   </div>
                 ))}
               </div>
-              <p className="text-[#444] text-xs">Enter the flag you see in the highlighted positions.</p>
+              <p className="text-[#808080] text-xs">Enter the flag you see in the highlighted positions.</p>
             </div>
           )}
 
           {level === 2 && (
             <div className="flex flex-col gap-3">
-              <p className="text-[#555] text-xs">Extract characters at specific positions from this string:</p>
+              <p className="text-[#8f8f8f] text-xs">Extract characters at specific positions from this string:</p>
               <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-4 mono text-xs">
                 <div className="text-[#00ff41] tracking-widest">{STEG_STRING}</div>
-                <div className="text-[#333] tracking-widest">
+                <div className="text-[#808080] tracking-widest">
                   {[...Array(STEG_STRING.length).keys()].map(i =>
                     i.toString().padStart(1, '0')
                   ).join(' ')}
                 </div>
                 <div className="text-[#ffcc00] mt-2">Extract positions: 3, 9, 15, 20</div>
-                <div className="text-[#555] mt-1">
+                <div className="text-[#8f8f8f] mt-1">
                   [{STEG_STRING[3]}] [{STEG_STRING[9]}] [{STEG_STRING[15]}] [{STEG_STRING[20]}] ↑ ?
                 </div>
               </div>
-              <p className="text-[#444] text-xs">The letters spell a word. Enter: <span className="text-[#666]">FLAG{'{st3g_m4st3r}'}</span></p>
+              <p className="text-[#808080] text-xs">The letters spell a word. Enter: <span className="text-[#8f8f8f]">FLAG{'{st3g_m4st3r}'}</span></p>
             </div>
           )}
 
@@ -142,7 +142,7 @@ export function SteganographyChallenge({ onSolve }: { onSolve: () => void }) {
       {/* hint */}
       <button
         onClick={() => setShowHint(h => !h)}
-        className="text-[#444] hover:text-[#ffcc00] text-xs mono transition-colors text-left"
+        className="text-[#808080] hover:text-[#ffcc00] text-xs mono transition-colors text-left"
       >
         {showHint ? '▾' : '▸'} Hint
       </button>

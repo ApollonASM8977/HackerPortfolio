@@ -93,7 +93,7 @@ export function JWTChallenge({ onSolve }: Props) {
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs" style={{ color: '#00ff41' }}>LEVEL 1 / 2</span>
-              <span className="font-mono text-xs" style={{ color: '#444' }}>JWT Decode</span>
+              <span className="font-mono text-xs" style={{ color: '#808080' }}>JWT Decode</span>
             </div>
 
             {/* Explanation */}
@@ -109,7 +109,7 @@ export function JWTChallenge({ onSolve }: Props) {
               The payload is Base64url encoded. Decode it to find the flag.
               <br />
               <br />
-              <span style={{ color: '#555' }}>
+              <span style={{ color: '#8f8f8f' }}>
                 Tip: <span className="select-all">atob(payload.replace(/-/g,'+').replace(/_/g,'/'))</span>
               </span>
             </div>
@@ -117,10 +117,10 @@ export function JWTChallenge({ onSolve }: Props) {
             {/* JWT token with colored parts */}
             <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-4 font-mono text-xs overflow-x-auto break-all leading-relaxed">
               <span style={{ color: '#ffd700' }}>{JWT_HEADER}</span>
-              <span style={{ color: '#555' }}>.</span>
+              <span style={{ color: '#8f8f8f' }}>.</span>
               <span style={{ color: '#00cfff' }}>{JWT_PAYLOAD}</span>
-              <span style={{ color: '#555' }}>.</span>
-              <span style={{ color: '#ff6b6b88' }}>{JWT_SIG}</span>
+              <span style={{ color: '#8f8f8f' }}>.</span>
+              <span style={{ color: '#ff6b6bcc' }}>{JWT_SIG}</span>
             </div>
 
             {/* Hint button */}
@@ -130,7 +130,7 @@ export function JWTChallenge({ onSolve }: Props) {
               className="flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded transition-all self-start"
               style={{
                 border: '1px solid #1a2332',
-                color: l1HintVisible ? '#555' : '#00ff4188',
+                color: l1HintVisible ? '#8f8f8f' : '#00ff4188',
                 background: 'transparent',
               }}
             >
@@ -226,7 +226,7 @@ export function JWTChallenge({ onSolve }: Props) {
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs" style={{ color: '#00ff41' }}>LEVEL 2 / 2</span>
-              <span className="font-mono text-xs" style={{ color: '#444' }}>Spot the Vulnerability</span>
+              <span className="font-mono text-xs" style={{ color: '#808080' }}>Spot the Vulnerability</span>
             </div>
 
             <div
@@ -239,7 +239,7 @@ export function JWTChallenge({ onSolve }: Props) {
 
             {/* JWT A — HS256 */}
             <div>
-              <div className="font-mono text-xs mb-1" style={{ color: '#555' }}>JWT A (decoded header):</div>
+              <div className="font-mono text-xs mb-1" style={{ color: '#8f8f8f' }}>JWT A (decoded header):</div>
               <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-3 font-mono text-xs text-[#00cfff] overflow-x-auto">
                 {`{"alg":"HS256","typ":"JWT"}`}
               </div>
@@ -247,7 +247,7 @@ export function JWTChallenge({ onSolve }: Props) {
 
             {/* JWT B — none */}
             <div>
-              <div className="font-mono text-xs mb-1" style={{ color: '#555' }}>JWT B (decoded header):</div>
+              <div className="font-mono text-xs mb-1" style={{ color: '#8f8f8f' }}>JWT B (decoded header):</div>
               <div className="bg-[#020408] border border-[#ff444433] rounded-lg p-3 font-mono text-xs text-[#ff6b6b] overflow-x-auto">
                 {`{"alg":"none","typ":"JWT"}`}
               </div>
@@ -269,7 +269,7 @@ export function JWTChallenge({ onSolve }: Props) {
                       ? '1px solid #00ff41'
                       : '1px solid #1a2332',
                     background: l2Selected === opt.key ? '#00ff4122' : 'transparent',
-                    color: l2Selected === opt.key ? '#00ff41' : '#555',
+                    color: l2Selected === opt.key ? '#00ff41' : '#8f8f8f',
                   }}
                 >
                   {opt.key}) {opt.label}
@@ -305,7 +305,7 @@ export function JWTChallenge({ onSolve }: Props) {
                     <CheckCircle size={14} />
                     ✓ Correct! FLAG: {JWT_L2_FLAG}
                   </div>
-                  <div style={{ color: '#555' }}>
+                  <div style={{ color: '#8f8f8f' }}>
                     The &quot;none&quot; algorithm disables signature verification — any payload is accepted!
                   </div>
                 </motion.div>

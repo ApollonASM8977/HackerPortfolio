@@ -16,7 +16,7 @@ const TERMINAL_LINES = [
   { text: '', delay: 900, color: '' },
   { text: '$ nmap -sV --script vuln challenges/', delay: 1100, color: '#ffcc00' },
   { text: 'Starting Nmap scan... Found 4 challenges open', delay: 1500, color: '#00d4ff' },
-  { text: 'PORT   SERVICE     STATE', delay: 1700, color: '#666' },
+  { text: 'PORT   SERVICE     STATE', delay: 1700, color: '#8f8f8f' },
   { text: '21/tcp linux-terminal  OPEN  ← try me', delay: 1900, color: '#00ff41' },
   { text: '22/tcp caesar-cipher   OPEN  ← encrypted', delay: 2050, color: '#00ff41' },
   { text: '80/tcp hash-cracker    OPEN  ← MD5 hashes', delay: 2200, color: '#ffcc00' },
@@ -117,7 +117,7 @@ export function HeroTerminal() {
           <div className="w-3 h-3 rounded-full bg-red-500" />
           <div className="w-3 h-3 rounded-full bg-yellow-500" />
           <div className="w-3 h-3 rounded-full bg-green-500" />
-          <span className="ml-2 text-[#666] text-xs font-mono">root@apollon:~/challenges</span>
+          <span className="ml-2 text-[#8f8f8f] text-xs font-mono">root@apollon:~/challenges</span>
         </div>
 
         {/* Terminal output */}
@@ -137,7 +137,7 @@ export function HeroTerminal() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 3.5 }}
-        className="mt-12 flex flex-col items-center gap-2 text-[#444] hover:text-[#00ff41] transition-colors"
+        className="mt-12 flex flex-col items-center gap-2 text-[#808080] hover:text-[#00ff41] transition-colors"
       >
         <span className="text-xs tracking-widest font-mono">SCROLL</span>
         <ChevronDown className="animate-bounce w-5 h-5" />

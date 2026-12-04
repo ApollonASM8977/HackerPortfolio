@@ -122,7 +122,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
                 ? 'border-[#00d4ff] text-[#00d4ff]'
                 : levelSolved[i]
                 ? 'border-[#00ff4133] text-[#00ff4166]'
-                : 'border-[#1a2332] text-[#555]'
+                : 'border-[#1a2332] text-[#8f8f8f]'
             }`}
           >
             {levelSolved[i] ? '✓ ' : ''}
@@ -132,7 +132,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
             L{i + 1}
           </button>
         ))}
-        <span className="ml-auto text-xs text-[#555]">{solvedCount}/2 solved</span>
+        <span className="ml-auto text-xs text-[#8f8f8f]">{solvedCount}/2 solved</span>
       </div>
 
       {/* Title */}
@@ -150,7 +150,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
           <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-          <span className="ml-2 text-[#555] text-xs">
+          <span className="ml-2 text-[#8f8f8f] text-xs">
             {current.icon === 'terminal' ? 'capture.pcap — Wireshark' : 'nmap_scan.txt'}
           </span>
         </div>
@@ -192,7 +192,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
       {/* Hint */}
       <button
         onClick={() => setShowHint(h => !h)}
-        className="text-xs text-[#555] hover:text-[#ffcc00] border border-[#1a2332] px-3 py-1 rounded transition-colors"
+        className="text-xs text-[#8f8f8f] hover:text-[#ffcc00] border border-[#1a2332] px-3 py-1 rounded transition-colors"
       >
         {showHint ? 'Hide hint' : 'Show hint'}
       </button>
@@ -206,7 +206,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
             className="overflow-hidden"
           >
             <div className="bg-[#0a0f1a] border border-[#1a2332] rounded px-3 py-2 text-xs text-[#ffcc00]">
-              <span className="text-[#555]">HINT: </span>{current.hint}
+              <span className="text-[#8f8f8f]">HINT: </span>{current.hint}
             </div>
           </motion.div>
         )}

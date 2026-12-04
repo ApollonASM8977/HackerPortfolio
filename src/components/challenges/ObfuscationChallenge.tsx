@@ -91,14 +91,14 @@ export function ObfuscationChallenge({ onSolve }: { onSolve: () => void }) {
             {cur.code}
           </pre>
 
-          <p className="text-[#555] text-xs">{cur.question}</p>
+          <p className="text-[#8f8f8f] text-xs">{cur.question}</p>
         </motion.div>
       </AnimatePresence>
 
       {/* hint */}
       <button
         onClick={() => setShowHint(h => !h)}
-        className="text-[#444] hover:text-[#ffcc00] text-xs mono transition-colors text-left"
+        className="text-[#808080] hover:text-[#ffcc00] text-xs mono transition-colors text-left"
       >
         {showHint ? '▾' : '▸'} Hint
       </button>

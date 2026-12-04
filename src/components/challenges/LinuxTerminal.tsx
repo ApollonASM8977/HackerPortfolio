@@ -47,10 +47,11 @@ export function LinuxTerminal({ onSolve }: { onSolve: () => void }) {
   const [histIdx, setHistIdx] = useState(-1);
   const [solved, setSolved] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [history]);
-  useEffect(() => { inputRef.current?.focus(); }, []);
+  // Scroll the terminal itself, not the page
+  useEffect(() => { const b = bodyRef.current; if (b) b.scrollTo({ top: b.scrollHeight, behavior: 'smooth' }); }, [history]);
+  useEffect(() => { inputRef.current?.focus({ preventScroll: true }); }, []);
 
   const runCommand = (raw: string) => {
     const cmd = raw.trim();
@@ -206,6 +207,7 @@ export function LinuxTerminal({ onSolve }: { onSolve: () => void }) {
 
   return (
     <div
+      ref={bodyRef}
       className="bg-black rounded-lg border border-[#1a2332] p-4 h-72 overflow-y-auto font-mono text-sm cursor-text"
       onClick={() => inputRef.current?.focus()}
     >
@@ -245,7 +247,6 @@ export function LinuxTerminal({ onSolve }: { onSolve: () => void }) {
         </div>
       )}
 
-      <div ref={bottomRef} />
     </div>
   );
 }

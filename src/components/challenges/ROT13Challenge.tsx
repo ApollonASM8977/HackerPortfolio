@@ -101,14 +101,14 @@ export function ROT13Challenge({ onSolve }: Props) {
         <span className="font-mono text-xs" style={{ color: '#00ff41' }}>
           LEVEL {level.id} / 3
         </span>
-        <span className="font-mono text-xs" style={{ color: '#444' }}>
+        <span className="font-mono text-xs" style={{ color: '#808080' }}>
           ROT13 Cipher
         </span>
       </div>
 
       {/* Ciphertext display */}
       <div>
-        <div className="font-mono text-xs mb-1" style={{ color: '#555' }}>
+        <div className="font-mono text-xs mb-1" style={{ color: '#8f8f8f' }}>
           &gt; Ciphertext:
         </div>
         <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-4 font-mono text-xs text-[#00ff41] overflow-x-auto">
@@ -119,7 +119,7 @@ export function ROT13Challenge({ onSolve }: Props) {
       {/* Hint */}
       <div
         className="font-mono text-xs px-3 py-2 rounded"
-        style={{ background: '#0d1117', border: '1px solid #1a2332', color: '#555' }}
+        style={{ background: '#0d1117', border: '1px solid #1a2332', color: '#8f8f8f' }}
       >
         💡 Hint: {level.hint}
         {level.level3hint && (
@@ -135,7 +135,7 @@ export function ROT13Challenge({ onSolve }: Props) {
         className="flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded transition-all self-start"
         style={{
           border: '1px solid #1a2332',
-          color: decoded ? '#555' : '#00ff4188',
+          color: decoded ? '#8f8f8f' : '#00ff4188',
           background: 'transparent',
         }}
         disabled={decoded}
@@ -160,7 +160,7 @@ export function ROT13Challenge({ onSolve }: Props) {
 
       {/* Answer input */}
       <div>
-        <div className="font-mono text-xs mb-1" style={{ color: '#555' }}>
+        <div className="font-mono text-xs mb-1" style={{ color: '#8f8f8f' }}>
           &gt; Your answer:
         </div>
         <input

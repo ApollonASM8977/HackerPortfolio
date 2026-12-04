@@ -108,14 +108,14 @@ export function BinaryChallenge({ onSolve }: { onSolve: () => void }) {
                   : 'border-[#00d4ff] text-[#00d4ff]'
                 : levelSolved[i]
                 ? 'border-[#00ff4133] text-[#00ff4166]'
-                : 'border-[#1a2332] text-[#555]'
+                : 'border-[#1a2332] text-[#8f8f8f]'
             }`}
           >
             {levelSolved[i] ? '✓ ' : ''}
             {lv.type === 'hex' ? 'HEX' : `BIN ${i + 1}`}
           </button>
         ))}
-        <span className="ml-auto text-xs text-[#555]">{solvedCount}/3 solved</span>
+        <span className="ml-auto text-xs text-[#8f8f8f]">{solvedCount}/3 solved</span>
       </div>
 
       {/* Label */}
@@ -129,7 +129,7 @@ export function BinaryChallenge({ onSolve }: { onSolve: () => void }) {
 
       {/* Encoded display */}
       <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-3">
-        <div className="text-[#555] text-xs mb-2">
+        <div className="text-[#8f8f8f] text-xs mb-2">
           {current.type === 'hex' ? 'HEX STRING' : 'BINARY STRING'}
         </div>
         <div
@@ -145,7 +145,7 @@ export function BinaryChallenge({ onSolve }: { onSolve: () => void }) {
       <div className="flex items-center gap-2">
         <button
           onClick={() => setShowHint(h => !h)}
-          className="text-xs text-[#555] hover:text-[#ffcc00] flex items-center gap-1 transition-colors"
+          className="text-xs text-[#8f8f8f] hover:text-[#ffcc00] flex items-center gap-1 transition-colors"
         >
           <Info className="w-3 h-3" />
           {showHint ? 'Hide hint' : 'Show hint'}
@@ -160,7 +160,7 @@ export function BinaryChallenge({ onSolve }: { onSolve: () => void }) {
             exit={{ opacity: 0, height: 0 }}
             className="bg-[#0a0f1a] border border-[#1a2332] rounded px-3 py-2 text-xs text-[#ffcc00] overflow-hidden"
           >
-            <span className="text-[#555]">HINT: </span>{current.hint}
+            <span className="text-[#8f8f8f]">HINT: </span>{current.hint}
           </motion.div>
         )}
       </AnimatePresence>

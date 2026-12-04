@@ -76,19 +76,19 @@ function TiltCard({ p, i }: { p: typeof PROJECTS[0]; i: number }) {
             {p.icon}
           </div>
           <a href={p.github} target="_blank" rel="noopener noreferrer"
-            className="text-[#333] hover:text-[#aaa] transition-colors">
+            className="text-[#808080] hover:text-[#aaa] transition-colors">
             <GitFork className="w-4 h-4" />
           </a>
         </div>
 
         <div className="flex-1">
           <h3 className="text-white font-semibold mb-2">{p.name}</h3>
-          <p className="text-[#555] text-xs leading-6">{p.desc}</p>
+          <p className="text-[#8f8f8f] text-xs leading-6">{p.desc}</p>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
           {p.tags.map(t => (
-            <span key={t} className="text-xs px-2 py-0.5 border border-[#1a2332] text-[#555] rounded mono
+            <span key={t} className="text-xs px-2 py-0.5 border border-[#1a2332] text-[#8f8f8f] rounded mono
                                      group-hover:border-[#2a3d55] transition-colors">{t}</span>
           ))}
         </div>
@@ -154,10 +154,10 @@ function GitHubStats() {
       ].map(s => (
         <div key={s.label} className="text-center">
           <div className="mono font-bold text-lg" style={{ color: s.color }}>{s.value}</div>
-          <div className="mono text-[#444] text-[10px]">{s.label}</div>
+          <div className="mono text-[#808080] text-[10px]">{s.label}</div>
         </div>
       ))}
-      <div className="text-[#333] text-[10px] mono ml-2">live · github.com/ApollonASM8977</div>
+      <div className="text-[#808080] text-[10px] mono ml-2">live · github.com/ApollonASM8977</div>
     </motion.div>
   );
 }
@@ -170,7 +170,7 @@ export function ProjectsSection() {
         <h2 className="text-4xl font-bold text-white mb-4">
           Featured <GlitchText color="#a855f7">Projects</GlitchText>
         </h2>
-        <p className="text-[#555] text-sm leading-7">
+        <p className="text-[#8f8f8f] text-sm leading-7">
           Real projects — built, secured, and pushed to GitHub.
         </p>
       </motion.div>

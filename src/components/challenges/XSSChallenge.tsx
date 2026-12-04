@@ -121,7 +121,7 @@ export function XSSChallenge({ onSolve }: Props) {
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs" style={{ color: '#00ff41' }}>LEVEL 1 / 3</span>
-              <span className="font-mono text-xs" style={{ color: '#444' }}>Identify the Vulnerability</span>
+              <span className="font-mono text-xs" style={{ color: '#808080' }}>Identify the Vulnerability</span>
             </div>
 
             <div
@@ -170,7 +170,7 @@ export function XSSChallenge({ onSolve }: Props) {
                       : 'transparent',
                     color: l1Choice === opt
                       ? opt === 'A' ? '#00ff41' : '#ff4444'
-                      : '#555',
+                      : '#8f8f8f',
                   }}
                 >
                   Snippet {opt}
@@ -192,7 +192,7 @@ export function XSSChallenge({ onSolve }: Props) {
                     <CheckCircle size={14} />
                     ✓ Correct! FLAG: {L1_FLAG}
                   </div>
-                  <div style={{ color: '#555' }}>
+                  <div style={{ color: '#8f8f8f' }}>
                     Snippet A directly inserts user input into HTML without sanitization.
                   </div>
                 </motion.div>
@@ -225,7 +225,7 @@ export function XSSChallenge({ onSolve }: Props) {
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs" style={{ color: '#00ff41' }}>LEVEL 2 / 3</span>
-              <span className="font-mono text-xs" style={{ color: '#444' }}>Craft the Payload</span>
+              <span className="font-mono text-xs" style={{ color: '#808080' }}>Craft the Payload</span>
             </div>
 
             <div
@@ -248,7 +248,7 @@ export function XSSChallenge({ onSolve }: Props) {
               className="text-xs font-mono px-3 py-1.5 rounded transition-all self-start"
               style={{
                 border: '1px solid #1a2332',
-                color: l2HintVisible ? '#555' : '#00ff4188',
+                color: l2HintVisible ? '#8f8f8f' : '#00ff4188',
                 background: 'transparent',
               }}
             >
@@ -314,7 +314,7 @@ export function XSSChallenge({ onSolve }: Props) {
                     <CheckCircle size={14} />
                     ✓ Correct! FLAG: {L2_FLAG}
                   </div>
-                  <div style={{ color: '#555' }}>
+                  <div style={{ color: '#8f8f8f' }}>
                     DOM-based XSS: input from location.hash is written to innerHTML — never touches the server!
                   </div>
                 </motion.div>
@@ -347,7 +347,7 @@ export function XSSChallenge({ onSolve }: Props) {
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs" style={{ color: '#00ff41' }}>LEVEL 3 / 3</span>
-              <span className="font-mono text-xs" style={{ color: '#444' }}>Find the Bypass</span>
+              <span className="font-mono text-xs" style={{ color: '#808080' }}>Find the Bypass</span>
             </div>
 
             <div
@@ -372,7 +372,7 @@ export function XSSChallenge({ onSolve }: Props) {
               className="text-xs font-mono px-3 py-1.5 rounded transition-all self-start"
               style={{
                 border: '1px solid #1a2332',
-                color: l3HintVisible ? '#555' : '#00ff4188',
+                color: l3HintVisible ? '#8f8f8f' : '#00ff4188',
                 background: 'transparent',
               }}
             >
@@ -438,7 +438,7 @@ export function XSSChallenge({ onSolve }: Props) {
                     <CheckCircle size={14} />
                     ✓ Correct! FLAG: {L3_FLAG}
                   </div>
-                  <div style={{ color: '#555' }}>
+                  <div style={{ color: '#8f8f8f' }}>
                     {`<img src=x onerror=alert(1)>`} and {`<svg onload=...>`} bypass script-only filters!
                     Always use a proper allowlist, never a blocklist.
                   </div>

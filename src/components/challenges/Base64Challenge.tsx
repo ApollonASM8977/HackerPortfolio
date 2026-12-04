@@ -100,13 +100,13 @@ export function Base64Challenge({ onSolve }: { onSolve: () => void }) {
                 ? 'border-[#00d4ff] text-[#00d4ff]'
                 : levelSolved[i]
                 ? 'border-[#00ff4133] text-[#00ff4166]'
-                : 'border-[#1a2332] text-[#555]'
+                : 'border-[#1a2332] text-[#8f8f8f]'
             }`}
           >
             {levelSolved[i] ? '✓ ' : ''}L{i + 1}
           </button>
         ))}
-        <span className="ml-auto text-xs text-[#555] self-center">
+        <span className="ml-auto text-xs text-[#8f8f8f] self-center">
           {solvedCount}/3 solved
         </span>
       </div>
@@ -123,8 +123,8 @@ export function Base64Challenge({ onSolve }: { onSolve: () => void }) {
         title="Click to copy"
       >
         <div className="flex items-center justify-between mb-1">
-          <span className="text-[#555] text-xs">BASE64 ENCODED</span>
-          <span className="text-[#555] text-xs flex items-center gap-1 group-hover:text-[#00d4ff] transition-colors">
+          <span className="text-[#8f8f8f] text-xs">BASE64 ENCODED</span>
+          <span className="text-[#8f8f8f] text-xs flex items-center gap-1 group-hover:text-[#00d4ff] transition-colors">
             {copied ? <CheckCircle className="w-3 h-3 text-[#00ff41]" /> : <Copy className="w-3 h-3" />}
             {copied ? 'Copied!' : 'Copy'}
           </span>
@@ -135,7 +135,7 @@ export function Base64Challenge({ onSolve }: { onSolve: () => void }) {
       </div>
 
       {/* Hint box */}
-      <div className="bg-[#0a0f1a] border border-[#1a2332] rounded px-3 py-2 text-xs text-[#555]">
+      <div className="bg-[#0a0f1a] border border-[#1a2332] rounded px-3 py-2 text-xs text-[#8f8f8f]">
         <span className="text-[#ffcc00]">HINT:</span>{' '}
         Browser console:{' '}
         <span className="text-[#00d4ff]">atob('{current.encoded}')</span>
