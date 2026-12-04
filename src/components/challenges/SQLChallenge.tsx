@@ -1,4 +1,6 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
+import { useTrWith } from '../../i18n/lang';
+import { FR_CHALLENGES } from '../../i18n/fr-challenges';
 import { useState } from 'react';
 
 type Step = 'login' | 'dumping' | 'done';
@@ -39,6 +41,7 @@ function simulateLogin(username: string, password: string): { success: boolean; 
 }
 
 export function SQLChallenge({ onSolve }: { onSolve: () => void }) {
+  const tr = useTrWith(FR_CHALLENGES);
   const [username, setUsername]     = useState('');
   const [password, setPassword]     = useState('');
   const [result, setResult]         = useState<ReturnType<typeof simulateLogin> | null>(null);
@@ -80,30 +83,30 @@ export function SQLChallenge({ onSolve }: { onSolve: () => void }) {
     <div className="space-y-4 font-mono text-sm">
       {/* Explanation */}
       <div className="text-xs text-[#8f8f8f] border border-[#1a2332] rounded p-3">
-        <span className="text-[#ff0040]">⚠ VULNERABLE LOGIN FORM</span> — The query is:{' '}
+        <span className="text-[#ff0040]">{tr('⚠ VULNERABLE LOGIN FORM')}</span> {tr('— The query is:')}{' '}
         <span className="text-[#ffcc00]">SELECT * FROM users WHERE username='{`{input}`}' AND password='{`{input}`}'</span>
         <br />Goal: bypass authentication using SQL injection, then dump the database.
       </div>
 
       {/* Login form */}
       <div className="bg-black rounded border border-[#1a2332] p-4 space-y-3">
-        <div className="text-[#00d4ff] text-xs font-bold">🔐 VULNERABLE LOGIN PANEL</div>
+        <div className="text-[#00d4ff] text-xs font-bold">{tr("🔐 VULNERABLE LOGIN PANEL")}</div>
         <div>
-          <label className="text-[#8f8f8f] text-xs block mb-1">Username:</label>
+          <label className="text-[#8f8f8f] text-xs block mb-1">{tr("Username:")}</label>
           <input
             value={username}
             onChange={e => setUsername(e.target.value)}
-            placeholder="Enter username"
+            placeholder={tr('Enter username')}
             className="w-full bg-[#0a0a0a] border border-[#1a2332] rounded px-3 py-2 text-xs text-[#00ff41] placeholder-[#333] outline-none focus:border-[#00ff41] transition-colors"
           />
         </div>
         <div>
-          <label className="text-[#8f8f8f] text-xs block mb-1">Password:</label>
+          <label className="text-[#8f8f8f] text-xs block mb-1">{tr("Password:")}</label>
           <input
             value={password}
             onChange={e => setPassword(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && handleLogin()}
-            placeholder="Enter password"
+            placeholder={tr('Enter password')}
             type={showHint ? 'text' : 'password'}
             className="w-full bg-[#0a0a0a] border border-[#1a2332] rounded px-3 py-2 text-xs text-[#00ff41] placeholder-[#333] outline-none focus:border-[#00ff41] transition-colors"
           />
@@ -112,14 +115,14 @@ export function SQLChallenge({ onSolve }: { onSolve: () => void }) {
           onClick={handleLogin}
           className="px-4 py-2 bg-[#1a2332] border border-[#00d4ff] text-[#00d4ff] text-xs rounded hover:bg-[#00d4ff11] transition-all"
         >
-          LOGIN
+          {tr("LOGIN")}
         </button>
       </div>
 
       {/* Query preview */}
       {(username || password) && (
         <div className="bg-black rounded p-2 border border-[#1a2332]">
-          <div className="text-[#8f8f8f] text-xs mb-1">Generated SQL query:</div>
+          <div className="text-[#8f8f8f] text-xs mb-1">{tr("Generated SQL query:")}</div>
           <div className="text-xs text-[#ffcc00] break-all">
             SELECT * FROM users WHERE username='<span className="text-[#ff6b6b]">{username}</span>' AND password='<span className="text-[#ff6b6b]">{password}</span>'
           </div>
@@ -130,7 +133,7 @@ export function SQLChallenge({ onSolve }: { onSolve: () => void }) {
       {result && (
         <div className={`rounded p-3 border text-xs ${result.success ? 'border-[#00ff4133] bg-[#00ff4108]' : 'border-[#ff004033] bg-[#ff000008]'}`}>
           <div className={`font-bold ${result.success ? 'text-[#00ff41]' : 'text-[#ff0040]'}`}>
-            {result.success ? '✓' : '✗'} {result.message}
+            {result.success ? '✓' : '✗'} {tr(result.message)}
           </div>
           {result.data && <div className="text-[#ccc] mt-1">{result.data}</div>}
         </div>
@@ -139,8 +142,8 @@ export function SQLChallenge({ onSolve }: { onSolve: () => void }) {
       {/* Step 2: Dump DB */}
       {step === 'dumping' && (
         <div className="border-t border-[#1a2332] pt-4 space-y-3">
-          <div className="text-[#00d4ff] text-xs font-bold">Step 2 — Dump the database using UNION injection:</div>
-          <div className="text-[#8f8f8f] text-xs">Try: <span className="text-[#ffcc00]">{"' UNION SELECT table_name FROM information_schema.tables --"}</span></div>
+          <div className="text-[#00d4ff] text-xs font-bold">{tr("Step 2 — Dump the database using UNION injection:")}</div>
+          <div className="text-[#8f8f8f] text-xs">{tr('Try:')} <span className="text-[#ffcc00]">{"' UNION SELECT table_name FROM information_schema.tables --"}</span></div>
           <div className="flex gap-2">
             <input
               value={dumpInput}
@@ -152,7 +155,7 @@ export function SQLChallenge({ onSolve }: { onSolve: () => void }) {
               onClick={handleDump}
               className="px-3 py-1 text-xs border border-[#ffcc00] text-[#ffcc00] rounded hover:bg-[#ffcc0011] transition-all"
             >
-              Inject
+              {tr("Inject")}
             </button>
           </div>
           {dumpResult && (
@@ -168,12 +171,12 @@ export function SQLChallenge({ onSolve }: { onSolve: () => void }) {
         onClick={() => setShowHint(!showHint)}
         className="text-xs text-[#8f8f8f] hover:text-[#ffcc00] border border-[#1a2332] px-3 py-1 rounded transition-all"
       >
-        {showHint ? 'Hide hint' : '💡 Hint'}
+        {showHint ? tr('Hide hint') : tr('💡 Hint')}
       </button>
       {showHint && (
         <div className="text-xs text-[#ffcc00] bg-[#1a1500] border border-[#ffcc0033] rounded p-2 space-y-1">
-          <div>Step 1 — Bypass login: try <span className="text-white">username = <span className="text-[#ff6b6b]">admin' OR '1'='1</span></span></div>
-          <div>Step 2 — Dump DB: use UNION + information_schema</div>
+          <div>{tr('Step 1 — Bypass login: try')} <span className="text-white">username = <span className="text-[#ff6b6b]">admin' OR '1'='1</span></span></div>
+          <div>{tr("Step 2 — Dump DB: use UNION + information_schema")}</div>
         </div>
       )}
 

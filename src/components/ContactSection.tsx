@@ -117,7 +117,7 @@ export function ContactSection() {
             initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.6 }}
             className="mt-2 flex items-center justify-center gap-2 py-3 border border-[#00ff4155]
                        rounded-lg mono text-xs text-[#00ff41] hover:bg-[#00ff4111] transition-all">
-            ↑ {t('Download Resume (PDF)', 'Télécharger mon CV (PDF)')}
+            ↓ {t('Download Resume (PDF)', 'Télécharger mon CV (PDF)')}
           </motion.a>}
         </motion.div>
 

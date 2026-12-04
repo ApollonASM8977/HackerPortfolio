@@ -1,5 +1,7 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
 
+import { useTrWith } from '../../i18n/lang';
+import { FR_CHALLENGES } from '../../i18n/fr-challenges';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle, XCircle } from 'lucide-react';
@@ -41,6 +43,7 @@ input = input.replace(/script/gi, '');
 // Result still vulnerable! What tag bypasses this filter?`;
 
 export function XSSChallenge({ onSolve }: Props) {
+  const tr = useTrWith(FR_CHALLENGES);
   const [currentLevel, setCurrentLevel] = useState(0);
 
   // Level 1
@@ -120,21 +123,21 @@ export function XSSChallenge({ onSolve }: Props) {
             className="flex flex-col gap-4"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs" style={{ color: '#00ff41' }}>LEVEL 1 / 3</span>
-              <span className="font-mono text-xs" style={{ color: '#808080' }}>Identify the Vulnerability</span>
+              <span className="font-mono text-xs" style={{ color: '#00ff41' }}>{tr('LEVEL')} 1 / 3</span>
+              <span className="font-mono text-xs" style={{ color: '#808080' }}>{tr("Identify the Vulnerability")}</span>
             </div>
 
             <div
               className="font-mono text-xs px-3 py-2 rounded"
               style={{ background: '#0d1117', border: '1px solid #1a2332', color: '#888' }}
             >
-              Reflected XSS occurs when unsanitized user input is inserted directly into HTML.
-              Review these two PHP snippets and identify the vulnerable one.
+              {tr('Reflected XSS occurs when unsanitized user input is inserted directly into HTML.')}
+              {tr('Review these two PHP snippets and identify the vulnerable one.')}
             </div>
 
             {/* Snippet A */}
             <div>
-              <div className="font-mono text-xs mb-1" style={{ color: '#ffd700' }}>Snippet A:</div>
+              <div className="font-mono text-xs mb-1" style={{ color: '#ffd700' }}>{tr("Snippet A:")}</div>
               <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-4 font-mono text-xs text-[#00ff41] overflow-x-auto">
                 <span style={{ color: '#888' }}>{'<?php\n'}</span>
                 {SNIPPET_A}
@@ -143,7 +146,7 @@ export function XSSChallenge({ onSolve }: Props) {
 
             {/* Snippet B */}
             <div>
-              <div className="font-mono text-xs mb-1" style={{ color: '#00cfff' }}>Snippet B:</div>
+              <div className="font-mono text-xs mb-1" style={{ color: '#00cfff' }}>{tr("Snippet B:")}</div>
               <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-4 font-mono text-xs text-[#00ff41] overflow-x-auto">
                 <span style={{ color: '#888' }}>{'<?php\n'}</span>
                 {SNIPPET_B}
@@ -190,10 +193,10 @@ export function XSSChallenge({ onSolve }: Props) {
                 >
                   <div className="flex items-center gap-2">
                     <CheckCircle size={14} />
-                    ✓ Correct! FLAG: {L1_FLAG}
+                    {tr('✓ Correct! FLAG:')} {L1_FLAG}
                   </div>
                   <div style={{ color: '#8f8f8f' }}>
-                    Snippet A directly inserts user input into HTML without sanitization.
+                    {tr("Snippet A directly inserts user input into HTML without sanitization.")}
                   </div>
                 </motion.div>
               )}
@@ -207,7 +210,7 @@ export function XSSChallenge({ onSolve }: Props) {
                   style={{ color: '#ff4444' }}
                 >
                   <XCircle size={14} />
-                  ✗ Incorrect. Look at which snippet sanitizes input.
+                  {tr("✗ Incorrect. Look at which snippet sanitizes input.")}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -224,16 +227,16 @@ export function XSSChallenge({ onSolve }: Props) {
             className="flex flex-col gap-4"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs" style={{ color: '#00ff41' }}>LEVEL 2 / 3</span>
-              <span className="font-mono text-xs" style={{ color: '#808080' }}>Craft the Payload</span>
+              <span className="font-mono text-xs" style={{ color: '#00ff41' }}>{tr('LEVEL')} 2 / 3</span>
+              <span className="font-mono text-xs" style={{ color: '#808080' }}>{tr("Craft the Payload")}</span>
             </div>
 
             <div
               className="font-mono text-xs px-3 py-2 rounded"
               style={{ background: '#0d1117', border: '1px solid #1a2332', color: '#888' }}
             >
-              Examine where user input originates and where it is written to the DOM.
-              Identify the type of XSS present in this code.
+              {tr('Examine where user input originates and where it is written to the DOM.')}
+              {tr('Identify the type of XSS present in this code.')}
             </div>
 
             {/* Code block */}
@@ -252,7 +255,7 @@ export function XSSChallenge({ onSolve }: Props) {
                 background: 'transparent',
               }}
             >
-              💡 {l2HintVisible ? 'Hint shown' : 'Show hint'}
+              💡 {l2HintVisible ? tr('Hint shown') : tr('Show hint')}
             </button>
 
             <AnimatePresence>
@@ -264,7 +267,7 @@ export function XSSChallenge({ onSolve }: Props) {
                   className="font-mono text-xs px-3 py-2 rounded"
                   style={{ background: '#0a1a0a', border: '1px solid #00ff4133', color: '#00ff4188' }}
                 >
-                  Hint: Look at where the user input comes from and where it&apos;s written
+                  {tr("Hint: Look at where the user input comes from and where it's written")}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -280,7 +283,7 @@ export function XSSChallenge({ onSolve }: Props) {
                 if (l2Status === 'wrong') setL2Status('idle');
               }}
               onKeyDown={e => { if (e.key === 'Enter') handleL2Verify(); }}
-              placeholder="Type the XSS type..."
+              placeholder={tr('Type the XSS type...')}
               className="bg-transparent border border-[#1a2332] rounded px-3 py-2 text-[#00ff41] font-mono text-xs w-full outline-none focus:border-[#00ff4166]"
               autoComplete="off"
               spellCheck={false}
@@ -312,10 +315,10 @@ export function XSSChallenge({ onSolve }: Props) {
                 >
                   <div className="flex items-center gap-2">
                     <CheckCircle size={14} />
-                    ✓ Correct! FLAG: {L2_FLAG}
+                    {tr('✓ Correct! FLAG:')} {L2_FLAG}
                   </div>
                   <div style={{ color: '#8f8f8f' }}>
-                    DOM-based XSS: input from location.hash is written to innerHTML — never touches the server!
+                    {tr("DOM-based XSS: input from location.hash is written to innerHTML — never touches the server!")}
                   </div>
                 </motion.div>
               )}
@@ -329,7 +332,7 @@ export function XSSChallenge({ onSolve }: Props) {
                   style={{ color: '#ff4444' }}
                 >
                   <XCircle size={14} />
-                  ✗ Incorrect. Try again. (hint: where does the data come from — server or client?)
+                  {tr("✗ Incorrect. Try again. (hint: where does the data come from — server or client?)")}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -346,17 +349,17 @@ export function XSSChallenge({ onSolve }: Props) {
             className="flex flex-col gap-4"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs" style={{ color: '#00ff41' }}>LEVEL 3 / 3</span>
-              <span className="font-mono text-xs" style={{ color: '#808080' }}>Find the Bypass</span>
+              <span className="font-mono text-xs" style={{ color: '#00ff41' }}>{tr('LEVEL')} 3 / 3</span>
+              <span className="font-mono text-xs" style={{ color: '#808080' }}>{tr("Find the Bypass")}</span>
             </div>
 
             <div
               className="font-mono text-xs px-3 py-2 rounded"
               style={{ background: '#0d1117', border: '1px solid #1a2332', color: '#888' }}
             >
-              A naive XSS filter strips{' '}
-              <span style={{ color: '#ff6b6b' }}>&lt;script&gt;</span> tags — but the page is still
-              vulnerable. What HTML tag can execute JavaScript without{' '}
+              {tr('A naive XSS filter strips')}{' '}
+              <span style={{ color: '#ff6b6b' }}>&lt;script&gt;</span> {tr('tags — but the page is still')}
+              {tr('vulnerable. What HTML tag can execute JavaScript without')}{' '}
               <span style={{ color: '#ff6b6b' }}>&lt;script&gt;</span>?
             </div>
 
@@ -376,7 +379,7 @@ export function XSSChallenge({ onSolve }: Props) {
                 background: 'transparent',
               }}
             >
-              💡 {l3HintVisible ? 'Hint shown' : 'Show hint'}
+              💡 {l3HintVisible ? tr('Hint shown') : tr('Show hint')}
             </button>
 
             <AnimatePresence>
@@ -388,7 +391,7 @@ export function XSSChallenge({ onSolve }: Props) {
                   className="font-mono text-xs px-3 py-2 rounded"
                   style={{ background: '#0a1a0a', border: '1px solid #00ff4133', color: '#00ff4188' }}
                 >
-                  Hint: You don&apos;t need &lt;script&gt; tags to execute JavaScript
+                  {tr("Hint: You don't need <script> tags to execute JavaScript")}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -404,7 +407,7 @@ export function XSSChallenge({ onSolve }: Props) {
                 if (l3Status === 'wrong') setL3Status('idle');
               }}
               onKeyDown={e => { if (e.key === 'Enter') handleL3Verify(); }}
-              placeholder='e.g. <img>, svg, onerror...'
+              placeholder={tr('e.g. <img>, svg, onerror...')}
               className="bg-transparent border border-[#1a2332] rounded px-3 py-2 text-[#00ff41] font-mono text-xs w-full outline-none focus:border-[#00ff4166]"
               autoComplete="off"
               spellCheck={false}
@@ -436,11 +439,11 @@ export function XSSChallenge({ onSolve }: Props) {
                 >
                   <div className="flex items-center gap-2">
                     <CheckCircle size={14} />
-                    ✓ Correct! FLAG: {L3_FLAG}
+                    {tr('✓ Correct! FLAG:')} {L3_FLAG}
                   </div>
                   <div style={{ color: '#8f8f8f' }}>
-                    {`<img src=x onerror=alert(1)>`} and {`<svg onload=...>`} bypass script-only filters!
-                    Always use a proper allowlist, never a blocklist.
+                    {`<img src=x onerror=alert(1)>`} {tr('and')} {`<svg onload=...>`} {tr('bypass script-only filters!')}
+                    {tr('Always use a proper allowlist, never a blocklist.')}
                   </div>
                 </motion.div>
               )}
@@ -454,7 +457,7 @@ export function XSSChallenge({ onSolve }: Props) {
                   style={{ color: '#ff4444' }}
                 >
                   <XCircle size={14} />
-                  ✗ Incorrect. Think about HTML tags with event handler attributes.
+                  {tr("✗ Incorrect. Think about HTML tags with event handler attributes.")}
                 </motion.div>
               )}
             </AnimatePresence>

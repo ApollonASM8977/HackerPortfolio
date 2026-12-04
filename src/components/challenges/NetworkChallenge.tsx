@@ -1,4 +1,6 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
+import { useTrWith } from '../../i18n/lang';
+import { FR_CHALLENGES } from '../../i18n/fr-challenges';
 import { useState } from 'react';
 import { Terminal, Wifi } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -19,12 +21,12 @@ const LEVELS: Level[] = [
     title: 'HTTP Packet Capture Analysis',
     icon: 'terminal',
     log: [
-      '[2025-01-15 03:42:11] GET  /api/users HTTP/1.1          ↑ 200 OK',
-      '[2025-01-15 03:42:12] POST /login HTTP/1.1               ↑ 401 UNAUTHORIZED',
-      '[2025-01-15 03:42:13] GET  /admin/flag.txt HTTP/1.1      ↑ 200 OK',
+      '[2025-01-15 03:42:11] GET  /api/users HTTP/1.1          → 200 OK',
+      '[2025-01-15 03:42:12] POST /login HTTP/1.1               → 401 UNAUTHORIZED',
+      '[2025-01-15 03:42:13] GET  /admin/flag.txt HTTP/1.1      → 200 OK',
       '  └─ Response body: FLAG{p4ck3t_sn1ff3r}',
-      '[2025-01-15 03:42:14] GET  /logout HTTP/1.1              ↑ 200 OK',
-      '[2025-01-15 03:42:15] GET  /api/health HTTP/1.1          ↑ 200 OK',
+      '[2025-01-15 03:42:14] GET  /logout HTTP/1.1              → 200 OK',
+      '[2025-01-15 03:42:15] GET  /api/health HTTP/1.1          → 200 OK',
     ],
     question: 'Analyze the captured HTTP traffic above. What flag was found in the response body?',
     answer: 'FLAG{p4ck3t_sn1ff3r}',
@@ -59,6 +61,7 @@ const LEVELS: Level[] = [
 ];
 
 export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
+  const tr = useTrWith(FR_CHALLENGES);
   const [levelIndex, setLevelIndex] = useState(0);
   const [input, setInput] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'wrong' | null>(null);
@@ -140,7 +143,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
         {current.icon === 'terminal'
           ? <Terminal className="w-3.5 h-3.5" />
           : <Wifi className="w-3.5 h-3.5" />}
-        {current.title}
+        {tr(current.title)}
       </div>
 
       {/* Log terminal box */}
@@ -160,8 +163,8 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
           {current.log.map((line, i) => {
             // Colour coding for the HTTP log
             const isFlag = line.includes('FLAG{');
-            const is200 = line.includes('↑ 200');
-            const is401 = line.includes('↑ 401');
+            const is200 = line.includes('→ 200');
+            const is401 = line.includes('→ 401');
             const isSuspicious = line.includes('SUSPICIOUS');
             const isPort4444 = line.startsWith('4444');
             const isEmpty = line === '';
@@ -186,7 +189,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
 
       {/* Question */}
       <div className="bg-[#050b14] border border-[#1a2332] rounded px-3 py-2 text-xs text-[#ccc]">
-        <span className="text-[#ffcc00]">Q: </span>{current.question}
+        <span className="text-[#ffcc00]">Q: </span>{tr(current.question)}
       </div>
 
       {/* Hint */}
@@ -194,7 +197,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
         onClick={() => setShowHint(h => !h)}
         className="text-xs text-[#8f8f8f] hover:text-[#ffcc00] border border-[#1a2332] px-3 py-1 rounded transition-colors"
       >
-        {showHint ? 'Hide hint' : 'Show hint'}
+        {showHint ? tr('Hide hint') : tr('Show hint')}
       </button>
 
       <AnimatePresence>
@@ -206,7 +209,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
             className="overflow-hidden"
           >
             <div className="bg-[#0a0f1a] border border-[#1a2332] rounded px-3 py-2 text-xs text-[#ffcc00]">
-              <span className="text-[#8f8f8f]">HINT: </span>{current.hint}
+              <span className="text-[#8f8f8f]">{tr('HINT:')} </span>{tr(current.hint)}
             </div>
           </motion.div>
         )}
@@ -219,7 +222,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
           value={input}
           onChange={e => { setInput(e.target.value); setFeedback(null); }}
           onKeyDown={e => e.key === 'Enter' && handleSubmit()}
-          placeholder={current.placeholder}
+          placeholder={tr(current.placeholder)}
           className="bg-transparent border border-[#1a2332] rounded px-3 py-2 text-[#00ff41] font-mono text-xs w-full outline-none focus:border-[#00ff4166]"
           disabled={levelSolved[levelIndex]}
         />
@@ -228,7 +231,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
           disabled={levelSolved[levelIndex] || !input.trim()}
           className="w-full py-2 text-xs rounded border border-[#00ff41] text-[#00ff41] hover:bg-[#00ff4111] transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         >
-          SUBMIT ANSWER
+          {tr("SUBMIT ANSWER")}
         </button>
       </div>
 
@@ -242,7 +245,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
             exit={{ opacity: 0 }}
             className="text-[#00ff41] text-xs mt-2"
           >
-            ✓ Correct! {current.successMsg}
+            {tr('✓ Correct!')} {tr(current.successMsg)}
           </motion.div>
         )}
         {feedback === 'wrong' && (
@@ -253,7 +256,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
             exit={{ opacity: 0 }}
             className="text-[#ff4444] text-xs mt-2"
           >
-            ✗ Incorrect. Read the log carefully.
+            {tr("✗ Incorrect. Read the log carefully.")}
           </motion.div>
         )}
       </AnimatePresence>
@@ -265,7 +268,7 @@ export function NetworkChallenge({ onSolve }: { onSolve: () => void }) {
           animate={{ opacity: 1, scale: 1 }}
           className="text-center text-[#00ff41] font-bold py-2 border border-[#00ff4133] rounded bg-[#00ff4108]"
         >
-          NETWORK ANALYST — Packet sniffer & port scanner mastered!
+          {tr("NETWORK ANALYST — Packet sniffer & port scanner mastered!")}
         </motion.div>
       )}
     </div>

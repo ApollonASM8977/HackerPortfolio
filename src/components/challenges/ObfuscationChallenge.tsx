@@ -1,4 +1,6 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
+import { useTrWith } from '../../i18n/lang';
+import { FR_CHALLENGES } from '../../i18n/fr-challenges';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -10,7 +12,7 @@ const LEVELS = [
   .map(c => String.fromCharCode(c))
   .join('')`,
     question: 'What string does this JavaScript produce?',
-    hint: 'Run it in your browser console (F12 ↑ Console) or decode manually:\n70=F  76=L  65=A  71=G  123={  106=j  115=s  95=_  48=0  98=b  102=f  125=}',
+    hint: 'Run it in your browser console (F12 → Console) or decode manually:\n70=F  76=L  65=A  71=G  123={  106=j  115=s  95=_  48=0  98=b  102=f  125=}',
     flag: 'FLAG{js_0bf}',
     check: (a: string) => a.trim() === 'FLAG{js_0bf}',
   },
@@ -40,6 +42,7 @@ const LEVELS = [
 ];
 
 export function ObfuscationChallenge({ onSolve }: { onSolve: () => void }) {
+  const tr = useTrWith(FR_CHALLENGES);
   const [level, setLevel]     = useState(0);
   const [input, setInput]     = useState('');
   const [status, setStatus]   = useState<'idle' | 'ok' | 'err'>('idle');
@@ -72,7 +75,7 @@ export function ObfuscationChallenge({ onSolve }: { onSolve: () => void }) {
         ))}
       </div>
 
-      <div className="text-[#a855f7] text-xs mono">{cur.title}</div>
+      <div className="text-[#a855f7] text-xs mono">{tr(cur.title)}</div>
 
       <AnimatePresence mode="wait">
         <motion.div key={level} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
@@ -91,7 +94,7 @@ export function ObfuscationChallenge({ onSolve }: { onSolve: () => void }) {
             {cur.code}
           </pre>
 
-          <p className="text-[#8f8f8f] text-xs">{cur.question}</p>
+          <p className="text-[#8f8f8f] text-xs">{tr(cur.question)}</p>
         </motion.div>
       </AnimatePresence>
 
@@ -100,10 +103,10 @@ export function ObfuscationChallenge({ onSolve }: { onSolve: () => void }) {
         onClick={() => setShowHint(h => !h)}
         className="text-[#808080] hover:text-[#ffcc00] text-xs mono transition-colors text-left"
       >
-        {showHint ? '▾' : '▸'} Hint
+        {showHint ? '▾' : '▸'} {tr('Hint')}
       </button>
       {showHint && (
-        <pre className="text-[#ffcc00] text-xs mono whitespace-pre-wrap">{cur.hint}</pre>
+        <pre className="text-[#ffcc00] text-xs mono whitespace-pre-wrap">{tr(cur.hint)}</pre>
       )}
 
       {/* input */}
@@ -112,7 +115,7 @@ export function ObfuscationChallenge({ onSolve }: { onSolve: () => void }) {
           value={input}
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && verify()}
-          placeholder={`Enter the flag…`}
+          placeholder={tr('Enter the flag…')}
           className="bg-transparent border border-[#1a2332] rounded px-3 py-2 text-[#a855f7]
                      mono text-xs flex-1 outline-none focus:border-[#a855f755]"
         />
@@ -121,12 +124,12 @@ export function ObfuscationChallenge({ onSolve }: { onSolve: () => void }) {
           className="px-4 py-2 border border-[#1a2332] text-[#aaa] hover:text-white
                      hover:border-[#a855f755] rounded mono text-xs transition-colors"
         >
-          Verify
+          {tr("Verify")}
         </button>
       </div>
 
-      {status === 'ok'  && <p className="text-[#00ff41] text-xs mono">✓ Correct! Flag: {cur.flag}</p>}
-      {status === 'err' && <p className="text-[#ff4444] text-xs mono">✗ Incorrect. Try again.</p>}
+      {status === 'ok'  && <p className="text-[#00ff41] text-xs mono">{tr('✓ Correct! Flag:')} {cur.flag}</p>}
+      {status === 'err' && <p className="text-[#ff4444] text-xs mono">{tr("✗ Incorrect. Try again.")}</p>}
     </div>
   );
 }

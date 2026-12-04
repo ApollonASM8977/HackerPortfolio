@@ -1,5 +1,7 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
 
+import { useTrWith } from '../../i18n/lang';
+import { FR_CHALLENGES } from '../../i18n/fr-challenges';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle, XCircle, Eye } from 'lucide-react';
@@ -26,6 +28,7 @@ const JWT_L2_ANSWER = 'B';
 const JWT_L2_FLAG = 'CTF{alg_n0ne_byp4ss}';
 
 export function JWTChallenge({ onSolve }: Props) {
+  const tr = useTrWith(FR_CHALLENGES);
   const [currentLevel, setCurrentLevel] = useState(0);
 
   // Level 1 state
@@ -92,8 +95,8 @@ export function JWTChallenge({ onSolve }: Props) {
             className="flex flex-col gap-4"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs" style={{ color: '#00ff41' }}>LEVEL 1 / 2</span>
-              <span className="font-mono text-xs" style={{ color: '#808080' }}>JWT Decode</span>
+              <span className="font-mono text-xs" style={{ color: '#00ff41' }}>{tr('LEVEL')} 1 / 2</span>
+              <span className="font-mono text-xs" style={{ color: '#808080' }}>{tr("JWT Decode")}</span>
             </div>
 
             {/* Explanation */}
@@ -101,16 +104,16 @@ export function JWTChallenge({ onSolve }: Props) {
               className="font-mono text-xs px-3 py-2 rounded leading-relaxed"
               style={{ background: '#0d1117', border: '1px solid #1a2332', color: '#888' }}
             >
-              A JWT has 3 parts separated by dots:{' '}
+              {tr('A JWT has 3 parts separated by dots:')}{' '}
               <span style={{ color: '#ffd700' }}>Header</span>.
               <span style={{ color: '#00cfff' }}>Payload</span>.
               <span style={{ color: '#ff6b6b' }}>Signature</span>
               <br />
-              The payload is Base64url encoded. Decode it to find the flag.
+              {tr("The payload is Base64url encoded. Decode it to find the flag.")}
               <br />
               <br />
               <span style={{ color: '#8f8f8f' }}>
-                Tip: <span className="select-all">atob(payload.replace(/-/g,'+').replace(/_/g,'/'))</span>
+                {tr('Tip:')} <span className="select-all">atob(payload.replace(/-/g,'+').replace(/_/g,'/'))</span>
               </span>
             </div>
 
@@ -135,7 +138,7 @@ export function JWTChallenge({ onSolve }: Props) {
               }}
             >
               <Eye size={13} />
-              {l1HintVisible ? 'Payload revealed (hint used)' : 'Reveal decoded payload (hint)'}
+              {l1HintVisible ? tr('Payload revealed (hint used)') : tr('Reveal decoded payload (hint)')}
             </button>
 
             <AnimatePresence>
@@ -154,7 +157,7 @@ export function JWTChallenge({ onSolve }: Props) {
 
             {/* Question */}
             <div className="font-mono text-xs" style={{ color: '#888' }}>
-              &gt; Decode the payload and enter the <span style={{ color: '#00ff41' }}>flag</span> field value:
+              &gt; {tr('Decode the payload and enter the')} <span style={{ color: '#00ff41' }}>flag</span> {tr('field value:')}
             </div>
 
             <input
@@ -195,7 +198,7 @@ export function JWTChallenge({ onSolve }: Props) {
                   style={{ color: '#00ff41' }}
                 >
                   <CheckCircle size={14} />
-                  ✓ Correct! FLAG: {JWT_L1_ANSWER}
+                  {tr('✓ Correct! FLAG:')} {JWT_L1_ANSWER}
                 </motion.div>
               )}
               {l1Status === 'wrong' && (
@@ -208,7 +211,7 @@ export function JWTChallenge({ onSolve }: Props) {
                   style={{ color: '#ff4444' }}
                 >
                   <XCircle size={14} />
-                  ✗ Incorrect. Try again.
+                  {tr("✗ Incorrect. Try again.")}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -225,21 +228,21 @@ export function JWTChallenge({ onSolve }: Props) {
             className="flex flex-col gap-4"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs" style={{ color: '#00ff41' }}>LEVEL 2 / 2</span>
-              <span className="font-mono text-xs" style={{ color: '#808080' }}>Spot the Vulnerability</span>
+              <span className="font-mono text-xs" style={{ color: '#00ff41' }}>{tr('LEVEL')} 2 / 2</span>
+              <span className="font-mono text-xs" style={{ color: '#808080' }}>{tr("Spot the Vulnerability")}</span>
             </div>
 
             <div
               className="font-mono text-xs px-3 py-2 rounded leading-relaxed"
               style={{ background: '#0d1117', border: '1px solid #1a2332', color: '#888' }}
             >
-              Two JWTs — one uses a strong algorithm, the other has a critical flaw.
-              Identify which algorithm allows <span style={{ color: '#ff6b6b' }}>bypassing signature verification</span>.
+              {tr('Two JWTs — one uses a strong algorithm, the other has a critical flaw.')}
+              {tr('Identify which algorithm allows')} <span style={{ color: '#ff6b6b' }}>{tr('bypassing signature verification')}</span>.
             </div>
 
             {/* JWT A — HS256 */}
             <div>
-              <div className="font-mono text-xs mb-1" style={{ color: '#8f8f8f' }}>JWT A (decoded header):</div>
+              <div className="font-mono text-xs mb-1" style={{ color: '#8f8f8f' }}>{tr("JWT A (decoded header):")}</div>
               <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-3 font-mono text-xs text-[#00cfff] overflow-x-auto">
                 {`{"alg":"HS256","typ":"JWT"}`}
               </div>
@@ -247,7 +250,7 @@ export function JWTChallenge({ onSolve }: Props) {
 
             {/* JWT B — none */}
             <div>
-              <div className="font-mono text-xs mb-1" style={{ color: '#8f8f8f' }}>JWT B (decoded header):</div>
+              <div className="font-mono text-xs mb-1" style={{ color: '#8f8f8f' }}>{tr("JWT B (decoded header):")}</div>
               <div className="bg-[#020408] border border-[#ff444433] rounded-lg p-3 font-mono text-xs text-[#ff6b6b] overflow-x-auto">
                 {`{"alg":"none","typ":"JWT"}`}
               </div>
@@ -303,10 +306,10 @@ export function JWTChallenge({ onSolve }: Props) {
                 >
                   <div className="flex items-center gap-2">
                     <CheckCircle size={14} />
-                    ✓ Correct! FLAG: {JWT_L2_FLAG}
+                    {tr('✓ Correct! FLAG:')} {JWT_L2_FLAG}
                   </div>
                   <div style={{ color: '#8f8f8f' }}>
-                    The &quot;none&quot; algorithm disables signature verification — any payload is accepted!
+                    {tr('The "none" algorithm disables signature verification — any payload is accepted!')}
                   </div>
                 </motion.div>
               )}
@@ -320,7 +323,7 @@ export function JWTChallenge({ onSolve }: Props) {
                   style={{ color: '#ff4444' }}
                 >
                   <XCircle size={14} />
-                  ✗ Incorrect. Think about which algorithm removes the security guarantee.
+                  {tr("✗ Incorrect. Think about which algorithm removes the security guarantee.")}
                 </motion.div>
               )}
             </AnimatePresence>

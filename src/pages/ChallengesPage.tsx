@@ -19,7 +19,7 @@ export function ChallengesPage({ navigate }: { navigate: (p: Page) => void }) {
         <div className="ml-auto flex items-center gap-3">
           <span className="mono text-[#00d4ff] text-xs">{t('13 challenges', '13 défis')}</span>
           <span className="text-[#1e2d42] text-xs" aria-hidden="true">·</span>
-          <span className="mono text-[#a855f7] text-xs">{t('4 writeups', '4 writeups')}</span>
+          <span className="mono text-[#a855f7] text-xs">{t('13 writeups', '13 writeups')}</span>
         </div>
       </div>
       <ChallengesSection />

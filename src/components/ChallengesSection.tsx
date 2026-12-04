@@ -1,4 +1,6 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
+import { useT, useTrWith } from '../i18n/lang';
+import { FR_CHALLENGES } from '../i18n/fr-challenges';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
@@ -153,6 +155,8 @@ const CHALLENGES = [
 const STORAGE_KEY = 'apollon_solved_challenges';
 
 export function ChallengesSection() {
+  const t = useT();
+  const tr = useTrWith(FR_CHALLENGES);
   const [active, setActive] = useState<string | null>(null);
   const [solved, setSolved] = useState<Set<string>>(() => {
     try {
@@ -192,17 +196,17 @@ export function ChallengesSection() {
         className="text-center mb-10 w-full max-w-2xl"
       >
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
-          Hacking <span className="text-[#00ff41]">Challenges</span>
+          {t('Hacking ', 'Défis de ')}<span className="text-[#00ff41]">{t('Challenges', 'hacking')}</span>
         </h2>
         <p className="text-[#8f8f8f] text-sm max-w-xl mx-auto mb-5">
-          13 interactive challenges across Linux, crypto, encoding, stego, reversing and web exploitation.
+          {t('13 interactive challenges across Linux, crypto, encoding, stego, reversing and web exploitation.', '13 défis interactifs : Linux, crypto, encodage, stéganographie, rétro-ingénierie et exploitation web.')}
         </p>
 
         {/* Score */}
         <div className="flex items-center justify-center gap-3">
           <Trophy className="w-4 h-4 text-[#ffcc00]" />
           <span className="text-[#ffcc00] font-mono text-sm font-bold">{solved.size} / {CHALLENGES.length}</span>
-          <span className="text-[#808080] text-sm">solved</span>
+          <span className="text-[#808080] text-sm">{t('solved', 'résolus')}</span>
         </div>
       </motion.div>
 
@@ -235,8 +239,8 @@ export function ChallengesSection() {
             className="mb-8 hacker-panel p-6 text-center border border-[#00ff41] w-full max-w-2xl"
           >
             <div className="text-3xl mb-2">🏆</div>
-            <div className="text-[#00ff41] text-xl font-bold glow-green">ALL CHALLENGES SOLVED!</div>
-            <div className="text-[#8f8f8f] text-sm mt-1">You've proven your skills. Welcome to the team.</div>
+            <div className="text-[#00ff41] text-xl font-bold glow-green">{t('ALL CHALLENGES SOLVED!', 'TOUS LES DÉFIS RÉSOLUS !')}</div>
+            <div className="text-[#8f8f8f] text-sm mt-1">{t("You've proven your skills. Welcome to the team.", "Tu as prouvé tes compétences. Bienvenue dans l'équipe.")}</div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -279,17 +283,17 @@ export function ChallengesSection() {
                       {c.icon}
                     </div>
                     <div>
-                      <div className="text-white font-semibold text-sm">{c.title}</div>
+                      <div className="text-white font-semibold text-sm">{tr(c.title)}</div>
                       <div className="flex items-center gap-2 mt-0.5">
                         <span className="text-[#808080] text-xs mono">{c.category}</span>
                         <span
                           className="text-xs px-2 py-0.5 rounded mono"
                           style={{ color: c.diffColor, border: `1px solid ${c.diffColor}44` }}
                         >
-                          {c.difficulty}
+                          {tr(c.difficulty)}
                         </span>
                         {solved.has(c.id) && (
-                          <span className="text-[#00ff41] text-xs">✓ SOLVED</span>
+                          <span className="text-[#00ff41] text-xs">{t('✓ SOLVED', '✓ RÉSOLU')}</span>
                         )}
                       </div>
                     </div>
@@ -298,7 +302,7 @@ export function ChallengesSection() {
                     {active === c.id ? '▲' : '▼'}
                   </span>
                 </div>
-                <p className="text-[#7d8590] text-xs leading-5">{c.description}</p>
+                <p className="text-[#7d8590] text-xs leading-5">{tr(c.description)}</p>
               </div>{/* end clickable header */}
 
               {/* Expanded — clicks inside do NOT bubble to the toggle */}

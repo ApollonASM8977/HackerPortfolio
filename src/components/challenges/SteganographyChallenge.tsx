@@ -1,4 +1,6 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
+import { useTrWith } from '../../i18n/lang';
+import { FR_CHALLENGES } from '../../i18n/fr-challenges';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -45,6 +47,7 @@ const POEM_LINES = [
 const STEG_STRING = 'abcSxxxxxTxxxxxExxxxGabcdef';
 
 export function SteganographyChallenge({ onSolve }: { onSolve: () => void }) {
+  const tr = useTrWith(FR_CHALLENGES);
   const [level, setLevel]   = useState(0);
   const [input, setInput]   = useState('');
   const [status, setStatus] = useState<'idle' | 'ok' | 'err'>('idle');
@@ -75,7 +78,7 @@ export function SteganographyChallenge({ onSolve }: { onSolve: () => void }) {
         ))}
       </div>
 
-      <div className="text-[#00d4ff] text-xs mono">{current.title}</div>
+      <div className="text-[#00d4ff] text-xs mono">{tr(current.title)}</div>
 
       {/* ── Level content ─── */}
       <AnimatePresence mode="wait">
@@ -83,7 +86,7 @@ export function SteganographyChallenge({ onSolve }: { onSolve: () => void }) {
 
           {level === 0 && (
             <div className="flex flex-col gap-3">
-              <p className="text-[#8f8f8f] text-xs">Read the first letter of each line to find the hidden word.</p>
+              <p className="text-[#8f8f8f] text-xs">{tr("Read the first letter of each line to find the hidden word.")}</p>
               <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-4 mono text-xs">
                 {POEM_LINES.map((line, i) => (
                   <div key={i} className="leading-7">
@@ -92,13 +95,13 @@ export function SteganographyChallenge({ onSolve }: { onSolve: () => void }) {
                   </div>
                 ))}
               </div>
-              <p className="text-[#808080] text-xs">Enter the 4-letter hidden word, then the full flag: <span className="text-[#8f8f8f]">FLAG{'{'}&hellip;{'}'}</span></p>
+              <p className="text-[#808080] text-xs">{tr('Enter the 4-letter hidden word, then the full flag:')} <span className="text-[#8f8f8f]">FLAG{'{'}&hellip;{'}'}</span></p>
             </div>
           )}
 
           {level === 1 && (
             <div className="flex flex-col gap-3">
-              <p className="text-[#8f8f8f] text-xs">A flag is hidden in this 9×9 grid. Find the pattern.</p>
+              <p className="text-[#8f8f8f] text-xs">{tr("A flag is hidden in this 9×9 grid. Find the pattern.")}</p>
               <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-4 mono text-xs overflow-x-auto">
                 {GRID.map((row, ri) => (
                   <div key={ri} className="flex gap-2 leading-7">
@@ -113,13 +116,13 @@ export function SteganographyChallenge({ onSolve }: { onSolve: () => void }) {
                   </div>
                 ))}
               </div>
-              <p className="text-[#808080] text-xs">Enter the flag you see in the highlighted positions.</p>
+              <p className="text-[#808080] text-xs">{tr("Enter the flag you see in the highlighted positions.")}</p>
             </div>
           )}
 
           {level === 2 && (
             <div className="flex flex-col gap-3">
-              <p className="text-[#8f8f8f] text-xs">Extract characters at specific positions from this string:</p>
+              <p className="text-[#8f8f8f] text-xs">{tr("Extract characters at specific positions from this string:")}</p>
               <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-4 mono text-xs">
                 <div className="text-[#00ff41] tracking-widest">{STEG_STRING}</div>
                 <div className="text-[#808080] tracking-widest">
@@ -127,12 +130,12 @@ export function SteganographyChallenge({ onSolve }: { onSolve: () => void }) {
                     i.toString().padStart(1, '0')
                   ).join(' ')}
                 </div>
-                <div className="text-[#ffcc00] mt-2">Extract positions: 3, 9, 15, 20</div>
+                <div className="text-[#ffcc00] mt-2">{tr("Extract positions: 3, 9, 15, 20")}</div>
                 <div className="text-[#8f8f8f] mt-1">
-                  [{STEG_STRING[3]}] [{STEG_STRING[9]}] [{STEG_STRING[15]}] [{STEG_STRING[20]}] ↑ ?
+                  [{STEG_STRING[3]}] [{STEG_STRING[9]}] [{STEG_STRING[15]}] [{STEG_STRING[20]}] → ?
                 </div>
               </div>
-              <p className="text-[#808080] text-xs">The letters spell a word. Enter: <span className="text-[#8f8f8f]">FLAG{'{st3g_m4st3r}'}</span></p>
+              <p className="text-[#808080] text-xs">{tr('The letters spell a word. Enter:')} <span className="text-[#8f8f8f]">FLAG{'{st3g_m4st3r}'}</span></p>
             </div>
           )}
 
@@ -144,9 +147,9 @@ export function SteganographyChallenge({ onSolve }: { onSolve: () => void }) {
         onClick={() => setShowHint(h => !h)}
         className="text-[#808080] hover:text-[#ffcc00] text-xs mono transition-colors text-left"
       >
-        {showHint ? '▾' : '▸'} Hint
+        {showHint ? '▾' : '▸'} {tr('Hint')}
       </button>
-      {showHint && <p className="text-[#ffcc00] text-xs mono">{current.hint}</p>}
+      {showHint && <p className="text-[#ffcc00] text-xs mono">{tr(current.hint)}</p>}
 
       {/* input */}
       <div className="flex gap-2">
@@ -154,7 +157,7 @@ export function SteganographyChallenge({ onSolve }: { onSolve: () => void }) {
           value={input}
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && verify()}
-          placeholder="Enter your answer..."
+          placeholder={tr('Enter your answer...')}
           className="bg-transparent border border-[#1a2332] rounded px-3 py-2 text-[#00ff41]
                      mono text-xs flex-1 outline-none focus:border-[#00ff4166]"
         />
@@ -163,12 +166,12 @@ export function SteganographyChallenge({ onSolve }: { onSolve: () => void }) {
           className="px-4 py-2 border border-[#1a2332] text-[#aaa] hover:text-white
                      hover:border-[#00ff4155] rounded mono text-xs transition-colors"
         >
-          Verify
+          {tr("Verify")}
         </button>
       </div>
 
-      {status === 'ok'  && <p className="text-[#00ff41] text-xs mono">✓ Correct! Flag found: {current.flag}</p>}
-      {status === 'err' && <p className="text-[#ff4444] text-xs mono">✗ Incorrect. Try again.</p>}
+      {status === 'ok'  && <p className="text-[#00ff41] text-xs mono">{tr('✓ Correct! Flag found:')} {current.flag}</p>}
+      {status === 'err' && <p className="text-[#ff4444] text-xs mono">{tr("✗ Incorrect. Try again.")}</p>}
     </div>
   );
 }

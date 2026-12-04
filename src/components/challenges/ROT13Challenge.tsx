@@ -1,5 +1,7 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
 
+import { useTrWith } from '../../i18n/lang';
+import { FR_CHALLENGES } from '../../i18n/fr-challenges';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle, XCircle, Eye } from 'lucide-react';
@@ -49,6 +51,7 @@ const LEVELS = [
 ];
 
 export function ROT13Challenge({ onSolve }: Props) {
+  const tr = useTrWith(FR_CHALLENGES);
   const [currentLevel, setCurrentLevel] = useState(0);
   const [userAnswer, setUserAnswer] = useState('');
   const [status, setStatus] = useState<'idle' | 'correct' | 'wrong'>('idle');
@@ -99,10 +102,10 @@ export function ROT13Challenge({ onSolve }: Props) {
       {/* Level label */}
       <div className="flex items-center justify-between">
         <span className="font-mono text-xs" style={{ color: '#00ff41' }}>
-          LEVEL {level.id} / 3
+          {tr('LEVEL')} {level.id} / 3
         </span>
         <span className="font-mono text-xs" style={{ color: '#808080' }}>
-          ROT13 Cipher
+          {tr("ROT13 Cipher")}
         </span>
       </div>
 
@@ -121,10 +124,10 @@ export function ROT13Challenge({ onSolve }: Props) {
         className="font-mono text-xs px-3 py-2 rounded"
         style={{ background: '#0d1117', border: '1px solid #1a2332', color: '#8f8f8f' }}
       >
-        💡 Hint: {level.hint}
+        {tr('💡 Hint:')} {tr(level.hint)}
         {level.level3hint && (
           <div className="mt-1" style={{ color: '#00ff4188' }}>
-            🚩 {level.level3hint}
+            🚩 {tr(level.level3hint)}
           </div>
         )}
       </div>
@@ -141,7 +144,7 @@ export function ROT13Challenge({ onSolve }: Props) {
         disabled={decoded}
       >
         <Eye size={13} />
-        {decoded ? 'Decoded (hint used)' : 'Reveal decoded text (hint)'}
+        {decoded ? tr('Decoded (hint used)') : tr('Reveal decoded text (hint)')}
       </button>
 
       <AnimatePresence>
@@ -171,7 +174,7 @@ export function ROT13Challenge({ onSolve }: Props) {
           }}
           onKeyDown={handleKeyDown}
           placeholder={
-            level.id === 3 ? 'Enter the flag CTF{...}' : 'Type your decoded answer...'
+            level.id === 3 ? tr('Enter the flag CTF{...}') : tr('Type your decoded answer...')
           }
           className="bg-transparent border border-[#1a2332] rounded px-3 py-2 text-[#00ff41] font-mono text-xs w-full outline-none focus:border-[#00ff4166]"
           autoComplete="off"
@@ -206,7 +209,7 @@ export function ROT13Challenge({ onSolve }: Props) {
             style={{ color: '#00ff41' }}
           >
             <CheckCircle size={14} />
-            ✓ Correct! FLAG: {level.flag}
+            {tr('✓ Correct! FLAG:')} {level.flag}
           </motion.div>
         )}
         {status === 'wrong' && (
@@ -219,7 +222,7 @@ export function ROT13Challenge({ onSolve }: Props) {
             style={{ color: '#ff4444' }}
           >
             <XCircle size={14} />
-            ✗ Incorrect. Try again.
+            {tr("✗ Incorrect. Try again.")}
           </motion.div>
         )}
       </AnimatePresence>
@@ -229,7 +232,7 @@ export function ROT13Challenge({ onSolve }: Props) {
         <div className="flex flex-col gap-1 mt-1">
           {solvedFlags.map((_f, i) => (
             <div key={i} className="font-mono text-xs" style={{ color: '#00ff4166' }}>
-              ✓ Level {i + 1} solved
+              {tr('✓ Level')} {i + 1} {tr('solved')}
             </div>
           ))}
         </div>

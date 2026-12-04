@@ -1,4 +1,6 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
+import { useTrWith } from '../../i18n/lang';
+import { FR_CHALLENGES } from '../../i18n/fr-challenges';
 import { useState, useRef, useEffect } from 'react';
 
 interface HistoryEntry { cmd: string; output: string; color?: string; }
@@ -38,6 +40,7 @@ function resolvePath(cwd: string, arg: string): string {
 }
 
 export function LinuxTerminal({ onSolve }: { onSolve: () => void }) {
+  const tr = useTrWith(FR_CHALLENGES);
   const [history, setHistory] = useState<HistoryEntry[]>([
     { cmd: '', output: 'Apollo Linux 5.15.0-kali3-amd64 #1 SMP\nType commands below. Goal: find and read the flag.txt file!\n', color: '#00d4ff' }
   ]);
@@ -219,7 +222,7 @@ export function LinuxTerminal({ onSolve }: { onSolve: () => void }) {
               className="whitespace-pre-wrap text-xs leading-5"
               style={{ color: e.color || '#ccc' }}
             >
-              {e.output}
+              {tr(e.output)}
             </pre>
           )}
         </div>

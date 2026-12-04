@@ -1,4 +1,6 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
+import { useTrWith } from '../../i18n/lang';
+import { FR_CHALLENGES } from '../../i18n/fr-challenges';
 import { useState } from 'react';
 
 // Pre-computed MD5 hashes (educational only)
@@ -50,6 +52,7 @@ const HASH_MAP: Record<string, string> = {
 };
 
 export function HashChallenge({ onSolve }: { onSolve: () => void }) {
+  const tr = useTrWith(FR_CHALLENGES);
   const [level, setLevel]       = useState(0);
   const [cracking, setCracking] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -82,7 +85,7 @@ export function HashChallenge({ onSolve }: { onSolve: () => void }) {
       }
       i++;
       if (i >= wl.length) {
-        setResult('✗ Not in wordlist — try manual input');
+        setResult(tr('✗ Not in wordlist — try manual input'));
         clearInterval(interval);
         setCracking(false);
       }
@@ -98,7 +101,7 @@ export function HashChallenge({ onSolve }: { onSolve: () => void }) {
       setSolved(newSolved);
       if (newSolved.every(Boolean)) setTimeout(onSolve, 500);
     } else {
-      setManualResult('✗ Wrong — that hash doesn\'t match');
+      setManualResult(tr('✗ Wrong — that hash doesn\'t match'));
     }
   };
 
@@ -122,13 +125,13 @@ export function HashChallenge({ onSolve }: { onSolve: () => void }) {
 
       {/* Hash display */}
       <div className="bg-black rounded p-3 border border-[#1a2332]">
-        <div className="text-[#8f8f8f] text-xs mb-1">TARGET HASH ({current.type}):</div>
+        <div className="text-[#8f8f8f] text-xs mb-1">{tr('TARGET HASH')} ({current.type}):</div>
         <div className="text-[#ff6b6b] font-bold text-xs break-all tracking-wider">{current.hash}</div>
       </div>
 
       {/* Wordlist attack */}
       <div>
-        <div className="text-[#8f8f8f] text-xs mb-2">DICTIONARY ATTACK — wordlist ({current.wordlist.length} entries):</div>
+        <div className="text-[#8f8f8f] text-xs mb-2">{tr('DICTIONARY ATTACK — wordlist')} ({current.wordlist.length} {tr('entries')}):</div>
         <div className="flex flex-wrap gap-1 mb-3">
           {current.wordlist.map((w) => (
             <span key={w} className="text-xs px-2 py-0.5 bg-[#0a0a0a] border border-[#1a2332] text-[#aaa] rounded">{w}</span>
@@ -144,7 +147,7 @@ export function HashChallenge({ onSolve }: { onSolve: () => void }) {
             'border-[#ffcc00] text-[#ffcc00] hover:bg-[#ffcc0011]'
           }`}
         >
-          {cracking ? '⚡ Cracking...' : solved[level] ? '✓ Solved' : '⚡ Run Wordlist Attack'}
+          {cracking ? tr('⚡ Cracking...') : solved[level] ? tr('✓ Solved') : tr('⚡ Run Wordlist Attack')}
         </button>
 
         {cracking && (
@@ -152,7 +155,7 @@ export function HashChallenge({ onSolve }: { onSolve: () => void }) {
             <div className="skill-bar">
               <div className="skill-bar-fill" style={{ width: `${progress}%`, background: '#ffcc00' }} />
             </div>
-            <div className="text-[#ffcc00] text-xs mt-1">{progress}% complete</div>
+            <div className="text-[#ffcc00] text-xs mt-1">{progress}{tr('% complete')}</div>
           </div>
         )}
 
@@ -165,20 +168,20 @@ export function HashChallenge({ onSolve }: { onSolve: () => void }) {
 
       {/* Manual brute force */}
       <div className="border-t border-[#1a2332] pt-3">
-        <div className="text-[#8f8f8f] text-xs mb-2">MANUAL INPUT (hint: {current.hint}):</div>
+        <div className="text-[#8f8f8f] text-xs mb-2">{tr('MANUAL INPUT (hint:')} {tr(current.hint)}):</div>
         <div className="flex gap-2">
           <input
             value={manualInput}
             onChange={e => setManualInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && checkManual()}
-            placeholder="Type your guess..."
+            placeholder={tr('Type your guess...')}
             className="terminal-input flex-1 bg-black border border-[#1a2332] rounded px-3 py-1 text-xs text-[#00ff41] placeholder-[#333]"
           />
           <button
             onClick={checkManual}
             className="px-3 py-1 text-xs border border-[#00ff41] text-[#00ff41] rounded hover:bg-[#00ff4111] transition-all"
           >
-            Check
+            {tr("Check")}
           </button>
         </div>
         {manualResult && (
@@ -190,7 +193,7 @@ export function HashChallenge({ onSolve }: { onSolve: () => void }) {
 
       {solved.every(Boolean) && (
         <div className="text-center text-[#00ff41] font-bold glow-green py-2">
-          🔓 ALL HASHES CRACKED! You're a password auditor!
+          {tr("🔓 ALL HASHES CRACKED! You're a password auditor!")}
         </div>
       )}
     </div>

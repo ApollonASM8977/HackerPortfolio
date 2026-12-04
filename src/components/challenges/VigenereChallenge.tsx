@@ -1,4 +1,6 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
+import { useTrWith } from '../../i18n/lang';
+import { FR_CHALLENGES } from '../../i18n/fr-challenges';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -52,6 +54,7 @@ const LEVELS: Level[] = [
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
+  const tr = useTrWith(FR_CHALLENGES);
   const [levelIndex, setLevelIndex] = useState(0);
   const [input, setInput] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'wrong' | null>(null);
@@ -121,7 +124,7 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
                 : 'border-[#1a2332] text-[#8f8f8f]'
             }`}
           >
-            {levelSolved[i] ? '✓ ' : ''}Level {i + 1}
+            {levelSolved[i] ? '✓ ' : ''}{tr('Level')} {i + 1}
           </button>
         ))}
         <span className="ml-auto text-xs text-[#8f8f8f]">{solvedCount}/2 solved</span>
@@ -129,22 +132,22 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
 
       {/* Label + description */}
       <div>
-        <div className="text-[#00d4ff] text-xs uppercase tracking-widest mb-1">{current.label}</div>
-        <div className="text-[#8f8f8f] text-xs">{current.description}</div>
+        <div className="text-[#00d4ff] text-xs uppercase tracking-widest mb-1">{tr(current.label)}</div>
+        <div className="text-[#8f8f8f] text-xs">{tr(current.description)}</div>
       </div>
 
       {/* Cipher info panel */}
       <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-3 space-y-2">
         <div className="flex gap-6 flex-wrap">
           <div>
-            <div className="text-[#8f8f8f] text-xs mb-1">CIPHERTEXT</div>
+            <div className="text-[#8f8f8f] text-xs mb-1">{tr("CIPHERTEXT")}</div>
             <div className="text-[#ff6b6b] font-bold tracking-[0.3em] text-sm">
               {current.ciphertext}
             </div>
           </div>
           {current.key && (
             <div>
-              <div className="text-[#8f8f8f] text-xs mb-1">KEY</div>
+              <div className="text-[#8f8f8f] text-xs mb-1">{tr("KEY")}</div>
               <div className="text-[#ffcc00] font-bold tracking-[0.3em] text-sm">
                 {current.key}
               </div>
@@ -155,7 +158,7 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
         {/* Level 1 live shift display */}
         {current.key && liveDecrypt && (
           <div className="mt-2 pt-2 border-t border-[#1a2332]">
-            <div className="text-[#8f8f8f] text-xs mb-1">DECRYPTED PREVIEW</div>
+            <div className="text-[#8f8f8f] text-xs mb-1">{tr("DECRYPTED PREVIEW")}</div>
             <div className="text-[#00ff41] font-bold tracking-[0.3em] text-sm">
               {liveDecrypt}
             </div>
@@ -177,7 +180,7 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
         {/* Level 2 hint */}
         {!current.key && (
           <div className="text-xs text-[#ffcc00] pt-2 border-t border-[#1a2332]">
-            <span className="text-[#8f8f8f]">HINT: </span>{current.keyHint}
+            <span className="text-[#8f8f8f]">{tr('HINT:')} </span>{tr(current.keyHint)}
           </div>
         )}
       </div>
@@ -187,7 +190,7 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
         onClick={() => setShowTable(t => !t)}
         className="text-xs text-[#8f8f8f] hover:text-[#00d4ff] border border-[#1a2332] px-3 py-1 rounded transition-colors"
       >
-        {showTable ? 'Hide' : 'Show'} Alphabet Reference
+        {showTable ? tr('Hide') : tr('Show')} {tr('Alphabet Reference')}
       </button>
 
       <AnimatePresence>
@@ -213,7 +216,7 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
                 ))}
               </div>
               <div className="text-[#8f8f8f] text-xs mt-2">
-                Example (Level 1): J(9) − C(2) = 7 ↑ H &nbsp;|&nbsp; Y(24) − Y(24) = 0 ↑ A
+                Example (Level 1): J(9) − C(2) = 7 → H &nbsp;|&nbsp; Y(24) − Y(24) = 0 → A
               </div>
             </div>
           </motion.div>
@@ -227,7 +230,7 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
           value={input}
           onChange={e => { setInput(e.target.value.toUpperCase()); setFeedback(null); }}
           onKeyDown={e => e.key === 'Enter' && handleSubmit()}
-          placeholder="Enter decrypted plaintext (uppercase)..."
+          placeholder={tr('Enter decrypted plaintext (uppercase)...')}
           className="bg-transparent border border-[#1a2332] rounded px-3 py-2 text-[#00ff41] font-mono text-xs w-full outline-none focus:border-[#00ff4166]"
           disabled={levelSolved[levelIndex]}
         />
@@ -236,7 +239,7 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
           disabled={levelSolved[levelIndex] || !input.trim()}
           className="w-full py-2 text-xs rounded border border-[#00ff41] text-[#00ff41] hover:bg-[#00ff4111] transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         >
-          SUBMIT PLAINTEXT
+          {tr("SUBMIT PLAINTEXT")}
         </button>
       </div>
 
@@ -250,7 +253,7 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
             exit={{ opacity: 0 }}
             className="text-[#00ff41] text-xs mt-2"
           >
-            ✓ Correct! {current.successMsg}
+            {tr('✓ Correct!')} {tr(current.successMsg)}
           </motion.div>
         )}
         {feedback === 'wrong' && (
@@ -261,7 +264,7 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
             exit={{ opacity: 0 }}
             className="text-[#ff4444] text-xs mt-2"
           >
-            ✗ Incorrect. Check your key and decryption formula.
+            {tr("✗ Incorrect. Check your key and decryption formula.")}
           </motion.div>
         )}
       </AnimatePresence>
@@ -273,7 +276,7 @@ export function VigenereChallenge({ onSolve }: { onSolve: () => void }) {
           animate={{ opacity: 1, scale: 1 }}
           className="text-center text-[#00ff41] font-bold py-2 border border-[#00ff4133] rounded bg-[#00ff4108]"
         >
-          VIGENÈRE CIPHER BROKEN — Cryptanalyst status achieved!
+          {tr("VIGENÈRE CIPHER BROKEN — Cryptanalyst status achieved!")}
         </motion.div>
       )}
     </div>

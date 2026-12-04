@@ -1,4 +1,6 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
+import { useTrWith } from '../../i18n/lang';
+import { FR_CHALLENGES } from '../../i18n/fr-challenges';
 import { useState } from 'react';
 import { Copy, CheckCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -32,6 +34,7 @@ function copyToClipboard(text: string, setCopied: (v: boolean) => void) {
 }
 
 export function Base64Challenge({ onSolve }: { onSolve: () => void }) {
+  const tr = useTrWith(FR_CHALLENGES);
   const [levelIndex, setLevelIndex] = useState(0);
   const [input, setInput] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'wrong' | null>(null);
@@ -113,7 +116,7 @@ export function Base64Challenge({ onSolve }: { onSolve: () => void }) {
 
       {/* Level label */}
       <div className="text-[#00d4ff] text-xs uppercase tracking-widest">
-        {current.label}
+        {tr(current.label)}
       </div>
 
       {/* Encoded string display */}
@@ -123,10 +126,10 @@ export function Base64Challenge({ onSolve }: { onSolve: () => void }) {
         title="Click to copy"
       >
         <div className="flex items-center justify-between mb-1">
-          <span className="text-[#8f8f8f] text-xs">BASE64 ENCODED</span>
+          <span className="text-[#8f8f8f] text-xs">{tr("BASE64 ENCODED")}</span>
           <span className="text-[#8f8f8f] text-xs flex items-center gap-1 group-hover:text-[#00d4ff] transition-colors">
             {copied ? <CheckCircle className="w-3 h-3 text-[#00ff41]" /> : <Copy className="w-3 h-3" />}
-            {copied ? 'Copied!' : 'Copy'}
+            {copied ? tr('Copied!') : tr('Copy')}
           </span>
         </div>
         <div className="text-[#ffcc00] font-mono text-xs break-all tracking-wider leading-relaxed">
@@ -136,7 +139,7 @@ export function Base64Challenge({ onSolve }: { onSolve: () => void }) {
 
       {/* Hint box */}
       <div className="bg-[#0a0f1a] border border-[#1a2332] rounded px-3 py-2 text-xs text-[#8f8f8f]">
-        <span className="text-[#ffcc00]">HINT:</span>{' '}
+        <span className="text-[#ffcc00]">{tr("HINT:")}</span>{' '}
         Browser console:{' '}
         <span className="text-[#00d4ff]">atob('{current.encoded}')</span>
         {' '}— or use any online Base64 decoder
@@ -149,7 +152,7 @@ export function Base64Challenge({ onSolve }: { onSolve: () => void }) {
           value={input}
           onChange={e => { setInput(e.target.value); setFeedback(null); }}
           onKeyDown={e => e.key === 'Enter' && handleSubmit()}
-          placeholder="Enter decoded text..."
+          placeholder={tr('Enter decoded text...')}
           className="bg-transparent border border-[#1a2332] rounded px-3 py-2 text-[#00ff41] font-mono text-xs w-full outline-none focus:border-[#00ff4166]"
           disabled={levelSolved[levelIndex]}
         />
@@ -158,7 +161,7 @@ export function Base64Challenge({ onSolve }: { onSolve: () => void }) {
           disabled={levelSolved[levelIndex] || !input.trim()}
           className="w-full py-2 text-xs rounded border border-[#00ff41] text-[#00ff41] hover:bg-[#00ff4111] transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         >
-          SUBMIT DECODED FLAG
+          {tr("SUBMIT DECODED FLAG")}
         </button>
       </div>
 
@@ -172,7 +175,7 @@ export function Base64Challenge({ onSolve }: { onSolve: () => void }) {
             exit={{ opacity: 0 }}
             className="text-[#00ff41] text-xs mt-2"
           >
-            ✓ Correct! {current.successMsg}
+            {tr('✓ Correct!')} {tr(current.successMsg)}
           </motion.div>
         )}
         {feedback === 'wrong' && (
@@ -183,7 +186,7 @@ export function Base64Challenge({ onSolve }: { onSolve: () => void }) {
             exit={{ opacity: 0 }}
             className="text-[#ff4444] text-xs mt-2"
           >
-            ✗ Incorrect. Try again. (Check case sensitivity)
+            {tr("✗ Incorrect. Try again. (Check case sensitivity)")}
           </motion.div>
         )}
       </AnimatePresence>

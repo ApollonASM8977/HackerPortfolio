@@ -1,4 +1,6 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
+import { useTrWith } from '../../i18n/lang';
+import { FR_CHALLENGES } from '../../i18n/fr-challenges';
 import { useState } from 'react';
 import { Info } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -43,6 +45,7 @@ const LEVELS: Level[] = [
 ];
 
 export function BinaryChallenge({ onSolve }: { onSolve: () => void }) {
+  const tr = useTrWith(FR_CHALLENGES);
   const [levelIndex, setLevelIndex] = useState(0);
   const [input, setInput] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'wrong' | null>(null);
@@ -124,13 +127,13 @@ export function BinaryChallenge({ onSolve }: { onSolve: () => void }) {
           current.type === 'hex' ? 'text-[#ffcc00]' : 'text-[#00d4ff]'
         }`}
       >
-        {current.label}
+        {tr(current.label)}
       </div>
 
       {/* Encoded display */}
       <div className="bg-[#020408] border border-[#1a2332] rounded-lg p-3">
         <div className="text-[#8f8f8f] text-xs mb-2">
-          {current.type === 'hex' ? 'HEX STRING' : 'BINARY STRING'}
+          {current.type === 'hex' ? tr('HEX STRING') : tr('BINARY STRING')}
         </div>
         <div
           className={`font-mono text-xs break-all leading-loose tracking-widest ${
@@ -148,7 +151,7 @@ export function BinaryChallenge({ onSolve }: { onSolve: () => void }) {
           className="text-xs text-[#8f8f8f] hover:text-[#ffcc00] flex items-center gap-1 transition-colors"
         >
           <Info className="w-3 h-3" />
-          {showHint ? 'Hide hint' : 'Show hint'}
+          {showHint ? tr('Hide hint') : tr('Show hint')}
         </button>
       </div>
 
@@ -160,7 +163,7 @@ export function BinaryChallenge({ onSolve }: { onSolve: () => void }) {
             exit={{ opacity: 0, height: 0 }}
             className="bg-[#0a0f1a] border border-[#1a2332] rounded px-3 py-2 text-xs text-[#ffcc00] overflow-hidden"
           >
-            <span className="text-[#8f8f8f]">HINT: </span>{current.hint}
+            <span className="text-[#8f8f8f]">{tr('HINT:')} </span>{tr(current.hint)}
           </motion.div>
         )}
       </AnimatePresence>
@@ -172,7 +175,7 @@ export function BinaryChallenge({ onSolve }: { onSolve: () => void }) {
           value={input}
           onChange={e => { setInput(e.target.value); setFeedback(null); }}
           onKeyDown={e => e.key === 'Enter' && handleSubmit()}
-          placeholder={`Enter decoded ASCII (e.g. ${current.answer.slice(0, 3)}...)`}
+          placeholder={`${tr('Enter decoded ASCII (e.g.')} ${current.answer.slice(0, 3)}...)`}
           className="bg-transparent border border-[#1a2332] rounded px-3 py-2 text-[#00ff41] font-mono text-xs w-full outline-none focus:border-[#00ff4166]"
           disabled={levelSolved[levelIndex]}
         />
@@ -181,7 +184,7 @@ export function BinaryChallenge({ onSolve }: { onSolve: () => void }) {
           disabled={levelSolved[levelIndex] || !input.trim()}
           className="w-full py-2 text-xs rounded border border-[#00ff41] text-[#00ff41] hover:bg-[#00ff4111] transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         >
-          VERIFY DECODED TEXT
+          {tr("VERIFY DECODED TEXT")}
         </button>
       </div>
 
@@ -195,7 +198,7 @@ export function BinaryChallenge({ onSolve }: { onSolve: () => void }) {
             exit={{ opacity: 0 }}
             className="text-[#00ff41] text-xs mt-2"
           >
-            ✓ Correct! {current.successMsg}
+            {tr('✓ Correct!')} {tr(current.successMsg)}
           </motion.div>
         )}
         {feedback === 'wrong' && (
@@ -206,7 +209,7 @@ export function BinaryChallenge({ onSolve }: { onSolve: () => void }) {
             exit={{ opacity: 0 }}
             className="text-[#ff4444] text-xs mt-2"
           >
-            ✗ Incorrect. Check case and special characters.
+            {tr("✗ Incorrect. Check case and special characters.")}
           </motion.div>
         )}
       </AnimatePresence>

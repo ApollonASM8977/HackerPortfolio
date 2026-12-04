@@ -16,7 +16,7 @@ const SHORTCUTS = [
 
 const MISC = [
   { keys: ['?'],                      desc: 'Show this help', descFr: 'Afficher cette aide' },
-  { keys: ['→→↑↑←↑←↑', 'B', 'A'],   desc: 'Konami code — ROOT ACCESS', descFr: 'Code Konami — ROOT ACCESS' },
+  { keys: ['↑↑↓↓←→←→', 'B', 'A'],   desc: 'Konami code — ROOT ACCESS', descFr: 'Code Konami — ROOT ACCESS' },
   { keys: ['ESC'],                    desc: 'Close overlay / modal', descFr: 'Fermer la fenêtre' },
 ];
 

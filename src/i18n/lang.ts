@@ -22,3 +22,10 @@ export function useT() {
   const { lang } = useLang();
   return (en: string, fr: string) => (lang === 'fr' ? fr : en);
 }
+
+/** For long English texts kept in data (challenges, write-ups): tr('English') gives the French from a dictionary
+    that ships with the page that needs it, or the English when no translation exists yet. */
+export function useTrWith(dict: Record<string, string>) {
+  const { lang } = useLang();
+  return (en: string) => (lang === 'fr' ? dict[en] ?? en : en);
+}

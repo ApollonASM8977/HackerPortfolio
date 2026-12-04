@@ -461,7 +461,7 @@ export function AboutSection() {
           <a href={RESUME_URL} download
             className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#00ff4155]
                        rounded-lg mono text-xs text-[#00ff41] hover:bg-[#00ff4111] transition-all">
-            ↑ {t('Download Resume (PDF)', 'Télécharger mon CV (PDF)')}
+            ↓ {t('Download Resume (PDF)', 'Télécharger mon CV (PDF)')}
           </a>
         )}
       </motion.div>
