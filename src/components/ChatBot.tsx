@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MessageSquare, X, Send, Bot } from 'lucide-react';
 import type { Page } from '../App';
+import { RESUME_URL } from '../site';
 
 type Msg = { role: 'user' | 'bot'; text: string; time: Date };
 
@@ -150,9 +151,13 @@ function getBotResponse(
 
   // ── Resume / CV
   if (/resume|cv|curriculum/.test(i))
-    return isFR
-      ? { text: 'Mon CV est disponible en téléchargement sur la page About ! 📄\nOu contacte directement sur LinkedIn pour le recevoir.' }
-      : { text: 'My resume is available for download on the About page! 📄\nOr reach out directly on LinkedIn.' };
+    return RESUME_URL
+      ? (isFR
+        ? { text: 'Mon CV est disponible en téléchargement sur la page About ! 📄\nOu contacte directement sur LinkedIn pour le recevoir.' }
+        : { text: 'My resume is available for download on the About page! 📄\nOr reach out directly on LinkedIn.' })
+      : (isFR
+        ? { text: 'Pour recevoir mon CV, contacte-moi sur LinkedIn : je te l\'envoie directement. 📄' }
+        : { text: 'Message me on LinkedIn and I will send you my resume directly. 📄' });
 
   // ── Help
   if (/help|what can|command|aide|menu/.test(i))
@@ -265,7 +270,7 @@ export function ChatBot({ navigate }: { navigate: (p: Page) => void }) {
                   <div className="text-sm font-mono font-semibold" style={{ color: '#00ff41' }}>
                     ApolloBot v2.0
                   </div>
-                  <div className="text-[10px] mono text-[#444]">
+                  <div className="text-[10px] mono text-[#808080]">
                     {userName ? `Chatting with ${userName}` : 'Ask me anything'}
                   </div>
                 </div>
@@ -273,9 +278,9 @@ export function ChatBot({ navigate }: { navigate: (p: Page) => void }) {
                 <button
                   onClick={() => setLang(l => l === 'en' ? 'fr' : 'en')}
                   className="mono text-[10px] px-2 py-0.5 rounded border transition-colors"
-                  style={{ borderColor: '#1a2332', color: '#555' }}
+                  style={{ borderColor: '#1a2332', color: '#8f8f8f' }}
                   onMouseEnter={e => { e.currentTarget.style.color = '#00ff41'; e.currentTarget.style.borderColor = '#00ff4144'; }}
-                  onMouseLeave={e => { e.currentTarget.style.color = '#555'; e.currentTarget.style.borderColor = '#1a2332'; }}
+                  onMouseLeave={e => { e.currentTarget.style.color = '#8f8f8f'; e.currentTarget.style.borderColor = '#1a2332'; }}
                   title="Toggle language"
                 >
                   {lang === 'en' ? '🇫🇷 FR' : '🇺🇸 EN'}
@@ -283,9 +288,9 @@ export function ChatBot({ navigate }: { navigate: (p: Page) => void }) {
                 <span className="rounded-full flex-shrink-0"
                   style={{ width: 8, height: 8, background: '#00ff41', boxShadow: '0 0 6px #00ff41' }} />
                 <button onClick={() => setOpen(false)} className="ml-1 flex-shrink-0 rounded p-0.5 transition-colors"
-                  style={{ color: '#555' }}
+                  style={{ color: '#8f8f8f' }}
                   onMouseEnter={e => (e.currentTarget.style.color = '#00ff41')}
-                  onMouseLeave={e => (e.currentTarget.style.color = '#555')}
+                  onMouseLeave={e => (e.currentTarget.style.color = '#8f8f8f')}
                   aria-label="Close">
                   <X size={16} />
                 </button>
@@ -302,7 +307,7 @@ export function ChatBot({ navigate }: { navigate: (p: Page) => void }) {
                         : { background: '#00ff4122', border: '1px solid #00ff4133', color: '#00ff41' }}>
                       {msg.text}
                     </div>
-                    <span className="font-mono mt-0.5" style={{ fontSize: 10, color: '#333' }}>
+                    <span className="font-mono mt-0.5" style={{ fontSize: 10, color: '#808080' }}>
                       {formatTime(msg.time)}
                     </span>
                   </div>
@@ -326,9 +331,9 @@ export function ChatBot({ navigate }: { navigate: (p: Page) => void }) {
                 {quickReplies.map(chip => (
                   <button key={chip} onClick={() => sendMessage(chip)}
                     className="text-xs font-mono px-2 py-0.5 rounded-full transition-all"
-                    style={{ border: '1px solid #1a2332', color: '#555', background: 'transparent' }}
+                    style={{ border: '1px solid #1a2332', color: '#8f8f8f', background: 'transparent' }}
                     onMouseEnter={e => { e.currentTarget.style.borderColor='#00ff4166'; e.currentTarget.style.color='#00ff41'; }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor='#1a2332'; e.currentTarget.style.color='#555'; }}>
+                    onMouseLeave={e => { e.currentTarget.style.borderColor='#1a2332'; e.currentTarget.style.color='#8f8f8f'; }}>
                     {chip}
                   </button>
                 ))}
@@ -341,7 +346,7 @@ export function ChatBot({ navigate }: { navigate: (p: Page) => void }) {
                 <input ref={inputRef} value={input} onChange={e => setInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && sendMessage(input)}
                   placeholder={lang === 'fr' ? 'Pose une question...' : 'Ask me anything...'}
-                  className="flex-1 bg-transparent text-xs font-mono outline-none placeholder:text-[#333]"
+                  className="flex-1 bg-transparent text-xs font-mono outline-none placeholder:text-[#808080]"
                   style={{ color: '#00ff41', minWidth: 0 }} autoComplete="off" />
                 <button onClick={() => sendMessage(input)} disabled={!input.trim()}
                   className="flex-shrink-0 rounded p-1 transition-all"

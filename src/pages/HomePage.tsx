@@ -20,23 +20,11 @@ const NAV_CARDS = [
   { page: 'contact'    as Page, icon: <Mail className="w-5 h-5" />,       title: 'Contact',    desc: 'LinkedIn, GitHub, TryHackMe',         accent: '#ffcc00', num: '04' },
 ];
 
-function useVisitorCount() {
-  const [count] = useState(() => {
-    try {
-      const n = parseInt(localStorage.getItem('apollon_visits') || '0') + 1;
-      localStorage.setItem('apollon_visits', String(n));
-      return n;
-    } catch { return 1; }
-  });
-  return count;
-}
-
 export function HomePage({ navigate }: { navigate: (p: Page) => void }) {
   const [roleIdx, setRoleIdx]     = useState(0);
   const [displayed, setDisplayed] = useState('');
   const [deleting, setDeleting]   = useState(false);
   const [ready, setReady]         = useState(false);
-  const visitorCount               = useVisitorCount();
 
   useEffect(() => { setTimeout(() => setReady(true), 200); }, []);
 
@@ -71,7 +59,7 @@ export function HomePage({ navigate }: { navigate: (p: Page) => void }) {
         <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-1">
           Aboubacar <GlitchText color="#00ff41">Sidick</GlitchText> Meite
         </h1>
-        <p className="mono text-[#444] text-xs mb-3 tracking-widest">@ApollonASM8977</p>
+        <p className="mono text-[#808080] text-xs mb-3 tracking-widest">@ApollonASM8977</p>
         <div className="h-6 flex justify-center items-center mb-4">
           <span className="mono text-[#00d4ff] text-sm">
             {displayed}<span className="blink text-[#00ff41]">█</span>
@@ -90,9 +78,9 @@ export function HomePage({ navigate }: { navigate: (p: Page) => void }) {
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full neon-pulse-ring"
           style={{ border:'1px solid #00ff4133', background:'#00ff4108' }}>
           <span className="w-1.5 h-1.5 rounded-full bg-[#ff0040] animate-pulse" />
-          <span className="mono text-[10px] text-[#555]">LIVE &nbsp;·&nbsp; </span>
+          <span className="mono text-[10px] text-[#8f8f8f]">LIVE &nbsp;·&nbsp; </span>
           <span className="mono text-[10px] text-[#00d4ff]">CompTIA Security+</span>
-          <span className="mono text-[10px] text-[#333]"> &nbsp;·&nbsp; </span>
+          <span className="mono text-[10px] text-[#808080]"> &nbsp;·&nbsp; </span>
           <span className="mono text-[10px] text-[#00ff41]">HTB Season 6</span>
         </motion.div>
       </motion.div>
@@ -124,7 +112,7 @@ export function HomePage({ navigate }: { navigate: (p: Page) => void }) {
             className="nav-card text-left group"
             style={{ '--accent': card.accent } as React.CSSProperties}
           >
-            <div className="mono text-xs mb-2" style={{ color: card.accent + '55' }}>{card.num}</div>
+            <div className="mono text-xs mb-2" aria-hidden="true" style={{ color: card.accent + '55' }}>{card.num}</div>
             <div className="flex items-center justify-between mb-1.5">
               <div className="flex items-center gap-2">
                 <span style={{ color: card.accent }}>{card.icon}</span>
@@ -133,16 +121,18 @@ export function HomePage({ navigate }: { navigate: (p: Page) => void }) {
               <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-1"
                 style={{ color: card.accent }} />
             </div>
-            <p className="text-[#4a5568] text-xs leading-4">{card.desc}</p>
+            <p className="text-[#7d8590] text-xs leading-4">{card.desc}</p>
           </motion.button>
         ))}
       </motion.div>
 
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}
         className="flex flex-col items-center gap-1">
-        <p className="mono text-[#1e1e1e] text-xs">© 2026 Aboubacar Sidick Meite</p>
-        <p className="mono text-[#252525] text-[10px]">
-          visitor <span className="text-[#2a3a2a]">#{String(visitorCount).padStart(4,'0')}</span>
+        <p className="mono text-[#808080] text-xs">© 2026 Aboubacar Sidick Meite</p>
+        <p className="mono text-[#808080] text-[10px]">
+          <a href="/privacy.html" className="hover:text-[#00ff41] transition-colors">privacy</a>
+          &nbsp;·&nbsp;
+          <a href="/terms.html" className="hover:text-[#00ff41] transition-colors">terms</a>
           &nbsp;·&nbsp;session active
         </p>
       </motion.div>

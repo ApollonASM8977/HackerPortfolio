@@ -2,34 +2,51 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GitFork, Link, Shield, Mail, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { FORMSPREE_ENDPOINT, LINKEDIN_URL, RESUME_URL } from '../site';
 
 const LINKS = [
-  { icon: <Link className="w-5 h-5" />,    label: 'LinkedIn',   value: 'Aboubacar Sidick Meite', sub: 'Professional network', href: 'https://linkedin.com/in/aboubacar-sidick-meite-b5b309276', color: '#0077b5' },
+  { icon: <Link className="w-5 h-5" />,    label: 'LinkedIn',   value: 'Aboubacar Sidick Meite', sub: 'Professional network', href: LINKEDIN_URL, color: '#0077b5' },
   { icon: <GitFork className="w-5 h-5" />, label: 'GitHub',     value: '@ApollonASM8977',          sub: 'Open-source projects',  href: 'https://github.com/ApollonASM8977',                          color: '#e2e8f0' },
   { icon: <Shield className="w-5 h-5" />, label: 'TryHackMe',  value: 'exterminator',            sub: '[0xA] WIZARD — Top 4%', href: 'https://tryhackme.com/p/exterminator',                      color: '#00d4ff' },
-  { icon: <Mail className="w-5 h-5" />,   label: 'Email',       value: 'Via LinkedIn',            sub: 'Send me a message',    href: 'https://linkedin.com/in/aboubacar-sidick-meite-b5b309276', color: '#00ff41' },
+  { icon: <Mail className="w-5 h-5" />,   label: 'Email',       value: 'Via LinkedIn',            sub: 'Send me a message',    href: LINKEDIN_URL, color: '#00ff41' },
 ];
 
 type FormStatus = 'idle' | 'sending' | 'ok' | 'err';
 
-// ── Contact form — posts to Formspree (sign up at formspree.io and replace the ID below)
-const FORMSPREE_ID = 'YOUR_FORMSPREE_ID'; // ← replace with your Formspree form ID
+// Limits checked in the browser; Formspree checks the email again on its side and filters spam.
+const LIMITS = { name: 100, email: 254, message: 4000 } as const;
+const MIN_MESSAGE = 10;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function validate(name: string, email: string, message: string): string | null {
+  if (!name.trim()) return 'Please enter your name.';
+  if (!EMAIL_RE.test(email.trim())) return 'Please enter a valid email address.';
+  if (message.trim().length < MIN_MESSAGE) return `Your message needs at least ${MIN_MESSAGE} characters.`;
+  return null;
+}
 
 export function ContactSection() {
   const [name, setName]       = useState('');
   const [email, setEmail]     = useState('');
   const [message, setMessage] = useState('');
+  const [trap, setTrap]       = useState('');
   const [status, setStatus]   = useState<FormStatus>('idle');
+  const [error, setError]     = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !email || !message) return;
+    if (!FORMSPREE_ENDPOINT || status === 'sending') return;
+    const problem = validate(name, email, message);
+    setError(problem);
+    if (problem) return;
+    // A bot filled the hidden field: pretend it worked, send nothing.
+    if (trap) { setStatus('ok'); return; }
     setStatus('sending');
     try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim(), _gotcha: trap }),
       });
       if (res.ok) {
         setStatus('ok');
@@ -40,12 +57,13 @@ export function ContactSection() {
     } catch {
       setStatus('err');
     }
-    setTimeout(() => setStatus('idle'), 5000);
+    setTimeout(() => setStatus('idle'), 6000);
   };
 
   const inputCls = `w-full bg-transparent border border-[#1a2332] rounded-lg px-4 py-3
-                    mono text-xs text-[#e2e8f0] outline-none placeholder:text-[#333]
-                    focus:border-[#00ff4155] transition-colors`;
+                    mono text-xs text-[#e2e8f0] outline-none placeholder:text-[#808080]
+                    focus:border-[#00ff4155] focus-visible:ring-1 focus-visible:ring-[#00ff4166]
+                    transition-colors`;
 
   return (
     <div className="flex flex-col items-center w-full px-6 pt-16 pb-32 gap-16">
@@ -56,7 +74,7 @@ export function ContactSection() {
         <h2 className="text-4xl font-bold text-white mb-4">
           Get In <span className="text-[#00ff41]">Touch</span>
         </h2>
-        <p className="text-[#555] text-sm leading-7 max-w-xs mx-auto">
+        <p className="text-[#8f8f8f] text-sm leading-7 max-w-xs mx-auto">
           Open to internships, research opportunities, and collaborations.
         </p>
       </motion.div>
@@ -67,7 +85,7 @@ export function ContactSection() {
         {/* Left — Links */}
         <motion.div initial={{ opacity:0, x:-20 }} animate={{ opacity:1, x:0 }}
           transition={{ delay:0.15 }} className="flex flex-col gap-3">
-          <p className="mono text-[#333] text-xs mb-1">$ cat links.txt</p>
+          <p className="mono text-[#808080] text-xs mb-1">$ cat links.txt</p>
           {LINKS.map((item, i) => (
             <motion.a key={i} href={item.href} target="_blank" rel="noopener noreferrer"
               initial={{ opacity:0, y:12 }} animate={{ opacity:1, y:0 }}
@@ -79,9 +97,9 @@ export function ContactSection() {
                 {item.icon}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="mono text-[#444] text-xs mb-0.5">{item.label}</div>
+                <div className="mono text-[#808080] text-xs mb-0.5">{item.label}</div>
                 <div className="text-white text-sm font-medium">{item.value}</div>
-                <div className="text-[#333] text-xs mt-0.5">{item.sub}</div>
+                <div className="text-[#808080] text-xs mt-0.5">{item.sub}</div>
               </div>
               <svg className="w-4 h-4 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
                 style={{ color: item.color }} fill="none" viewBox="0 0 24 24"
@@ -91,47 +109,69 @@ export function ContactSection() {
             </motion.a>
           ))}
 
-          {/* CV download */}
-          <motion.a href="/resume.pdf" download
+          {/* CV download (only when public/resume.pdf exists) */}
+          {RESUME_URL && <motion.a href={RESUME_URL} download
             initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.6 }}
             className="mt-2 flex items-center justify-center gap-2 py-3 border border-[#00ff4155]
                        rounded-lg mono text-xs text-[#00ff41] hover:bg-[#00ff4111] transition-all">
             ↑ Download Resume (PDF)
-          </motion.a>
+          </motion.a>}
         </motion.div>
 
         {/* Right — Form */}
         <motion.div initial={{ opacity:0, x:20 }} animate={{ opacity:1, x:0 }}
           transition={{ delay:0.2 }} className="flex flex-col gap-4">
-          <p className="mono text-[#333] text-xs mb-1">$ send_message.sh</p>
-          <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+          <p className="mono text-[#808080] text-xs mb-1">$ send_message.sh</p>
+          {FORMSPREE_ENDPOINT ? (
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3" aria-describedby="form-privacy">
             <div>
-              <label className="mono text-[#444] text-xs block mb-1">Name</label>
-              <input value={name} onChange={e => setName(e.target.value)}
+              <label htmlFor="contact-name" className="mono text-[#8f8f8f] text-xs block mb-1">Name</label>
+              <input id="contact-name" name="name" autoComplete="name" value={name}
+                onChange={e => setName(e.target.value)} maxLength={LIMITS.name}
                 placeholder="Your name" className={inputCls} required />
             </div>
             <div>
-              <label className="mono text-[#444] text-xs block mb-1">Email</label>
-              <input type="email" value={email} onChange={e => setEmail(e.target.value)}
+              <label htmlFor="contact-email" className="mono text-[#8f8f8f] text-xs block mb-1">Email</label>
+              <input id="contact-email" name="email" type="email" autoComplete="email" value={email}
+                onChange={e => setEmail(e.target.value)} maxLength={LIMITS.email}
                 placeholder="your@email.com" className={inputCls} required />
             </div>
             <div>
-              <label className="mono text-[#444] text-xs block mb-1">Message</label>
-              <textarea value={message} onChange={e => setMessage(e.target.value)}
+              <label htmlFor="contact-message" className="mono text-[#8f8f8f] text-xs block mb-1">Message</label>
+              <textarea id="contact-message" name="message" value={message}
+                onChange={e => setMessage(e.target.value)} maxLength={LIMITS.message} minLength={MIN_MESSAGE}
                 placeholder="What's on your mind?" rows={5}
                 className={inputCls + ' resize-none'} required />
+              <div className="mono text-[#808080] text-[10px] text-right mt-1" aria-hidden="true">
+                {message.length}/{LIMITS.message}
+              </div>
+            </div>
+
+            {/* Honeypot: hidden from people and screen readers, bots fill it in */}
+            <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+              <label htmlFor="contact-website">Website</label>
+              <input id="contact-website" name="_gotcha" tabIndex={-1} autoComplete="off"
+                value={trap} onChange={e => setTrap(e.target.value)} />
+            </div>
+
+            <div role="status" aria-live="polite" className="min-h-0">
+              {error && (
+                <p className="flex items-center gap-2 text-[#ff6b6b] mono text-xs">
+                  <AlertCircle className="w-4 h-4 shrink-0" /> {error}
+                </p>
+              )}
             </div>
 
             <AnimatePresence mode="wait">
               {status === 'ok' ? (
-                <motion.div key="ok" initial={{ opacity:0, y:4 }} animate={{ opacity:1, y:0 }}
+                <motion.div key="ok" role="status" initial={{ opacity:0, y:4 }} animate={{ opacity:1, y:0 }}
                   exit={{ opacity:0 }} className="flex items-center gap-2 text-[#00ff41] mono text-xs">
                   <CheckCircle className="w-4 h-4" />
                   Message sent! I'll get back to you soon.
                 </motion.div>
               ) : status === 'err' ? (
-                <motion.div key="err" initial={{ opacity:0, y:4 }} animate={{ opacity:1, y:0 }}
-                  exit={{ opacity:0 }} className="flex items-center gap-2 text-[#ff4444] mono text-xs">
+                <motion.div key="err" role="alert" initial={{ opacity:0, y:4 }} animate={{ opacity:1, y:0 }}
+                  exit={{ opacity:0 }} className="flex items-center gap-2 text-[#ff6b6b] mono text-xs">
                   <AlertCircle className="w-4 h-4" />
                   Something went wrong — try LinkedIn instead.
                 </motion.div>
@@ -149,19 +189,36 @@ export function ContactSection() {
               )}
             </AnimatePresence>
 
-            {FORMSPREE_ID === 'YOUR_FORMSPREE_ID' && (
-              <p className="mono text-[#333] text-[10px]">
-                ⚠ Configure Formspree: replace FORMSPREE_ID in ContactSection.tsx
-              </p>
-            )}
+            <p id="form-privacy" className="mono text-[#808080] text-[10px] leading-5">
+              Sent through Formspree. Your name, email and message are used only to reply to you.{' '}
+              <a href="/privacy.html" className="underline hover:text-[#00ff41]">Privacy</a>
+            </p>
           </form>
+          ) : (
+            <div className="hacker-panel p-6 flex flex-col gap-4">
+              <p className="text-[#c9d1d9] text-sm leading-7">
+                The message form is not open yet. LinkedIn is the fastest way to reach me: I read every message.
+              </p>
+              <motion.a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"
+                whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
+                className="flex items-center justify-center gap-2 py-3 border border-[#00ff4155]
+                           rounded-lg mono text-xs text-[#00ff41] hover:bg-[#00ff4111] transition-all">
+                <Send className="w-3.5 h-3.5" /> Message me on LinkedIn
+              </motion.a>
+            </div>
+          )}
         </motion.div>
       </div>
 
       {/* Footer */}
-      <div className="w-full max-w-3xl pt-8 border-t border-[#0f1923] text-center">
-        <p className="mono text-[#2a2a2a] text-xs">
+      <div className="w-full max-w-3xl pt-8 border-t border-[#0f1923] text-center flex flex-col gap-2">
+        <p className="mono text-[#808080] text-xs">
           © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
+        </p>
+        <p className="mono text-[#808080] text-xs">
+          <a href="/privacy.html" className="hover:text-[#00ff41] transition-colors">Privacy</a>
+          &nbsp;·&nbsp;
+          <a href="/terms.html" className="hover:text-[#00ff41] transition-colors">Terms</a>
         </p>
       </div>
     </div>

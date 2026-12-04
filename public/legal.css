@@ -1,0 +1,40 @@
+/* Shared style of privacy.html and terms.html: same look as the portfolio, no script, no third party. */
+@font-face { font-family: 'Fira Code'; font-weight: 300 700; font-display: swap; src: url('/fonts/fira-code-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 300 700; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); }
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; padding: 48px 20px 64px; background: #070b10; color: #c9d1d9;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.7; font-size: 15px;
+}
+main {
+  max-width: 720px; margin: 0 auto; padding: 32px 28px;
+  background: rgba(13,17,23,0.85); border: 1px solid #1a2332; border-radius: 10px;
+  animation: rise 0.45s ease-out both;
+}
+.mono, h1, h2, .prompt, .back { font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.prompt { color: #00ff41; font-size: 13px; margin: 0 0 18px; }
+.prompt span { color: #c9d1d9; }
+h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 6vw, 2.2rem); color: #00ff41; text-shadow: 0 0 12px #00ff4199; }
+.updated { margin: 0 0 28px; color: #8f8f8f; font-size: 13px; }
+h2 { margin: 32px 0 10px; font-size: 1.05rem; color: #00d4ff; }
+p, li { color: #b8c0cc; }
+p { margin: 0 0 14px; }
+ul { margin: 0 0 14px; padding-left: 20px; }
+li { margin-bottom: 8px; }
+strong { color: #e2e8f0; font-weight: 600; }
+code { font-family: 'Fira Code', ui-monospace, monospace; font-size: 0.88em; color: #ffcc00; }
+a { color: #00ff41; text-underline-offset: 3px; }
+a:hover, a:focus-visible { text-shadow: 0 0 10px #00ff4188; }
+a:focus-visible { outline: 2px solid #00d4ff; outline-offset: 3px; border-radius: 2px; }
+a.back {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 28px; padding: 10px 16px;
+  border: 1px solid #00ff4166; border-radius: 8px; text-decoration: none; font-size: 14px;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+a.back:hover, a.back:focus-visible { background: #00ff4114; box-shadow: 0 0 16px #00ff4155; transform: translateY(-1px); }
+footer { max-width: 720px; margin: 20px auto 0; text-align: center; color: #8f8f8f; font-size: 12px; }
+footer a { color: #8f8f8f; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { main { animation: none; } a.back { transition: none; } }
+@media (max-width: 480px) { main { padding: 24px 18px; } body { padding-top: 24px; } }

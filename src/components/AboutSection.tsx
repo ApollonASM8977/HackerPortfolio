@@ -2,6 +2,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { GlitchText } from './GlitchText';
+import { RESUME_URL } from '../site';
 
 /* ── Animated counter hook ───────────────────────────── */
 function useAnimatedCounter(target: number, duration = 1400) {
@@ -35,7 +36,7 @@ function useAnimatedCounter(target: number, duration = 1400) {
 /* ── Hash identifier ─────────────────────────────────── */
 function identifyHash(h: string): { type: string; bits: number | null; color: string } {
   const s = h.trim();
-  if (!s) return { type: '', bits: null, color: '#444' };
+  if (!s) return { type: '', bits: null, color: '#808080' };
   if (/^\$2[aby]\$/.test(s)) return { type: 'bcrypt', bits: null, color: '#a855f7' };
   if (/^\$1\$/.test(s))      return { type: 'MD5-crypt', bits: null, color: '#ffcc00' };
   if (/^\$6\$/.test(s))      return { type: 'SHA-512-crypt', bits: null, color: '#ff0040' };
@@ -62,9 +63,9 @@ function identifyHash(h: string): { type: string; bits: number | null; color: st
     };
     const m = b64map[s.length];
     if (m) return { type: m[0], bits: m[1], color: m[2] };
-    return { type: 'Possible Base64 / unknown', bits: null, color: '#444' };
+    return { type: 'Possible Base64 / unknown', bits: null, color: '#808080' };
   }
-  return { type: `Unknown (${s.length} chars)`, bits: null, color: '#444' };
+  return { type: `Unknown (${s.length} chars)`, bits: null, color: '#808080' };
 }
 
 function HashIdentifier() {
@@ -73,19 +74,19 @@ function HashIdentifier() {
 
   return (
     <div className="hacker-panel p-5 w-full flex flex-col gap-3">
-      <div className="mono text-[#333] text-xs">$ hash-identifier — paste any hash</div>
+      <div className="mono text-[#808080] text-xs">$ hash-identifier — paste any hash</div>
       <input
         value={input}
         onChange={e => setInput(e.target.value)}
         placeholder="5f4dcc3b5aa765d61d8327deb882cf99"
         className="bg-transparent border border-[#1a2332] rounded px-3 py-2 mono text-xs
-                   text-[#e2e8f0] outline-none focus:border-[#00ff4155] transition-colors placeholder:text-[#333]"
+                   text-[#e2e8f0] outline-none focus:border-[#00ff4155] transition-colors placeholder:text-[#808080]"
       />
       {input && (
         <motion.div initial={{ opacity:0, y:4 }} animate={{ opacity:1, y:0 }}
           className="flex items-center gap-3">
           <span className="mono font-bold text-sm" style={{ color: result.color }}>{result.type}</span>
-          {result.bits && <span className="mono text-[#444] text-xs">({result.bits}-bit)</span>}
+          {result.bits && <span className="mono text-[#808080] text-xs">({result.bits}-bit)</span>}
         </motion.div>
       )}
       <div className="flex flex-wrap gap-1.5">
@@ -95,7 +96,7 @@ function HashIdentifier() {
           ['bcrypt sample', '$2b$12$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW'],
         ].map(([label, val]) => (
           <button key={label} onClick={() => setInput(val)}
-            className="mono text-[10px] px-2 py-0.5 rounded border border-[#1a2332] text-[#333]
+            className="mono text-[10px] px-2 py-0.5 rounded border border-[#1a2332] text-[#808080]
                        hover:text-[#00ff41] hover:border-[#00ff4144] transition-colors">
             {label}
           </button>
@@ -128,7 +129,7 @@ const STATS = [
 
 const SKILLS = [
   { name: 'Linux / Bash',        pct: 90, color: '#00ff41' },
-  { name: 'Python',              pct: 85, color: '#3776AB' },
+  { name: 'Python',              pct: 85, color: '#4B8BBE' },
   { name: 'Cryptography',        pct: 82, color: '#ffcc00' },
   { name: 'React / TypeScript',  pct: 75, color: '#61DAFB' },
   { name: 'Network Security',    pct: 75, color: '#00d4ff' },
@@ -224,7 +225,7 @@ function QuoteRotator() {
   const q = QUOTES[idx];
   return (
     <div className="hacker-panel px-6 py-5 w-full text-center min-h-[96px] flex flex-col items-center justify-center gap-2">
-      <div className="mono text-[#444] text-xs mb-1">$ cat quotes.txt</div>
+      <div className="mono text-[#808080] text-xs mb-1">$ cat quotes.txt</div>
       <AnimatePresence mode="wait">
         {visible && (
           <motion.div key={idx} initial={{ opacity:0, y:8 }} animate={{ opacity:1, y:0 }}
@@ -256,7 +257,7 @@ function RadarChart() {
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <p className="mono text-[#333] text-xs">$ skill_radar.py</p>
+      <p className="mono text-[#808080] text-xs">$ skill_radar.py</p>
       <svg viewBox="0 0 260 260" className="w-56 h-56">
         {/* Grid */}
         {[0.2, 0.4, 0.6, 0.8, 1.0].map(l => (
@@ -304,7 +305,7 @@ function BadgesShowcase() {
   return (
     <div className="hacker-panel p-6 w-full flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <div className="mono text-[#333] text-xs">$ ls ~/.thm/badges/ &nbsp;·&nbsp; {BADGES.length} earned</div>
+        <div className="mono text-[#808080] text-xs">$ ls ~/.thm/badges/ &nbsp;·&nbsp; {BADGES.length} earned</div>
         <a href="https://tryhackme.com/p/exterminator" target="_blank" rel="noopener noreferrer"
           className="mono text-[10px] text-[#00d4ff] hover:underline">tryhackme.com/p/exterminator ↗</a>
       </div>
@@ -314,7 +315,7 @@ function BadgesShowcase() {
           const c = BADGES.find(b => b.rarity === r)?.color ?? '#aaa';
           return (
             <span key={r} className="px-2 py-0.5 rounded"
-              style={{ color: c, background: c + '15', border: `1px solid ${c}33` }}>{r}</span>
+              style={{ color: c, background: c + '0d', border: `1px solid ${c}33` }}>{r}</span>
           );
         })}
       </div>
@@ -329,7 +330,7 @@ function BadgesShowcase() {
                        hover:scale-105 transition-transform"
             style={{ background: b.color + '08', borderColor: b.color + '25' }}>
             <span className="text-xl leading-none">{b.icon}</span>
-            <span className="mono text-[8px] text-center leading-tight text-[#777]">{b.name}</span>
+            <span className="mono text-[8px] text-center leading-tight text-[#8f8f8f]">{b.name}</span>
           </motion.div>
         ))}
       </div>
@@ -340,7 +341,7 @@ function BadgesShowcase() {
 function Timeline() {
   return (
     <div className="flex flex-col gap-0 w-full max-w-lg relative">
-      <p className="mono text-[#333] text-xs mb-6 text-center">$ git log --oneline career</p>
+      <p className="mono text-[#808080] text-xs mb-6 text-center">$ git log --oneline career</p>
       {/* vertical line */}
       <div className="absolute left-[52px] top-8 bottom-2 w-px bg-[#1a2332]" />
       {TIMELINE.map((item, i) => (
@@ -362,7 +363,7 @@ function Timeline() {
           {/* Content */}
           <div className="flex-1 hacker-panel px-4 py-2.5">
             <div className="text-white text-xs font-semibold">{item.title}</div>
-            <div className="text-[#555] text-xs mt-0.5">{item.place}</div>
+            <div className="text-[#8f8f8f] text-xs mt-0.5">{item.place}</div>
           </div>
         </motion.div>
       ))}
@@ -385,7 +386,7 @@ function AnimatedStatCard({ stat, delay }: { stat: typeof STATS[0]; delay: numbe
         style={{ color: stat.color, textShadow:`0 0 10px ${stat.color}88` }}>
         {display}
       </div>
-      <div className="text-[#444] text-xs text-center">{stat.label}</div>
+      <div className="text-[#808080] text-xs text-center">{stat.label}</div>
     </motion.div>
   );
 }
@@ -400,14 +401,16 @@ export function AboutSection() {
         <h2 className="text-4xl font-bold text-white mb-1">
           About <GlitchText color="#00ff41">Me</GlitchText>
         </h2>
-        <p className="text-[#555] text-sm leading-7">
+        <p className="text-[#8f8f8f] text-sm leading-7">
           Security researcher, full-stack developer & CTF player — New Jersey, USA
         </p>
-        <a href="/resume.pdf" download
-          className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#00ff4155]
-                     rounded-lg mono text-xs text-[#00ff41] hover:bg-[#00ff4111] transition-all">
-          ↑ Download Resume (PDF)
-        </a>
+        {RESUME_URL && (
+          <a href={RESUME_URL} download
+            className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#00ff4155]
+                       rounded-lg mono text-xs text-[#00ff41] hover:bg-[#00ff4111] transition-all">
+            ↑ Download Resume (PDF)
+          </a>
+        )}
       </motion.div>
 
       {/* Bio */}
@@ -449,7 +452,7 @@ export function AboutSection() {
 
       {/* TryHackMe Badges */}
       <motion.div {...f(0.17)} className="w-full max-w-2xl flex flex-col items-center gap-3">
-        <p className="mono text-[#333] text-xs text-center">$ cat ~/.thm/badges.log</p>
+        <p className="mono text-[#808080] text-xs text-center">$ cat ~/.thm/badges.log</p>
         <BadgesShowcase />
       </motion.div>
 
@@ -460,7 +463,7 @@ export function AboutSection() {
 
       {/* Skills — bars + radar */}
       <motion.div {...f(0.25)} className="w-full max-w-2xl flex flex-col gap-8">
-        <p className="mono text-[#333] text-xs text-center">$ cat /etc/skills</p>
+        <p className="mono text-[#808080] text-xs text-center">$ cat /etc/skills</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
           {/* Bars */}
           <div className="flex flex-col gap-5">
@@ -488,7 +491,7 @@ export function AboutSection() {
       {/* Interests */}
       <motion.div {...f(0.2)} className="w-full max-w-lg">
         <div className="hacker-panel p-6">
-          <div className="mono text-xs text-[#444] mb-4 text-center">$ cat interests.txt</div>
+          <div className="mono text-xs text-[#808080] mb-4 text-center">$ cat interests.txt</div>
           <ul className="flex flex-col gap-3">
             {INTERESTS.map(item => (
               <li key={item} className="flex items-center justify-center gap-3 text-[#aaa] text-xs">
@@ -502,13 +505,13 @@ export function AboutSection() {
 
       {/* Hash Identifier mini-tool */}
       <motion.div {...f(0.28)} className="w-full max-w-2xl flex flex-col gap-3">
-        <p className="mono text-[#333] text-xs text-center">$ hash-identifier — live tool</p>
+        <p className="mono text-[#808080] text-xs text-center">$ hash-identifier — live tool</p>
         <HashIdentifier />
       </motion.div>
 
       {/* Tools */}
       <motion.div {...f(0.3)} className="w-full max-w-2xl flex flex-col items-center gap-4">
-        <p className="mono text-[#333] text-xs">$ ls /usr/share/tools/</p>
+        <p className="mono text-[#808080] text-xs">$ ls /usr/share/tools/</p>
         <div className="hacker-panel p-6 w-full">
           <div className="flex flex-wrap justify-center gap-2">
             {TOOLS.map(t => (
@@ -524,7 +527,7 @@ export function AboutSection() {
 
       {/* Certs */}
       <motion.div {...f(0.35)} className="w-full max-w-2xl flex flex-col items-center gap-4">
-        <p className="mono text-[#333] text-xs">$ cat certifications.txt</p>
+        <p className="mono text-[#808080] text-xs">$ cat certifications.txt</p>
         <div className="hacker-panel p-6 w-full flex flex-col gap-4">
           {CERTS.map((c, i) => (
             <div key={i} className="flex items-center gap-4">
