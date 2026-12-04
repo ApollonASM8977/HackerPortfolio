@@ -2,6 +2,20 @@
 
 Dernière mise à jour : 04/12/2026.
 
+## 04/12/2026 (suite 4) : certifications alignées sur LinkedIn, défis et writeups en français, flèches réparées
+
+- ISC2 CC : le propriétaire précise que **LinkedIn fait foi**, pas le README GitHub (pas à jour) → ISC2 « candidat »,
+  badge de l'accueil remplacé par IBM Cybersecurity, entrée 2024 retirée (`eb6c108`, poussé). `HeroTerminal.tsx`,
+  importé nulle part et qui affichait encore « (ISC)² CC Certified », supprimé.
+- Les 13 défis et les 13 writeups en français (`6f8f056`, pas poussé) : `src/i18n/fr-challenges.ts` (environ 250
+  entrées, dans le seul fichier de la page des défis), `useTrWith()` ; les journaux de commandes des writeups restent
+  en anglais.
+- Flèches abîmées par la réparation d'encodage d'avril : « → » rétabli dans les séquences, le code Konami
+  (↑↑↓↓←→←→BA), « ↓ » pour le CV, « φ(n) » dans Crypto 101.
+- Vérifié en local, en français : titres, difficultés, descriptions, défi Hash ouvert, résumés des writeups ;
+  0 violation de CSP ; 0 débordement ; lint 0, types 0.
+- Graphify 0.9.112 installé sur le Mac (empreinte vérifiée), graphe du projet dans `graphify-out/` (exclu de git).
+
 ## 04/12/2026 (suite 3) : page Audit & Sécurité, vrai firewall, français et anglais, orientation GRC
 
 - Demande du propriétaire : les certificats obtenus, l'orientation audit et GRC, des animations cyber (chargement,
