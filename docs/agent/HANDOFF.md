@@ -2,6 +2,41 @@
 
 Dernière mise à jour : 04/12/2026.
 
+## 04/12/2026 (suite 3) : page Audit & Sécurité, vrai firewall, français et anglais, orientation GRC
+
+- Demande du propriétaire : les certificats obtenus, l'orientation audit et GRC, des animations cyber (chargement,
+  filtres, firewall), et les 4 améliorations (vrai firewall, page « le site s'audite lui-même », méthode d'audit,
+  site bilingue). ISC2 CC confirmée obtenue par le propriétaire (« oui »), comme sur son profil GitHub ; HTB retiré ;
+  « plusieurs filiales » gardé ; adresse LinkedIn inchangée.
+- Fait (`4265ada`, pas poussé) :
+  - page Audit & Sécurité :
+    - le navigateur relit les en-têtes du site en direct ;
+    - animation du firewall selon les vraies règles, annoncée comme une illustration ;
+    - résultats de scans datés ;
+    - méthode d'audit en 8 phases, tirée du kit de mission du propriétaire (OWASP WSTG, regard GRC) ;
+  - `vercel.json` :
+    - une règle Vercel WAF (`routes` + `mitigate: deny`, documentée sur vercel.com, 3 règles sur l'offre Hobby) pour
+      `/.env`, `/.git`, `/wp-admin`, `/phpmyadmin`, `*.bak`, `*.sql`… ;
+    - CSP **bloquante** au lieu de Report-Only ;
+  - français et anglais sur les pages principales :
+    - langue du navigateur, bouton FR/EN, `lang` en stockage local, ajouté à `privacy.html` ;
+    - versions françaises de `privacy.html`, `terms.html` et `404.html` ;
+  - orientation GRC et audit SI : rôles, bio, centres d'intérêt, ISO/IEC 27001 « prévue » ;
+  - filtres animés des projets, chargement « cyber », raccourci G S ;
+  - le chatbot suit la langue du site et ouvre la page Audit.
+- Vérifié en local (serveur qui imite Vercel, règle de refus comprise) :
+  - lint 0, types 0, build OK ;
+  - `/.env`, `/.git/config`, `/wp-admin/` et `/backup.sql` donnent 403 ; `/`, `security.txt` et `privacy.html` donnent 200 ;
+  - CSP bloquante : 0 violation sur toutes les pages (contrôle positif : `fetch` vers example.com bloqué et signalé) ;
+  - 0 défilement horizontal à 390 px ;
+  - contraste : seul le point « · » décoratif des en-têtes était sous le seuil, maintenant masqué aux lecteurs d'écran ;
+  - Lighthouse mobile 98 / 100 / 100 / 100 (CLS 0,087, dont un décalage de 0,075 sans élément identifié : à
+    surveiller) ;
+  - captures en français envoyées.
+- Reste :
+  - traduire les 13 défis, les writeups et les sorties du terminal (checklist 1, point 19, pas encore rempli) ;
+  - prouver sur la preview que Vercel applique bien la règle de refus et la CSP bloquante.
+
 ## 04/12/2026 (suite 2) : contenu à jour (kit LinkedIn du propriétaire) et `security.txt`
 
 - Source des faits : le kit de profil LinkedIn et le rapport de carrière du propriétaire (documents Claude du 01/12/2026).

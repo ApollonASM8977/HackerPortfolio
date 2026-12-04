@@ -21,3 +21,9 @@
   - Text colours on the dark background: at least `#808080` for grey text (4.5:1); check with a contrast measure, not by eye.
   - Fonts are served from `public/fonts` (SIL OFL 1.1); do not bring back Google Fonts or any other third-party request without updating `public/privacy.html` and the CSP in `vercel.json`.
   - A scrolling box inside the page scrolls itself (`el.scrollTo`), never with `scrollIntoView`, which drags the whole page.
+
+## Rules learned (2026-12-04)
+
+- Texts are bilingual with `useT()` from `src/i18n/lang.ts`: `t('English', 'Français')` next to each other in the component; data arrays carry `[en, fr]` pairs. A new text without its French twin breaks checklist 1 point 19.
+- The firewall lives in `vercel.json`: `routes` with `mitigate: { action: 'deny' }` (Vercel WAF, Hobby plan: 3 custom rules) next to `headers`; the CSP is enforced. Run the local check (all pages, `securitypolicyviolation` listener, positive control) before changing either.
+- `src/security-status.ts` holds dated measures shown on the Audit page: change a number only after running the check again.
