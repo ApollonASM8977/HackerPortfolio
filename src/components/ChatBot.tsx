@@ -90,8 +90,8 @@ function getBotResponse(
   // ── Who / About
   if (/who|about|apollon|aboubacar|yourself|qui est|c'est qui|présente/.test(i))
     return isFR
-      ? { text: 'Aboubacar Sidick Meite (alias ApollonASM8977) est diplômé en M.S. Cybersecurity de Montclair State University, New Jersey. Chercheur en sécurité, joueur CTF et développeur full-stack spécialisé en cryptographie et hacking éthique. 🇨🇮↑🇺🇸' }
-      : { text: 'Aboubacar Sidick Meite (aka ApollonASM8977) is a M.S. Cybersecurity graduate from Montclair State University, NJ. Security researcher, CTF player, and full-stack dev specializing in cryptography and ethical hacking. 🇨🇮↑🇺🇸' };
+      ? { text: 'Aboubacar Sidick Meite (alias ApollonASM8977) est analyste cybersécurité junior, basé à Abidjan 🇨🇮 : master en cybersécurité de Montclair State University (New Jersey, mai 2026), 15 mois de stages en assurance et réassurance (sécurité réseau, puis automatisation des données), top 4 % sur TryHackMe.' }
+      : { text: 'Aboubacar Sidick Meite (aka ApollonASM8977) is a junior cybersecurity analyst based in Abidjan 🇨🇮: M.S. Cybersecurity from Montclair State University (New Jersey, May 2026), 15 months of internships in insurance and reinsurance (network security, then data automation), TryHackMe top 4%.' };
 
   // ── Skills
   if (/skill|technolog|compéten|outil|tools|stack/.test(i))
@@ -102,14 +102,20 @@ function getBotResponse(
   // ── Projects
   if (/project|build|github|projet|application/.test(i))
     return isFR
-      ? { text: 'Projets clés :\n🔐 CipherLab — toolkit crypto complet (React + FastAPI)\n🔢 CryptoMath — RSA, DH from scratch en Python\n🔒 SecureShare — partage de fichiers E2E AES-256 + RSA\n🚕 CommuTaxi — app Flutter avec Firebase\n💰 Atlas Money — app mobile money sécurisée PHP\n\nTout sur : github.com/ApollonASM8977', navTo: 'projects' }
-      : { text: 'Key projects:\n🔐 CipherLab — full crypto toolkit (React + FastAPI)\n🔢 CryptoMath — RSA, DH from scratch in Python\n🔒 SecureShare — AES-256 + RSA-2048 E2E file sharing\n🚕 CommuTaxi — Flutter ride app with Firebase\n💰 Atlas Money — secure PHP mobile money app\n\nAll at: github.com/ApollonASM8977', navTo: 'projects' };
+      ? { text: 'Projets clés :\n🛡️ security-kit — scan des secrets, des dépendances et du code de tous mes dépôts (gitleaks, OSV, Semgrep)\n🔐 CipherLab — toolkit crypto complet (React + FastAPI)\n🔢 CryptoMath — RSA, DH from scratch en Python\n🔒 SecureShare — partage de fichiers E2E AES-256 + RSA\n🚕 CommuTaxi — app Flutter avec Firebase\n💰 Atlas Money — app mobile money sécurisée PHP\n\nTout sur : github.com/ApollonASM8977', navTo: 'projects' }
+      : { text: 'Key projects:\n🛡️ security-kit — secret, dependency and code scanning for all my repositories (gitleaks, OSV, Semgrep)\n🔐 CipherLab — full crypto toolkit (React + FastAPI)\n🔢 CryptoMath — RSA, DH from scratch in Python\n🔒 SecureShare — AES-256 + RSA-2048 E2E file sharing\n🚕 CommuTaxi — Flutter ride app with Firebase\n💰 Atlas Money — secure PHP mobile money app\n\nAll at: github.com/ApollonASM8977', navTo: 'projects' };
+
+  // ── Experience
+  if (/exp[ée]rience|parcours|career|carri[èe]re|sunu|sanlam|zephyr|job|emploi|worked/.test(i))
+    return isFR
+      ? { text: 'Expérience (15 mois de stages) :\n🛡️ SUNU Re, Abidjan — stagiaire data engineer (depuis juin 2026) : automatisation d\'un pipeline de données comptables multi-pays (Python, PostgreSQL, Mage AI, Power BI)\n🔒 Sanlam Alliance, Abidjan — stagiaire support IT et sécurité réseau (juil. 2023 – mars 2024) : FortiGate, Cisco, Centreon, GLPI, 50+ utilisateurs\n🚀 Zephyr Pulse — co-fondateur : architecture des comptes et du déploiement', navTo: 'about' }
+      : { text: 'Experience (15 months of internships):\n🛡️ SUNU Re, Abidjan — Data Engineering Intern (since Jun 2026): multi-country accounting data pipeline (Python, PostgreSQL, Mage AI, Power BI)\n🔒 Sanlam Alliance, Abidjan — IT Support & Network Security Intern (Jul 2023 – Mar 2024): FortiGate, Cisco, Centreon, GLPI, 50+ users\n🚀 Zephyr Pulse — Co-founder: accounts and deployment architecture', navTo: 'about' };
 
   // ── Contact
   if (/contact|email|reach|hire|work|embauche|joindre|recrut/.test(i))
     return isFR
-      ? { text: 'Pour le contacter :\n• LinkedIn : linkedin.com/in/aboubacar-sidick-meite-b5b309276\n• GitHub : github.com/ApollonASM8977\n• TryHackMe : tryhackme.com/p/exterminator\n\nOuvert aux stages, recherches et collaborations ! 📬', navTo: 'contact' }
-      : { text: 'Best way to reach him:\n• LinkedIn: linkedin.com/in/aboubacar-sidick-meite-b5b309276\n• GitHub: github.com/ApollonASM8977\n• TryHackMe: tryhackme.com/p/exterminator\n\nOpen to internships, research & collaborations! 📬', navTo: 'contact' };
+      ? { text: 'Pour le contacter :\n• LinkedIn : linkedin.com/in/aboubacar-sidick-meite-b5b309276\n• GitHub : github.com/ApollonASM8977\n• TryHackMe : tryhackme.com/p/exterminator\n\nOuvert aux postes en cybersécurité junior et aux collaborations ! 📬', navTo: 'contact' }
+      : { text: 'Best way to reach him:\n• LinkedIn: linkedin.com/in/aboubacar-sidick-meite-b5b309276\n• GitHub: github.com/ApollonASM8977\n• TryHackMe: tryhackme.com/p/exterminator\n\nOpen to junior cybersecurity roles & collaborations! 📬', navTo: 'contact' };
 
   // ── TryHackMe / CTF
   if (/tryhackme|thm|rank|ctf|challenge|wizard|hacking/.test(i))
@@ -120,14 +126,14 @@ function getBotResponse(
   // ── Certifications
   if (/cert|certif/.test(i))
     return isFR
-      ? { text: 'Certifications :\n✅ (ISC)² Certified in Cybersecurity (CC)\n✅ EC-Council CSCU\n✅ Fortinet NSE 2 Network Security\n✅ TryHackMe — Intro to Cybersecurity\n🔄 CompTIA Security+ / Network+ (2026)' }
-      : { text: 'Certifications:\n✅ (ISC)² Certified in Cybersecurity (CC)\n✅ EC-Council CSCU\n✅ Fortinet NSE 2 Network Security\n✅ TryHackMe — Intro to Cybersecurity\n🔄 CompTIA Security+ / Network+ (2026)' };
+      ? { text: 'Certifications :\n✅ Fortinet FCA Cybersecurity\n✅ EC-Council CSCU\n✅ Fortinet NSE 2 Network Security\n✅ IBM SkillsBuild et Cisco — cybersécurité (2026)\n🔄 ISC2 Certified in Cybersecurity — candidat\n🔄 CompTIA Security+ — en préparation' }
+      : { text: 'Certifications:\n✅ Fortinet FCA Cybersecurity\n✅ EC-Council CSCU\n✅ Fortinet NSE 2 Network Security\n✅ IBM SkillsBuild & Cisco — Cybersecurity (2026)\n🔄 ISC2 Certified in Cybersecurity — candidate\n🔄 CompTIA Security+ — preparing' };
 
   // ── Education
   if (/school|university|education|degree|study|étude|université|diplôme|master/.test(i))
     return isFR
-      ? { text: 'Diplômé M.S. Cybersecurity — Montclair State University, New Jersey 🇺🇸 (Mai 2026)\nOrigine : Côte d\'Ivoire 🇨🇮\nFormation solide en cryptographie, sécurité réseau et développement.' }
-      : { text: 'M.S. Cybersecurity Graduate — Montclair State University, New Jersey 🇺🇸 (May 2026)\nOriginally from Côte d\'Ivoire 🇨🇮' };
+      ? { text: 'Master en cybersécurité — Montclair State University, New Jersey 🇺🇸 (mai 2026)\nLicence en informatique — International University of Grand-Bassam (IUGB) 🇨🇮' }
+      : { text: 'M.S. Cybersecurity — Montclair State University, New Jersey 🇺🇸 (May 2026)\nB.S. Computer Science — International University of Grand-Bassam (IUGB) 🇨🇮' };
 
   // ── Languages
   if (/french|français|speak|langue|language|parle/.test(i))
@@ -136,14 +142,14 @@ function getBotResponse(
   // ── Location
   if (/location|where|country|ville|pays|habite/.test(i))
     return isFR
-      ? { text: 'Basé à Montclair, New Jersey, USA 🇺🇸 — disponible en remote, présentiel ou peu importe la localisation.' }
-      : { text: 'Based in Montclair, New Jersey, USA 🇺🇸 — open to remote, on-site, or any location.' };
+      ? { text: 'Basé à Abidjan, Côte d\'Ivoire 🇨🇮 — ouvert à l\'Afrique de l\'Ouest et au télétravail.' }
+      : { text: 'Based in Abidjan, Côte d\'Ivoire 🇨🇮 — open to West Africa and remote roles.' };
 
   // ── Availability
   if (/available|opportunit|internship|open|disponib|stage/.test(i))
     return isFR
-      ? { text: 'Oui ! Actuellement ouvert aux stages, opportunités de recherche et collaborations en cybersécurité ou développement full-stack. Contacte sur LinkedIn !' }
-      : { text: 'Yes! Currently open to internships, research opportunities, and collaborations in cybersecurity or full-stack development. Reach out on LinkedIn!' };
+      ? { text: 'Oui ! Il cherche un premier poste d\'analyste cybersécurité junior, de consultant sécurité / GRC junior ou d\'ingénieur sécurité junior — Abidjan, Afrique de l\'Ouest ou télétravail. Contacte-le sur LinkedIn !' }
+      : { text: 'Yes! He is looking for a first role as junior cybersecurity analyst, junior security / GRC consultant or junior security engineer — Abidjan, West Africa or remote. Reach out on LinkedIn!' };
 
   // ── Easter egg
   if (/flag|hack me|secret|password|mot de passe/.test(i))

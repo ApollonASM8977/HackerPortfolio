@@ -1,0 +1,6 @@
+# Found a security issue on this site? Thank you: please tell me privately first.
+# Test only what you are allowed to test, never with real users' data.
+Contact: https://linkedin.com/in/aboubacar-sidick-meite-b5b309276
+Expires: 2027-06-01T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://apollon-portfolio.vercel.app/.well-known/security.txt

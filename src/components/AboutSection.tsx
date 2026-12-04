@@ -154,12 +154,40 @@ const TOOLS = [
 ];
 
 const CERTS = [
-  { name: '(ISC)² Certified in Cybersecurity (CC)',  icon: '🛡️', status: 'Obtained',          color: '#00ff41' },
+  { name: 'Fortinet Certified Associate (FCA) — Cybersecurity', icon: '🛡️', status: 'Valid to 2028', color: '#00ff41' },
   { name: 'EC-Council — CSCU',                       icon: '🔐', status: 'Obtained',          color: '#00ff41' },
   { name: 'Fortinet — NSE 2 Network Security',       icon: '🔒', status: 'Obtained',          color: '#00ff41' },
+  { name: 'IBM SkillsBuild — Cybersecurity',         icon: '🧩', status: '2026',              color: '#00d4ff' },
+  { name: 'Cisco — Introduction to Cybersecurity',   icon: '🌐', status: '2026',              color: '#00d4ff' },
   { name: 'TryHackMe — Intro to Cybersecurity Path', icon: '🧠', status: 'Aug 24 2024',       color: '#00d4ff' },
   { name: 'TryHackMe — Pre Security Path',           icon: '🔑', status: 'Sep 8 2024',        color: '#00d4ff' },
-  { name: 'CompTIA Security+ / Network+',            icon: '📡', status: 'In progress 2026',  color: '#ffcc00' },
+  { name: 'ISC2 Certified in Cybersecurity (CC)',    icon: '📘', status: 'Candidate',         color: '#ffcc00' },
+  { name: 'CompTIA Security+',                       icon: '📡', status: 'Preparing',         color: '#ffcc00' },
+];
+
+/* Work experience: facts from the owner's own profile kit (2026-12-01). Nothing confidential about an employer:
+   no figures, no subsidiary names, no screenshots. */
+const EXPERIENCE = [
+  { role: 'Data Engineering Intern', org: 'SUNU Re (SUNU Réassurance)', place: 'Abidjan', dates: 'Jun 2026 – present', color: '#00d4ff',
+    points: ['Automated a multi-country accounting data pipeline for several subsidiaries: ingestion, cleaning, reconciliation, Power BI reporting.',
+             'Python and SQL on PostgreSQL, orchestration with Mage AI, modelling with Power Query.',
+             'Consistency checks between source data and dashboards before every report.'],
+    tags: ['Python', 'PostgreSQL', 'SQL', 'Mage AI', 'Power BI', 'ETL'] },
+  { role: 'IT Support & Network Security Intern', org: 'Sanlam Alliance', place: 'Abidjan', dates: 'Jul 2023 – Mar 2024 · 9 months', color: '#00ff41',
+    points: ['Level 1 and 2 helpdesk for 50+ users, tickets tracked in GLPI.',
+             'Network monitoring and incident detection with Centreon.',
+             'Configuration of Fortinet FortiGate and Cisco equipment; user accounts and access control.',
+             'IT procedures and technical documentation.'],
+    tags: ['Fortinet FortiGate', 'Cisco', 'Centreon', 'GLPI', 'Access control'] },
+  { role: 'Co-founder', org: 'Zephyr Pulse', place: '', dates: '', color: '#a855f7',
+    points: ['Set up the accounts and deployment architecture (GitHub, Cloudflare, Supabase, Firebase, Vercel, Stripe) and Google Workspace.',
+             'Wrote structured operations guides for the team.'],
+    tags: ['GitHub', 'Cloudflare', 'Supabase', 'Vercel'] },
+  { role: 'Security tooling & labs', org: 'Independent', place: '', dates: 'ongoing', color: '#ffcc00',
+    points: ['security-kit: one reusable workflow (gitleaks, OSV-Scanner, Semgrep) that scans every one of my repositories, plus a local scanner for projects, live sites and mobile apps.',
+             'Isolated penetration testing lab: discovery, scanning, analysis and reporting, never against real targets.',
+             'TryHackMe [0xA] WIZARD: top 4% worldwide, 98 rooms.'],
+    tags: ['Python', 'gitleaks', 'Semgrep', 'OSV', 'Nmap', 'Burp Suite'] },
 ];
 
 const INTERESTS = [
@@ -171,13 +199,14 @@ const INTERESTS = [
 ];
 
 const TIMELINE = [
-  { year: '2019', title: 'B.S. Computer Science — Started', place: 'Université de Côte d\'Ivoire 🇨🇮', color: '#00ff41' },
+  { year: '2019', title: 'B.S. Computer Science — Started', place: 'International University of Grand-Bassam (IUGB) 🇨🇮', color: '#00ff41' },
   { year: '2023', title: 'TryHackMe — First room', place: 'Started ethical hacking journey · 589 events Y1', color: '#00d4ff' },
   { year: '2023', title: 'TryHackMe WIZARD rank [0xA]', place: 'Top 4% worldwide — 21 badges earned', color: '#ffcc00' },
+  { year: '2023', title: 'IT Support & Network Security Intern', place: 'Sanlam Alliance, Abidjan · Jul 2023 – Mar 2024', color: '#00ff41' },
   { year: '2024', title: 'M.S. Cybersecurity — Started', place: 'Montclair State University, NJ 🇺🇸', color: '#a855f7' },
-  { year: '2024', title: '(ISC)² CC Certification', place: 'Certified in Cybersecurity (CC)', color: '#00ff41' },
   { year: '2025', title: '98+ Rooms · 13 CTF challenges built', place: 'TryHackMe | Portfolio launch', color: '#ff6b6b' },
   { year: '2026', title: 'M.S. Cybersecurity — Graduated 🎓', place: 'Montclair State University · May 12, 2026', color: '#00d4ff' },
+  { year: '2026', title: 'Data Engineering Intern', place: 'SUNU Re, Abidjan · Jun 2026 – present', color: '#a855f7' },
 ];
 
 const BADGES: { name: string; rarity: 'Legendary' | 'Epic' | 'Rare' | 'Uncommon' | 'Common' | 'Seasonal'; color: string; icon: string }[] = [
@@ -402,7 +431,7 @@ export function AboutSection() {
           About <GlitchText color="#00ff41">Me</GlitchText>
         </h2>
         <p className="text-[#8f8f8f] text-sm leading-7">
-          Security researcher, full-stack developer & CTF player — New Jersey, USA
+          Junior cybersecurity analyst · security, data &amp; automation — Abidjan, open to remote
         </p>
         {RESUME_URL && (
           <a href={RESUME_URL} download
@@ -417,10 +446,11 @@ export function AboutSection() {
       <motion.div {...f(0.1)} className="flex flex-col items-center gap-5 w-full max-w-2xl text-center">
         <p className="text-[#aaa] leading-8 text-sm">
           I'm a{' '}
-          <span className="text-[#00ff41]">M.S. Cybersecurity graduate</span>{' '}
-          from Montclair State University, passionate about
-          breaking and building secure systems. I specialize in cryptography, ethical hacking,
-          and full-stack development.
+          <span className="text-[#00ff41]">junior cybersecurity analyst</span>{' '}
+          with an M.S. in Cybersecurity from Montclair State University (May 2026) and{' '}
+          <span className="text-[#00d4ff]">15 months of internships</span> in insurance and reinsurance in Abidjan.
+          I secure networks, test systems in isolated labs, build my own security tooling, and automate
+          the repetitive parts with Python and SQL.
         </p>
         <p className="text-[#aaa] leading-8 text-sm">
           On TryHackMe I hold the rank{' '}
@@ -433,7 +463,7 @@ export function AboutSection() {
             <span className="mono text-[#00ff41] text-xs">Open to opportunities</span>
           </div>
           <div className="hacker-panel px-5 py-3 mono text-[#aaa] text-xs">
-            🇺🇸 New Jersey &nbsp;·&nbsp; Originally 🇨🇮 Côte d'Ivoire
+            🇨🇮 Abidjan &nbsp;·&nbsp; open to West Africa &amp; remote
           </div>
         </div>
       </motion.div>
@@ -441,6 +471,36 @@ export function AboutSection() {
       {/* Quote rotator */}
       <motion.div {...f(0.13)} className="w-full max-w-2xl">
         <QuoteRotator />
+      </motion.div>
+
+      {/* Experience */}
+      <motion.div {...f(0.14)} className="w-full max-w-2xl flex flex-col items-center gap-4">
+        <p className="mono text-[#808080] text-xs">$ cat experience.log</p>
+        <div className="w-full flex flex-col gap-4">
+          {EXPERIENCE.map(e => (
+            <article key={e.org + e.role} className="hacker-panel p-5 text-left" style={{ borderLeft: `3px solid ${e.color}` }}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-white text-sm font-bold">{e.role} <span style={{ color: e.color }}>@ {e.org}</span></h3>
+                {(e.dates || e.place) && (
+                  <span className="mono text-[#8f8f8f] text-[11px]">{[e.dates, e.place].filter(Boolean).join(' · ')}</span>
+                )}
+              </div>
+              <ul className="mt-3 flex flex-col gap-1.5">
+                {e.points.map(p => (
+                  <li key={p} className="text-[#aaa] text-xs leading-6 flex gap-2">
+                    <span aria-hidden="true" style={{ color: e.color }}>▸</span><span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {e.tags.map(t => (
+                  <span key={t} className="mono text-[10px] px-2 py-0.5 rounded"
+                    style={{ color: e.color, border: `1px solid ${e.color}44`, background: `${e.color}0d` }}>{t}</span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
       </motion.div>
 
       {/* Stats — animated counters */}

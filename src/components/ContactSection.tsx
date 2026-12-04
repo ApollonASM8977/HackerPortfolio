@@ -75,7 +75,7 @@ export function ContactSection() {
           Get In <span className="text-[#00ff41]">Touch</span>
         </h2>
         <p className="text-[#8f8f8f] text-sm leading-7 max-w-xs mx-auto">
-          Open to internships, research opportunities, and collaborations.
+          Open to junior cybersecurity roles, security missions and collaborations — Abidjan or remote.
         </p>
       </motion.div>
 

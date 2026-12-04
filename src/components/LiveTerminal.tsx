@@ -26,12 +26,12 @@ function getOutput(raw: string): CmdResult {
   if (cmd === 'clear')      return { clear: true, lines: [] };
   if (cmd === 'whoami')     return { lines: [
     { text: 'apollon', color: '#00ff41' },
-    { text: 'Security Researcher · CTF Player · Full-Stack Dev', color: '#ccc' },
+    { text: 'Junior Cybersecurity Analyst · Security, Data & Automation · Abidjan', color: '#ccc' },
     { text: 'TryHackMe [0xA] WIZARD — Top 4% worldwide', color: '#00d4ff' },
   ]};
   if (cmd === 'ls')         return { lines: [
     { text: 'drwxr-xr-x  projects/   certifications/   tools/   writeups/', color: '#00d4ff' },
-    { text: '-rw-r--r--  README.md   flag.txt   .bashrc', color: '#ccc' },
+    { text: '-rw-r--r--  README.md   experience.log   flag.txt   .bashrc', color: '#ccc' },
   ]};
   if (cmd === 'ls -la' || cmd === 'll') return { lines: [
     { text: 'total 48', color: '#8f8f8f' },
@@ -43,9 +43,28 @@ function getOutput(raw: string): CmdResult {
   ]};
   if (cmd === 'cat README.md') return { lines: [
     { text: '# Aboubacar Sidick Meite — @ApollonASM8977', color: '#00ff41' },
-    { text: 'M.S. Cybersecurity Graduate — Montclair State University', color: '#ccc' },
-    { text: 'Skills: Python · Linux · React · Cryptography · Pentesting', color: '#aaa' },
+    { text: 'Junior Cybersecurity Analyst — M.S. Cybersecurity, Montclair State University', color: '#ccc' },
+    { text: '15 months of internships: Sanlam Alliance (network security), SUNU Re (data)', color: '#aaa' },
+    { text: 'Skills: Fortinet · Python · SQL · Linux · Pentesting (labs) · Cryptography', color: '#aaa' },
     { text: 'Contact: linkedin.com/in/aboubacar-sidick-meite-b5b309276', color: '#00d4ff' },
+  ]};
+  if (cmd === 'cat experience.log' || cmd === 'experience') return { lines: [
+    { text: '[2026-06 → now]  SUNU Re · Data Engineering Intern · Python, PostgreSQL, Power BI', color: '#00d4ff' },
+    { text: '[2023-07 → 2024-03]  Sanlam Alliance · IT Support & Network Security Intern', color: '#00ff41' },
+    { text: '                 FortiGate · Cisco · Centreon · GLPI · 50+ users', color: '#aaa' },
+    { text: '[co-founder]  Zephyr Pulse · accounts & deployment architecture', color: '#a855f7' },
+    { text: 'Full story: About page → $ cat experience.log', color: '#8f8f8f' },
+  ]};
+  /* The site's real protections, as set in vercel.json and served by Vercel: nothing simulated here. */
+  if (cmd === 'ufw status' || cmd === 'firewall' || cmd === 'iptables -L' || cmd === 'curl -I apollon-portfolio.vercel.app') return { lines: [
+    { text: 'Status: active — this site\'s own protections', color: '#00ff41' },
+    { text: 'Strict-Transport-Security   HTTPS only, 2 years, preload', color: '#ccc' },
+    { text: 'Content-Security-Policy     scripts & fonts from this site only (monitor mode)', color: '#ccc' },
+    { text: 'X-Frame-Options             DENY — no clickjacking in frames', color: '#ccc' },
+    { text: 'X-Content-Type-Options      nosniff', color: '#ccc' },
+    { text: 'Referrer-Policy             strict-origin-when-cross-origin', color: '#ccc' },
+    { text: 'Cookies / trackers          none', color: '#00d4ff' },
+    { text: 'Report a vulnerability: /.well-known/security.txt', color: '#ffcc00' },
   ]};
   if (cmd === 'cat flag.txt')  return { lines: [{ text: 'FLAG{w3lc0m3_t0_my_p0rtf0l10}', color: '#ff0040' }]};
   if (cmd === 'cat .bashrc')   return { lines: [
@@ -84,7 +103,8 @@ function getOutput(raw: string): CmdResult {
   ]};
   if (cmd === 'help')          return { lines: [
     { text: 'Available commands:', color: '#ffcc00' },
-    { text: '  whoami   ls   ls -la   cat <file>', color: '#ccc' },
+    { text: '  whoami   ls   ls -la   cat <file>   experience', color: '#ccc' },
+    { text: '  ufw status   (this site\'s real firewall headers)', color: '#ccc' },
     { text: '  uname -a   ifconfig   ip addr', color: '#ccc' },
     { text: '  nmap <target>   nmap --script vuln <target>', color: '#ccc' },
     { text: '  wireshark   hashcat -m 0 hash wordlist', color: '#ccc' },

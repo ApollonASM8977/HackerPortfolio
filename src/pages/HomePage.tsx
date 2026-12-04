@@ -7,8 +7,9 @@ import { GlitchText }  from '../components/GlitchText';
 import type { Page } from '../App';
 
 const ROLES = [
-  'M.S. Cybersecurity Graduate',
-  'Security Researcher & CTF Player',
+  'Junior Cybersecurity Analyst',
+  'Security Audits & Pentest Labs',
+  'Python · SQL · Automation',
   'Full-Stack Developer',
   'TryHackMe WIZARD — Top 4%',
 ];
@@ -66,7 +67,7 @@ export function HomePage({ navigate }: { navigate: (p: Page) => void }) {
           </span>
         </div>
         <div className="flex flex-wrap justify-center gap-2 mb-3">
-          {[['🎓 M.S. Cybersecurity','#00ff41'],['🧙 WIZARD Rank','#00d4ff'],['🏆 Top 4%','#ffcc00'],['🛡️ (ISC)² CC','#a855f7']].map(([l,c]) => (
+          {[['🎓 M.S. Cybersecurity','#00ff41'],['🧙 WIZARD Rank','#00d4ff'],['🏆 Top 4%','#ffcc00'],['🛡️ Fortinet FCA','#a855f7']].map(([l,c]) => (
             <span key={l} className="px-3 py-1 text-xs rounded-full mono"
               style={{ color: c, border:`1px solid ${c}44`, background:`${c}11` }}>{l}</span>
           ))}
@@ -79,9 +80,9 @@ export function HomePage({ navigate }: { navigate: (p: Page) => void }) {
           style={{ border:'1px solid #00ff4133', background:'#00ff4108' }}>
           <span className="w-1.5 h-1.5 rounded-full bg-[#ff0040] animate-pulse" />
           <span className="mono text-[10px] text-[#8f8f8f]">LIVE &nbsp;·&nbsp; </span>
-          <span className="mono text-[10px] text-[#00d4ff]">CompTIA Security+</span>
+          <span className="mono text-[10px] text-[#00d4ff]">Intern @ SUNU Re</span>
           <span className="mono text-[10px] text-[#808080]"> &nbsp;·&nbsp; </span>
-          <span className="mono text-[10px] text-[#00ff41]">HTB Season 6</span>
+          <span className="mono text-[10px] text-[#00ff41]">Security+ prep</span>
         </motion.div>
       </motion.div>
 
