@@ -1,6 +1,37 @@
 # HANDOFF — HackerPortfolio
 
-Dernière mise à jour : 03/12/2026.
+Dernière mise à jour : 04/12/2026.
+
+## 04/12/2026 : tout le lot de corrections sur `stg` (accord du propriétaire : « corrige tout et fais le nécessaire »)
+
+- Fait (commits `dca431f..` sur `stg`) :
+  - espacement : la remise à zéro hors couche est supprimée (Tailwind la fait déjà dans sa couche de base) ; toutes les
+    classes d'espacement marchent ; la rangée de badges ne déborde plus sur téléphone ;
+  - polices Fira Code et Inter servies par le site (`public/fonts`), préchargées ; plus aucune requête vers Google ;
+  - formulaire de contact : identifiant par `VITE_FORMSPREE_ID`, validation avec messages clairs, longueurs maximales,
+    champ piège `_gotcha`, libellés reliés, statut annoncé aux lecteurs d'écran ; sans identifiant, un lien LinkedIn
+    remplace le formulaire (l'avertissement public a disparu) ;
+  - CV : les deux liens et la réponse du chatbot n'apparaissent que si `public/resume.pdf` existe au build ;
+  - compteur de visites `apollon_visits` supprimé ;
+  - `public/privacy.html` et `public/terms.html` (brouillons à relire par le propriétaire), liens dans les pieds de
+    page, ajoutées au sitemap ;
+  - contrastes : tous les gris de texte relevés à 4,5:1 au moins (`#808080`, `#8f8f8f`, `#7d8590`) ;
+  - accessibilité : en-têtes des défis utilisables au clavier ; le terminal de l'accueil ne fait plus défiler toute la
+    page au chargement et ne prend plus le focus sur téléphone ; bouton du son nommé ;
+  - performance : pages intérieures chargées à la demande (JS initial 155 → 116 ko gzip), préchargées en arrière-plan ;
+    cache d'un an pour `/assets` et `/fonts` ;
+  - icônes d'écran d'accueil (180, 192, 512 px), manifest, URL canonique, `og:image:alt`, `twitter:image` ;
+  - code mort retiré (`App.css`, `src/assets`, `tailwind.config.js` ignoré par Tailwind v4, `public/icons.svg`) ;
+  - `cross-spawn` 7.0.6 → 7.1.2 (vérifié avant, voir `RESOURCES.md`) ; `npm audit` : 0.
+- Vérifié en local (serveur qui imite Vercel, navigateur) : lint 0, build OK ; codes et types de `/`, `/privacy.html`,
+  `/terms.html`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, des polices et des icônes ; 404 pour
+  `/resume.pdf` et une adresse inconnue ; 0 violation de CSP sur tout le parcours (contrôle positif fait) ; 0 texte sous
+  4,5:1 sur les 5 pages, les 13 défis et le chatbot à 360 px ; 0 défilement horizontal à 360, 412 et 1280 px (hors les
+  0,35 s du glissement d'entrée, masqué) ; formulaire testé avec un faux identifiant et l'envoi intercepté.
+- Reste au propriétaire : créer le formulaire Formspree et mettre son identifiant dans Vercel ; déposer
+  `public/resume.pdf` ; relire les textes de confidentialité et de conditions ; donner son accord pour la fusion vers
+  `main` après les preuves sur la preview.
+
 
 ## 03/12/2026 (suite) : corrections qui n'attendent aucune décision, sur `stg`
 
