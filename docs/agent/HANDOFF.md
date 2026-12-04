@@ -2,6 +2,30 @@
 
 Dernière mise à jour : 04/12/2026.
 
+## 04/12/2026 (suite 2) : contenu à jour (kit LinkedIn du propriétaire) et `security.txt`
+
+- Source des faits : le kit de profil LinkedIn et le rapport de carrière du propriétaire (documents Claude du 01/12/2026).
+  Rien de confidentiel d'un employeur : pas de chiffres, pas de noms de filiales (le kit demande l'accord du tuteur avant
+  d'écrire « 17 filiales » en public : le site dit « plusieurs filiales »).
+- Fait (`5f0b56c`, pas poussé) :
+  - section Expérience (SUNU Re, Sanlam Alliance, Zephyr Pulse, outils et laboratoires) ;
+  - certifications : ajout de Fortinet FCA, IBM SkillsBuild et Cisco. ISC2 CC passe de « Obtained » à « Candidate », comme
+    le disent les notes du propriétaire (bon d'examen expiré, candidat jusqu'en avril 2027), et CompTIA Security+ de
+    « In progress » à « Preparing » ;
+  - frise : IUGB pour la licence, les deux stages, l'entrée ISC2 2024 retirée ; lieu Abidjan (ouvert à l'Afrique de
+    l'Ouest et au télétravail) partout, page de confidentialité comprise ;
+  - accueil : badge ISC2 remplacé par Fortinet FCA, ligne « LIVE » sans HTB Season 6 (introuvable dans les deux
+    documents) ;
+  - projets : `security-kit` en premier, projets de sécurité avant les autres ;
+  - terminal : commandes `experience` et `ufw status` (les vrais en-têtes de `vercel.json`, CSP annoncée « monitor
+    mode » tant qu'elle est en Report-Only) ;
+  - `public/.well-known/security.txt` (RFC 9116 : contact LinkedIn, expire le 01/06/2027) ; descriptions pour les
+    moteurs de recherche.
+- Vérifié en local : lint 0, types 0, build OK ; `security.txt` 200 `text/plain` ; captures à 390 px (accueil,
+  Expérience) sans débordement ; `ufw status` répond dans le terminal.
+- À confirmer par le propriétaire : ISC2 CC (badge obtenu ou candidat) ; HTB Season 6 ; « 17 filiales » publiable ;
+  dates de Zephyr Pulse ; nouvelle adresse LinkedIn (si elle a été raccourcie, tous les liens du site sont à changer).
+
 ## 04/12/2026 (suite) : Lighthouse, et ce qu'il a trouvé
 
 - Lighthouse 13.6.0 (accord du propriétaire ; version épinglée du kit de sécurité, dépendances arrêtées au 2026-11-25,
