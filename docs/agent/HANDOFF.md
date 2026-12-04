@@ -2,6 +2,24 @@
 
 Dernière mise à jour : 04/12/2026.
 
+## 04/12/2026 (suite) : Lighthouse, et ce qu'il a trouvé
+
+- Lighthouse 13.6.0 (accord du propriétaire ; version épinglée du kit de sécurité, dépendances arrêtées au 2026-11-25,
+  installé à part avec `--ignore-scripts` : 118 paquets, aucun script d'installation, `npm audit` 0), mobile, sur le
+  build de `stg` servi en local avec les en-têtes de `vercel.json` et la compression gzip. Ce Mac n'est pas une machine
+  neutre : la preuve finale reste PageSpeed Insights sur la preview.
+  - Avant (`dd9862a`) : performance 65 et 86 (2 mesures), accessibilité 92, bonnes pratiques 100, SEO 100 ; CLS 0,135 à
+    0,192. Site en ligne (`main`, ancienne version) : 89, 91, 100, 91 (`robots.txt` invalide, champ sans libellé, pas de
+    zone `main`).
+  - Corrigé (`6f86171`) : l'écran de démarrage et le terminal de l'accueil grandissaient pendant la frappe et
+    déplaçaient tout l'écran centré (hauteur réservée dès le début) ; les pages sont dans un `<main>` ; le champ du
+    terminal a un nom ; la pluie Matrix dessinait des caractères latins accentués (chaîne de katakana enregistrée en
+    double encodage UTF-8 lu comme cp1252, restaurée sans perte).
+  - Après : 100, 100, 100, 100 sur 5 mesures mobiles (CLS 0,025) et en mode ordinateur. Captures 360 px : l'écran de
+    démarrage et l'accueil gardent la même apparence ; la pluie dessine des katakana (55 sur 175 caractères, aucun
+    caractère abîmé).
+- `6f86171` n'est pas poussé (accord du propriétaire demandé).
+
 ## 04/12/2026 : tout le lot de corrections sur `stg` (accord du propriétaire : « corrige tout et fais le nécessaire »)
 
 - Fait (commits `dca431f..` sur `stg`) :
