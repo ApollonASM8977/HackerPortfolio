@@ -45,6 +45,16 @@ const PAGE_ORDER: Record<Page, number> = {
   home: 0, about: 1, challenges: 2, projects: 3, contact: 4, security: 5,
 };
 
+/* URL ↔ page, so every view is shareable and Back/Forward work */
+const PATH_BY_PAGE: Record<Page, string> = {
+  home: '/', about: '/about', challenges: '/challenges',
+  projects: '/projects', contact: '/contact', security: '/security',
+};
+function pageFromPath(pathname: string): Page {
+  const p = pathname.replace(/\/+$/, '') || '/';
+  return (Object.keys(PATH_BY_PAGE) as Page[]).find(k => PATH_BY_PAGE[k] === p) ?? 'home';
+}
+
 function getTransitionClasses(from: Page, to: Page) {
   const f = PAGE_ORDER[from], t = PAGE_ORDER[to];
   if (f === t) return { exit: 'page-exit',       enter: 'page-enter'       };
@@ -85,18 +95,20 @@ export default function App() {
   /* ── Show loading screen once per session */
   const [loading, setLoading] = useState(() => !sessionStorage.getItem('booted'));
 
-  const [page, setPage]           = useState<Page>('home');
+  const [page, setPage]           = useState<Page>(() => pageFromPath(window.location.pathname));
   const [animClass, setAnim]      = useState('page-enter');
   const [konamiOn, setKonamiOn]   = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [pagePending, startPageTransition] = useTransition();
 
-  const navigate = (to: Page) => {
+  const goTo = (to: Page, push: boolean) => {
     const { exit, enter } = getTransitionClasses(page, to);
     setAnim(exit);
+    if (push && to !== page) history.pushState({ page: to }, '', PATH_BY_PAGE[to]);
     // A transition keeps the current screen until the next page's code is ready: no blank flash
     setTimeout(() => startPageTransition(() => { setPage(to); setAnim(enter); }), 220);
   };
+  const navigate = (to: Page) => goTo(to, true);
 
   const handleBootDone = () => {
     sessionStorage.setItem('booted', '1');
@@ -104,6 +116,20 @@ export default function App() {
   };
 
   useEffect(() => { window.scrollTo(0, 0); }, [page]);
+
+  /* Normalise the URL once on load (so a direct /projects hit gets a clean history entry) */
+  useEffect(() => {
+    history.replaceState({ page }, '', PATH_BY_PAGE[page]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /* Back / Forward: follow the URL without pushing a new entry */
+  useEffect(() => {
+    const onPop = () => goTo(pageFromPath(window.location.pathname), false);
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page]);
 
   /* Fetch the other pages in the background once the first screen is done */
   useEffect(() => {

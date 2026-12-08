@@ -6,6 +6,11 @@
       "mitigate": {
         "action": "deny"
       }
+    },
+    { "handle": "filesystem" },
+    {
+      "src": "^/(?:about|challenges|projects|contact|security)/?$",
+      "dest": "/index.html"
     }
   ],
   "headers": [
