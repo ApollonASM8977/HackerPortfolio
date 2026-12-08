@@ -1,7 +1,7 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, GitFork, Shield, ShieldCheck, Key, Terminal, Smartphone, Globe, Lock } from 'lucide-react';
+import { ExternalLink, GitFork, Shield, ShieldCheck, Key, Terminal, Globe, Lock } from 'lucide-react';
 import { GlitchText } from './GlitchText';
 import { useLang, useT } from '../i18n/lang';
 
@@ -26,10 +26,6 @@ const PROJECTS = [
     desc: 'RSA, Diffie-Hellman, Miller-Rabin primality, Baby-step Giant-step discrete log — from scratch in pure Python.',
     descFr: 'RSA, Diffie-Hellman, test de primalité de Miller-Rabin, logarithme discret baby-step giant-step — codés de zéro en Python pur.', cat: 'crypto',
     tags: ['Pure Python','Number Theory','RSA','Math'], github: 'https://github.com/ApollonASM8977/CryptoMath' },
-  { icon: <Smartphone className="w-5 h-5" />, name: 'CommuTaxi',   color: '#ffcc00',
-    desc: 'Flutter ride-booking app — Firebase Auth, Google Maps, real-time tracking, fare estimation, trip history.',
-    descFr: 'Application Flutter de réservation de taxi — Firebase Auth, Google Maps, suivi en temps réel, estimation du prix, historique des trajets.', cat: 'dev',
-    tags: ['Flutter','Firebase','Google Maps','Dart'], github: 'https://github.com/ApollonASM8977/TaxiApp-Users' },
   { icon: <Terminal className="w-5 h-5" />,   name: 'AlgoToolkit', color: '#00ff41',
     desc: '8 sorting + 6 searching + 6 data structures + 5 graph algorithms. Each returns complexity analysis and benchmarks.',
     descFr: '8 tris, 6 recherches, 6 structures de données et 5 algorithmes de graphes. Chacun renvoie son analyse de complexité et ses mesures.', cat: 'dev',

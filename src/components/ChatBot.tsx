@@ -110,8 +110,8 @@ function getBotResponse(
   // ── Projects
   if (/project|build|github|projet|application/.test(i))
     return isFR
-      ? { text: 'Projets clés :\n🛡️ security-kit — scan des secrets, des dépendances et du code de tous mes dépôts (gitleaks, OSV, Semgrep)\n🔐 CipherLab — toolkit crypto complet (React + FastAPI)\n🔢 CryptoMath — RSA, DH from scratch en Python\n🔒 SecureShare — partage de fichiers E2E AES-256 + RSA\n🚕 CommuTaxi — app Flutter avec Firebase\n💰 Atlas Money — app mobile money sécurisée PHP\n\nTout sur : github.com/ApollonASM8977', navTo: 'projects' }
-      : { text: 'Key projects:\n🛡️ security-kit — secret, dependency and code scanning for all my repositories (gitleaks, OSV, Semgrep)\n🔐 CipherLab — full crypto toolkit (React + FastAPI)\n🔢 CryptoMath — RSA, DH from scratch in Python\n🔒 SecureShare — AES-256 + RSA-2048 E2E file sharing\n🚕 CommuTaxi — Flutter ride app with Firebase\n💰 Atlas Money — secure PHP mobile money app\n\nAll at: github.com/ApollonASM8977', navTo: 'projects' };
+      ? { text: 'Projets clés :\n🛡️ security-kit — scan des secrets, des dépendances et du code de tous mes dépôts (gitleaks, OSV, Semgrep)\n🔐 CipherLab — toolkit crypto complet (React + FastAPI)\n🔢 CryptoMath — RSA, DH from scratch en Python\n🔒 SecureShare — partage de fichiers E2E AES-256 + RSA\n💰 Atlas Money — app mobile money sécurisée PHP\n\nTout sur : github.com/ApollonASM8977', navTo: 'projects' }
+      : { text: 'Key projects:\n🛡️ security-kit — secret, dependency and code scanning for all my repositories (gitleaks, OSV, Semgrep)\n🔐 CipherLab — full crypto toolkit (React + FastAPI)\n🔢 CryptoMath — RSA, DH from scratch in Python\n🔒 SecureShare — AES-256 + RSA-2048 E2E file sharing\n💰 Atlas Money — secure PHP mobile money app\n\nAll at: github.com/ApollonASM8977', navTo: 'projects' };
 
   // ── Audit & security page
   if (/audit|grc|firewall|s[ée]curit[ée] du site|site security|headers|en-t[êe]tes|m[ée]thode/.test(i))
