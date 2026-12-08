@@ -5,7 +5,7 @@ import { ExternalLink, GitFork, Shield, ShieldCheck, Key, Terminal, Globe, Lock 
 import { GlitchText } from './GlitchText';
 import { useLang, useT } from '../i18n/lang';
 
-const PROJECTS = [
+export const PROJECTS = [
   { icon: <ShieldCheck className="w-5 h-5" />, name: 'security-kit', color: '#00ff41',
     desc: 'The security checks behind all my repositories: one reusable GitHub workflow (gitleaks on the whole history, OSV-Scanner for dependencies, Semgrep for code) and a local scanner for projects, live websites and mobile apps, with plain-language reports.',
     descFr: 'Les contrôles de sécurité de tous mes dépôts : un workflow GitHub réutilisable (gitleaks sur tout l\'historique, OSV-Scanner pour les dépendances, Semgrep pour le code) et un scanner local pour les projets, les sites en ligne et les applis mobiles, avec des rapports en langage clair.', cat: 'security',

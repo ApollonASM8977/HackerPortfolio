@@ -1,6 +1,6 @@
 // © 2026 Aboubacar Sidick Meite (ApollonASM8977) — All Rights Reserved
 import { ChevronLeft } from 'lucide-react';
-import { ProjectsSection } from '../components/ProjectsSection';
+import { ProjectsSection, PROJECTS } from '../components/ProjectsSection';
 import { useT } from '../i18n/lang';
 import type { Page } from '../App';
 
@@ -16,7 +16,7 @@ export function ProjectsPage({ navigate }: { navigate: (p: Page) => void }) {
         <span className="text-[#1e2d42] text-xs" aria-hidden="true">·</span>
         <span className="mono text-[#808080] text-xs">projects.sh</span>
         <div className="ml-auto">
-          <span className="mono text-[#a855f7] text-xs">{t('7 projects', '7 projets')}</span>
+          <span className="mono text-[#a855f7] text-xs">{t(`${PROJECTS.length} projects`, `${PROJECTS.length} projets`)}</span>
         </div>
       </div>
       <ProjectsSection />
