@@ -1,17 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "routes": [
-    {
-      "src": "^/(?:\\.env.*|\\.git(?:/.*)?|\\.aws(?:/.*)?|\\.ssh(?:/.*)?|\\.DS_Store|wp-admin(?:/.*)?|wp-login\\.php|xmlrpc\\.php|phpmyadmin(?:/.*)?|pma(?:/.*)?|config\\.php|server-status|.*\\.(?:bak|sql|old|swp))$",
-      "mitigate": {
-        "action": "deny"
-      }
-    },
-    { "handle": "filesystem" },
-    {
-      "src": "^/(?:about|challenges|projects|contact|security)/?$",
-      "dest": "/index.html"
-    }
+  "rewrites": [
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/challenges", "destination": "/index.html" },
+    { "source": "/projects", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/security", "destination": "/index.html" }
   ],
   "headers": [
     {
